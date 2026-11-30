@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "index.html")
-V = "20261130-5"
+V = "20261130-6"
 
 def load(name):
     with open(os.path.join(DATA, name), encoding="utf-8") as f:

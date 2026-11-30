@@ -284,12 +284,12 @@
       src = []; tgt = [];
       for (var i = 0; i < n; i++) {
         var a = (i / n) * Math.PI * 2 + st.rot * Math.PI / 180;
-        var rad = 0.34 + 0.035 * Math.sin(5 * a);
-        src.push([0.5 + rad * Math.cos(a), 0.5 + rad * Math.sin(a)]);
+        var rad = 0.155 + 0.018 * Math.sin(5 * a);
+        src.push([0.27 + rad * Math.cos(a), 0.50 + rad * Math.sin(a)]);
       }
       for (var j = 0; j < n; j++) {
-        var c = j % 2 === 0 ? [0.28, 0.36] : [0.72, 0.64];
-        tgt.push([c[0] + 0.085 * st.scale * gauss(r), c[1] + 0.085 * st.scale * gauss(r)]);
+        var c = j % 2 === 0 ? [0.73, 0.34] : [0.73, 0.66];
+        tgt.push([c[0] + 0.065 * st.scale * gauss(r), c[1] + 0.065 * st.scale * gauss(r)]);
       }
       C = [];
       for (var p = 0; p < n; p++) {
@@ -710,7 +710,7 @@
 
   // ---------------- Schrödinger bridge ----------------
   function initBridge(cv, ctx, W, H, side, api) {
-    var st = { eps: 0.35, n: 55 };
+    var st = { eps: 0.12, n: 40 };
     var pad = 54, left = 92, right = W - 92;
     var paths = [], y0 = [], y1 = [], phase = [];
     var M = 36;
@@ -749,7 +749,7 @@
         for (var k = 0; k < M; k++) {
           var t = k / (M - 1);
           var x = lerp(left, right, t);
-          var y = Y(lerp(y0[i], y1[i], t) + Math.sqrt(eps) * paths[i][k] * 0.55);
+          var y = Y(lerp(y0[i], y1[i], t) + Math.sqrt(eps) * paths[i][k] * 0.45);
           if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
@@ -759,7 +759,7 @@
         var kk = Math.floor(ph * (M - 1));
         var tt = ph;
         var bx = lerp(left, right, tt);
-        var by = Y(lerp(y0[i], y1[i], tt) + Math.sqrt(eps) * paths[i][kk] * 0.55);
+        var by = Y(lerp(y0[i], y1[i], tt) + Math.sqrt(eps) * paths[i][kk] * 0.45);
         dot(ctx, bx, by, 1.8, CREAM, 2);
       }
       // endpoint clouds
@@ -774,9 +774,13 @@
       txt(ctx, "t = 0", left, H - 16, DIM, 9, "center");
       txt(ctx, "t = 1", right, H - 16, DIM, 9, "center");
       txt(ctx, "ε = " + st.eps.toFixed(2), W / 2, 20, CREAM, 10, "center");
-      var mid = 0, n = 0;
-      for (var m = 0; m < shown; m++) { mid += Math.sqrt(eps) * paths[m][Math.floor(M / 2)] * 0.55; n++; }
-      readout("bridge", "路径 <b>" + shown + "</b> · 中点标准差 <b>" + (Math.sqrt(eps) * 0.55).toFixed(2) + "</b> · 端点 <b>" + shown + " 对</b>");
+      var vals = [], mid = 0;
+      for (var m = 0; m < shown; m++) { var mv = Math.sqrt(eps) * paths[m][Math.floor(M / 2)] * 0.45; vals.push(mv); mid += mv; }
+      mid /= (vals.length || 1);
+      var vari = 0;
+      for (var v2 = 0; v2 < vals.length; v2++) vari += (vals[v2] - mid) * (vals[v2] - mid);
+      vari /= (vals.length || 1);
+      readout("bridge", "路径 <b>" + shown + "</b> · 中点标准差 <b>" + Math.sqrt(vari).toFixed(2) + "</b> · 端点 <b>" + shown + " 对</b>");
     }
     make();
     slider(side, "噪声 ε", 0.02, 1.2, 0.01, st.eps, function (v) { return v.toFixed(2); }, function (v) { st.eps = v; draw(); });
