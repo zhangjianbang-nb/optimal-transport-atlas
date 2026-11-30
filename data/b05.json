@@ -94,8 +94,8 @@
       "name": "收敛性与 ε 依赖",
       "alias": "convergence",
       "plain": "固定 $\\varepsilon$ 时，Sinkhorn 以线性速度收敛，收敛率由 $K$ 的条件数或 Hilbert 度量决定。$\\varepsilon$ 越小，$K$ 越“尖”，条件数越差，收敛越慢，甚至下溢。实际使用要平衡精度和稳定性。",
-      "math": "Sinkhorn 在 Hilbert 度量下是压缩映射，压缩因子约为 $\\kappa(K)^{-1}$；迭代次数大致随 $1/\\varepsilon$ 增长。若 $\\varepsilon$ 太小，$e^{-c/\\varepsilon}$ 在双精度下下溢，需要 log-domain 或 ε-scaling。",
-      "formula": "$$\\|a^{(t+1)}-a^\\star\\|_H\\le\\kappa(K)^{-1}\\|a^{(t)}-a^\\star\\|_H$$",
+      "math": "Sinkhorn 在 Hilbert 度量下是压缩映射，压缩因子为 $\\lambda(K)<1$（与 $K$ 的非平衡程度有关）；迭代次数大致随 $1/\\varepsilon$ 增长。若 $\\varepsilon$ 太小，$e^{-c/\\varepsilon}$ 在双精度下下溢，需要 log-domain 或 ε-scaling。",
+      "formula": "$$\\|a^{(t+1)}-a^\\star\\|_H\\le\\lambda(K)\\|a^{(t)}-a^\\star\\|_H$$",
       "how": "收敛速度决定实际可用性；ε-scaling 从大 $\\varepsilon$ 逐步减小，用前一步的解热启动；log-domain 用 log-sum-exp 避免下溢。",
       "books": [
         {
@@ -136,7 +136,7 @@
       "name": "Sinkhorn 散度",
       "alias": "Sinkhorn divergence",
       "plain": "熵正则 OT 有一个偏差：即使 $\\mu=\\nu$，$\\mathrm{OT}_\\varepsilon(\\mu,\\mu)$ 也不为零。Sinkhorn 散度把自传输项减掉，得到一个非负、零值当且仅当分布相同的“去偏”距离。它比原始熵正则 OT 更适合做损失函数。",
-      "math": "$S_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\frac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\frac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$。对 $\\varepsilon>0$，$S_\\varepsilon\\ge0$，且 $S_\\varepsilon(\\mu,\\nu)=0\\iff\\mu=\\nu$；当 $\\varepsilon\\to0$ 时收敛到 OT。",
+      "math": "$S_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\frac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\frac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$。当 $c$ 为平方距离这类条件负定成本时，$S_\\varepsilon\\ge0$ 且 $S_\\varepsilon(\\mu,\\nu)=0\\iff\\mu=\\nu$；一般成本下 $S_\\varepsilon$ 不一定非负。当 $\\varepsilon\\to0$ 时收敛到 OT。",
       "formula": "$$S_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\tfrac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\tfrac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$$",
       "how": "Sinkhorn 散度用于生成模型、域适应和梯度流；它比原始熵正则 OT 更稳定，梯度在 $\\mu=\\nu$ 处不会爆炸。",
       "books": [

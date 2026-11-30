@@ -10,7 +10,7 @@
       "name": "Brenier 定理",
       "alias": "Brenier theorem",
       "plain": "在二次成本 $|x-y|^2/2$ 下，如果起点分布 $\\mu$ 没有原子（绝对连续），那么存在唯一的最优传输映射 $T$，而且 $T$ 一定是某个凸函数 $u$ 的梯度。直观上，最优搬运不能“打结”，它的流线是一个凸势的梯度场。",
-      "math": "设 $\\mu$ 绝对连续、$\\mu,\\nu$ 有有限二阶矩，成本 $c(x,y)=|x-y|^2/2$。则存在凸函数 $u$（$\\nabla u$ 唯一 $\\mu$-几乎处处）使 $T=\\nabla u$ 最优，且 $T_\\#\\mu=\\nu$。$u$ 是 Kantorovich 对偶的最优势。",
+      "math": "设 $\\mu$ 绝对连续、$\\mu,\\nu$ 有有限二阶矩，成本 $c(x,y)=|x-y|^2/2$。则存在凸函数 $u$（$\\nabla u$ 唯一 $\\mu$-几乎处处）使 $T=\\nabla u$ 最优，且 $T_\\#\\mu=\\nu$。$u$ 是 Brenier 势；$\\varphi=|x|^2/2-u$ 是 Kantorovich 对偶的最优势。",
       "formula": "$$T=\\nabla u,\\qquad u\\text{ 凸},\\qquad (\\nabla u)_\\#\\mu=\\nu$$",
       "how": "Brenier 定理把 OT 变成凸势的求解；它是 Monge–Ampère、位移凸性、JKO 和神经 OT 的共同基础；在生成模型里，ICNN 就是在参数化这个凸势。",
       "books": [
@@ -73,8 +73,8 @@
       "name": "McCann 存在唯一性",
       "alias": "McCann theorem",
       "plain": "McCann 把 Brenier 的结果推广到更一般的凸成本，并证明单调映射的存在唯一性。关键概念是“单调性”：最优映射不能把两个点映射到相反顺序，否则交换它们会更便宜。凸成本保证单调映射存在且唯一。",
-      "math": "对严格凸的 $c(x,y)=h(x-y)$，若 $\\mu$ 绝对连续，则存在唯一的 $c$-单调映射 $T$ 使 $T_\\#\\mu=\\nu$；$T$ 是某个 $c$-凸势的 $c$-梯度。二次成本下 $c$-梯度就是普通梯度。",
-      "formula": "$$T(x)=\\nabla c\\text{-凸势},\\qquad T_\\#\\mu=\\nu$$",
+      "math": "对严格凸的 $c(x,y)=h(x-y)$，若 $\\mu$ 绝对连续，则存在唯一的 $c$-单调映射 $T$ 使 $T_\\#\\mu=\\nu$；$T$ 是某个 $c$-凸势的 $c$-梯度。二次成本下 $c$-梯度等于 Brenier 势 $u$ 的梯度 $\\nabla u$。",
+      "formula": "$$T(x)=\\bigl(\\nabla_y c(x,\\cdot)\\bigr)^{-1}\\bigl(-\\nabla\\varphi(x)\\bigr),\\qquad T_\\#\\mu=\\nu$$",
       "how": "McCann 定理是位移凸性和测地线理论的基础；它保证在凸成本下 OT 映射不会“撕裂”分布；在经济学中对应单调匹配。",
       "books": [
         {
@@ -115,8 +115,8 @@
       "name": "非二次成本",
       "alias": "non-quadratic cost",
       "plain": "二次成本有 Brenier 的梯度结构，但其他成本不一定。对 $c(x,y)=|x-y|^p$（$p>1$），最优映射是 $c$-梯度，涉及 $\\nabla c$ 的逆；对 $p=1$，映射可能不唯一，最优计划沿测地线传输。成本函数的几何决定了映射的结构。",
-      "math": "$c$-梯度定义为 $T(x)=\\nabla_y c(x,\\cdot)^{-1}(\\nabla\\varphi(x))$（在可逆条件下）。对 $c=|x-y|^p$，$T(x)=x-|\\nabla\\varphi|^{1/(p-1)}\\nabla\\varphi$ 的形式；$p=1$ 时出现非唯一和“沿直线传输”的计划。",
-      "formula": "$$T(x)=\\bigl(\\nabla_y c(x,\\cdot)\\bigr)^{-1}\\bigl(\\nabla\\varphi(x)\\bigr)$$",
+      "math": "$c$-梯度定义为 $T(x)=\\bigl(\\nabla_y c(x,\\cdot)\\bigr)^{-1}\\bigl(-\\nabla\\varphi(x)\\bigr)$（在可逆条件下）。对 $c=|x-y|^p$，在可逆条件下 $T(x)=x-|\\nabla\\varphi|^{(2-p)/(p-1)}\\nabla\\varphi$（常数因子可吸收）；$p=1$ 时出现非唯一和“沿直线传输”的计划。",
+      "formula": "$$T(x)=\\bigl(\\nabla_y c(x,\\cdot)\\bigr)^{-1}\\bigl(-\\nabla\\varphi(x)\\bigr)$$",
       "how": "非二次成本用于鲁棒 OT（$p=1$）、形状匹配（$p=\\infty$）和经济学（一般成本）；不同 $p$ 会改变映射的几何和计算难度。",
       "books": [
         {
@@ -136,8 +136,8 @@
       "name": "Ma–Trudinger–Wang 条件",
       "alias": "MTW condition",
       "plain": "对非二次成本，Brenier 型的正则性不是自动的。Ma、Trudinger、Wang 发现了一个四阶张量条件（MTW），它保证最优势的正则性。直观上，这个条件要求成本函数的“曲率”不要在某些方向上退化。",
-      "math": "MTW 条件：对 $c$ 的混合偏导，张量 $(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl})$ 在适当方向上非负。它确保 $c$-凸势的严格凸性和正则性；二次成本自动满足。",
-      "formula": "$$\\bigl(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl}\\bigr)\\xi^i\\xi^j\\eta^k\\eta^l\\ge0$$",
+      "math": "MTW 条件：对 $c$ 的混合偏导，张量 $(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl})$ 对所有满足 $\\xi\\perp\\eta$ 的方向非负。它确保 $c$-凸势的严格凸性和正则性；二次成本自动满足。",
+      "formula": "$$\\bigl(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl}\\bigr)\\xi^i\\xi^j\\eta^k\\eta^l\\ge0,\\qquad \\xi\\perp\\eta$$",
       "how": "MTW 条件用于证明非二次成本 OT 映射的光滑性；它出现在反射面设计、最优运输的几何条件和黎曼几何的曲率比较中。",
       "books": [
         {

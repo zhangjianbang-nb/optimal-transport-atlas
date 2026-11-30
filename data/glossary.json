@@ -50,7 +50,7 @@
     },
     {
       "dt": "$W_\\infty$",
-      "dd": "控制最大位移的 Wasserstein 距离；常用于形状匹配和极小极大问题。"
+      "dd": "$W_\\infty=\\inf_{\\pi\\in\\Pi}\\mathrm{ess\\,sup}_{(x,y)\\sim\\pi}|x-y|$；紧支撑上等于 $\\lim_{p\\to\\infty}W_p$，用于形状匹配与极小极大问题。"
     },
     {
       "dt": "对偶（Duality）",
@@ -178,7 +178,7 @@
     },
     {
       "dt": "熵（Entropy）",
-      "dd": "$-\\int\\rho\\log\\rho$；衡量分布的分散程度。"
+      "dd": "$\\int\\rho\\log\\rho$（LSV 约定；Boltzmann/香农熵为 $-\\int\\rho\\log\\rho$）。"
     },
     {
       "dt": "相对熵（KL divergence）",

@@ -52,9 +52,9 @@
       "name": "成本函数与 p 次代价",
       "alias": "cost、p-Wasserstein",
       "plain": "成本 $c(x,y)$ 决定“搬一单位质量从 $x$ 到 $y$ 有多贵”。最常用的是 $|x-y|$（$W_1$，像出租车里程）和 $|x-y|^2$（$W_2$，像能量或平方距离）。$p$ 次代价把距离的 $p$ 次方积分，得到 $W_p^p$；$p$ 越大，越惩罚远距离。",
-      "math": "对 $p\\ge 1$，$W_p(\\mu,\\nu)=\\left(\\inf_\\pi\\int|x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p}$。$c=|x-y|$ 时对偶势满足 $|\\varphi(x)-\\varphi(y)|\\le|x-y|$；$c=|x-y|^2/2$ 时对偶势是凸函数。$0<p<1$ 时 $W_p^p$ 仍是度量，但 $W_p$ 不满足三角不等式。",
+      "math": "对 $p\\ge 1$，$W_p(\\mu,\\nu)=\\left(\\inf_\\pi\\int|x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p}$。$c=|x-y|$ 时对偶势满足 $|\\varphi(x)-\\varphi(y)|\\le|x-y|$；$c=|x-y|^2/2$ 时，最优势可写成 $\\varphi(x)=|x|^2/2-u(x)$，其中 $u$ 凸（Brenier 势）；$\\varphi$ 本身是 $c$-凸的。$0<p<1$ 时 $W_p^p$ 仍是度量，但 $W_p$ 不满足三角不等式。",
       "formula": "$$W_p(\\mu,\\nu)=\\left(\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int |x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p},\\qquad p\\ge 1$$",
-      "how": "$W_1$ 对异常值稳健，常用于鲁棒统计；$W_2$ 有 Brenier 定理、测地线和梯度流，是物理与生成模型的主力；$W_\\infty$ 控制最大位移，用于形状匹配和极小极大问题。",
+      "how": "$W_1$ 对异常值稳健，常用于鲁棒统计；$W_2$ 有 Brenier 定理、测地线和梯度流，是物理与生成模型的主力；$W_\\infty$ 控制本质最大位移，用于形状匹配和极小极大问题。",
       "books": [
         {
           "id": "halmos",

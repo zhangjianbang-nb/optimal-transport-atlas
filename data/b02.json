@@ -30,10 +30,10 @@
     {
       "name": "c-变换",
       "alias": "c-transform",
-      "plain": "给定一个势 $\\varphi$，c-变换把它修正成“最紧的上界”：$\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$。这样 $\\varphi(x)+\\varphi^c(y)\\le c(x,y)$ 自动成立，而且 $\\varphi^c$ 是给定 $\\varphi$ 时最好的 $\\psi$。反复做 c-变换会收敛到最优势。",
+      "plain": "给定一个势 $\\varphi$，c-变换把它修正成“最紧的上界”：$\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$。这样 $\\varphi(x)+\\varphi^c(y)\\le c(x,y)$ 自动成立，而且 $\\varphi^c$ 是给定 $\\varphi$ 时最好的 $\\psi$。做两次 c-变换就得到稳定的 c-凸对（再做不变）。",
       "math": "$c$-变换定义为 $\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$；若 $\\psi=\\varphi^c$，则约束自动满足。对 $c=|x-y|$，c-变换是 1-Lipschitz 包络；对 $c=|x-y|^2/2$，它与凸共轭有关。",
       "formula": "$$\\varphi^c(y)=\\inf_{x\\in X}\\bigl[c(x,y)-\\varphi(x)\\bigr]$$",
-      "how": "c-变换是证明对偶可达、构造最优势的核心工具；在数值上，它对应“取包络”操作；在机器学习中，它解释了为什么对偶势要满足 Lipschitz 或凸性约束。",
+      "how": "对任意 $\\varphi$，取 $\\psi=\\varphi^c$、$\\tilde\\varphi=\\psi^c$，则 $(\\tilde\\varphi,\\psi)$ 是 $c$-凸对且 $\\tilde\\varphi\\ge\\varphi$；再做一次不变（$\\varphi^{ccc}=\\varphi^c$）。两步即稳定，这是对偶可达的构造；在数值上，它对应“取包络”操作；在机器学习中，它解释了为什么对偶势要满足 Lipschitz 或凸性约束。",
       "books": [
         {
           "id": "conway",
@@ -117,7 +117,7 @@
       "plain": "对偶不是魔法，而是凸共轭。把运输问题写成两个凸集上的极小极大，交换次序就得到对偶。c-变换可以看成在函数空间里做“凸包”或“Lipschitz 包络”。这套凸分析语言让 OT 与 Fenchel 对偶、最优控制、变分法接上了线。",
       "math": "对 $c(x,y)=\\langle x,y\\rangle$，对偶约束变成 $\\varphi(x)+\\psi(y)\\le\\langle x,y\\rangle$，c-变换与 Legendre 变换相关。对 $c=|x-y|^2/2$，$\\varphi^c$ 是凸共轭的变体；Brenier 势的梯度给出最优映射。",
       "formula": "$$\\varphi^c(y)=\\inf_x\\left[\\frac{|x-y|^2}{2}-\\varphi(x)\\right]$$",
-      "how": "凸分析解释了对偶势为什么是凸的、为什么最优映射是梯度；在机器学习中，输入凸神经网络（ICNN）就是把这个结构直接参数化。",
+      "how": "凸分析解释了 Brenier 势为什么是凸的、为什么最优映射是梯度；在机器学习中，输入凸神经网络（ICNN）就是把这个结构直接参数化。",
       "books": [
         {
           "id": "conway",
@@ -199,8 +199,8 @@
       "name": "对偶的数值求解",
       "alias": "dual solvers",
       "plain": "对偶问题通常是无约束或简单约束的凸优化，可以用梯度上升、坐标上升、半光滑牛顿法求解。离散 OT 的对偶变量是 $m+n$ 个价格，约束是 $u_i+v_j\\le c_{ij}$；Sinkhorn 则在对偶空间做指数化的坐标更新。",
-      "math": "离散对偶：$\\max a\\cdot u+b\\cdot v$ s.t. $u_i+v_j\\le c_{ij}$。梯度上升的更新为 $u_i\\leftarrow u_i+\\eta(a_i-\\sum_j\\pi_{ij})$，其中 $\\pi_{ij}$ 由当前对偶势通过软最小得到；Sinkhorn 是它的熵正则版本。",
-      "formula": "$$u_i^{(t+1)}=u_i^{(t)}+\\eta\\left(a_i-\\sum_j \\pi_{ij}^{(t)}\\right),\\qquad \\pi_{ij}^{(t)}=a_i b_j e^{(u_i+v_j-c_{ij})/\\varepsilon}$$",
+      "math": "离散对偶：$\\max a\\cdot u+b\\cdot v$ s.t. $u_i+v_j\\le c_{ij}$。梯度上升的更新为 $u_i\\leftarrow u_i+\\eta(a_i-\\sum_j\\pi_{ij})$，其中 $\\pi_{ij}$ 由当前对偶势通过软最小得到；熵正则情形下 $\\pi_{ij}=e^{(u_i+v_j-c_{ij})/\\varepsilon}$，Sinkhorn 正是它的坐标更新。",
+      "formula": "$$u_i^{(t+1)}=u_i^{(t)}+\\eta\\left(a_i-\\sum_j \\pi_{ij}^{(t)}\\right),\\qquad \\pi_{ij}^{(t)}=e^{(u_i+v_j-c_{ij})/\\varepsilon}$$",
       "how": "对偶求解器在中小规模精确 OT 中很常用；Sinkhorn 的对偶形式解释了它的收敛和数值稳定性；GPU 上的对偶坐标上升可以并行化。",
       "books": [
         {

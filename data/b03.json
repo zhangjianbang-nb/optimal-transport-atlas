@@ -73,7 +73,7 @@
       "name": "W_1 与有界 Lipschitz 对偶",
       "alias": "W1 duality",
       "plain": "$W_1$ 有最简单的对偶：它是 1-Lipschitz 函数上的期望差。因此 $W_1$ 可以写成“把分布看成线性泛函，在 Lipschitz 球上的对偶范数”。这也解释了为什么 $W_1$ 对异常值稳健：它只按距离线性惩罚。",
-      "math": "$W_1(\\mu,\\nu)=\\sup_{\\mathrm{Lip}(\\varphi)\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$。若 $X$ 有界，$W_1$ 与有界 Lipschitz 对偶等价；在 $\\mathbb R^d$ 上还可写成 $\\int_0^\\infty W_1(\\mu_t,\\nu_t)\\,\\mathrm{d}t$ 的切片形式。",
+      "math": "$W_1(\\mu,\\nu)=\\sup_{\\mathrm{Lip}(\\varphi)\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$。若 $X$ 有界，$W_1$ 与有界 Lipschitz 对偶等价；对一维分布，$W_1(\\mu,\\nu)=\\int|F_\\mu-F_\\nu|\\,\\mathrm{d}x$；高维可用切片 $W_1$ 给出下界。",
       "formula": "$$W_1(\\mu,\\nu)=\\sup_{\\|\\varphi\\|_{\\mathrm{Lip}}\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$$",
       "how": "$W_1$ 用于鲁棒统计、最优传输的线性规划、WGAN；它的对偶形式让“距离”变成可学习的函数，而不需要显式耦合。",
       "books": [
@@ -94,7 +94,7 @@
       "name": "W_2 与二次成本",
       "alias": "W2 quadratic",
       "plain": "$W_2$ 用平方距离，优点是几何性质最好：最优映射是凸函数的梯度，测地线有显式公式，梯度流理论完整。代价是它对远距离异常值更敏感。物理里的动能、扩散和最优控制都自然落在 $W_2$。",
-      "math": "$W_2^2(\\mu,\\nu)=\\inf_\\pi\\int|x-y|^2\\,\\mathrm{d}\\pi$。当 $\\mu$ 绝对连续时，Brenier 定理给出最优映射 $T=\\nabla u$，$u$ 凸；测地线由 $\\mu_t=((1-t)x+tT(x))_\\#\\mu$ 给出。",
+      "math": "$W_2^2(\\mu,\\nu)=\\inf_\\pi\\int|x-y|^2\\,\\mathrm{d}\\pi$。当 $\\mu$ 绝对连续且 $\\mu,\\nu$ 有有限二阶矩时，Brenier 定理给出最优映射 $T=\\nabla u$，其中 $u$ 凸；等价地，Kantorovich 势 $\\varphi=|x|^2/2-u$ 是 $c$-凸的；测地线由 $\\mu_t=((1-t)x+tT(x))_\\#\\mu$ 给出。",
       "formula": "$$W_2^2(\\mu,\\nu)=\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int |x-y|^2\\,\\mathrm{d}\\pi$$",
       "how": "$W_2$ 是 JKO 梯度流、Fokker–Planck、Benamou–Brenier 和生成模型的主度量；它把概率分布空间变成类似黎曼流形的结构。",
       "books": [
