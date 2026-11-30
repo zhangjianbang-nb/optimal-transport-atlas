@@ -1,0 +1,241 @@
+{
+  "id": "b06",
+  "num": "06",
+  "track": "数学",
+  "title": "计算算法：从 LP 到神经 OT",
+  "subtitle": "linear programming · network simplex · neural OT",
+  "intro": "OT 的计算史是一部“如何在大规模上少算一点”的历史。小规模可以用线性规划、匈牙利算法、网络单纯形精确求解；中等规模用 Sinkhorn 的熵正则；大规模用多尺度、半离散、随机优化和神经网络。没有一种算法通吃：精确算法怕规模，Sinkhorn 怕小 $\\varepsilon$，神经 OT 怕没有理论保证。理解每种算法的假设和复杂度，比记住一个“最好算法”重要。",
+  "nodes": [
+    {
+      "name": "线性规划与单纯形",
+      "alias": "linear programming",
+      "plain": "离散 OT 是一个标准线性规划：变量是流量，约束是行和列和。单纯形法沿着可行多面体的顶点走，直到目标最优。它的理论最坏情况是指数时间，但实际表现通常很好，尤其配合运输问题的特殊结构。",
+      "math": "OT 的 LP 有 $mn$ 个变量、$m+n$ 个等式约束（其中一个冗余）。单纯形在顶点之间 pivot，每个顶点对应一个基本可行解；运输问题的约束矩阵全幺模，所以顶点是整数。",
+      "formula": "$$\\min c^\\top\\pi\\quad\\text{s.t.}\\quad A\\pi=b,\\ \\pi\\ge0$$",
+      "how": "LP 是精确 OT 的基准；小规模问题可以直接用 scipy/HiGHS 求解；大规模 LP 的内存和 pivot 成本很高，通常改用专门算法。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "线性规划"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "网络单纯形",
+      "alias": "network simplex",
+      "plain": "运输问题是一个二分网络上的最小费用流。网络单纯形利用图结构，只在生成树上 pivot，比通用单纯形快得多。它能在几秒内求解数万点的稀疏 OT，是精确算法的工业标准之一。",
+      "math": "网络单纯形维护一棵生成树作为基本可行解，通过寻找负环或改进路径来 pivot。每次 pivot 沿树更新流量，复杂度与网络规模有关，实际远快于通用 LP。",
+      "formula": "$$\\text{运输网络： }m\\text{ 个源点}+n\\text{ 个汇点，边权 }c_{ij}$$",
+      "how": "网络单纯形用于图像配准、最优运输的精确基准和物流；POT 的 `ot.emd` 在底层调用网络单纯形/匈牙利算法。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "网络流"
+        },
+        {
+          "id": "kress",
+          "p": "算法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "拍卖算法",
+      "alias": "auction algorithm",
+      "plain": "拍卖算法把分配问题想成拍卖：每个目标点有一个价格，未匹配的源点选择“性价比”最高的目标，出价并可能挤掉原来的匹配。价格逐步上升，直到所有点匹配。它适合并行，且对稀疏问题很快。",
+      "math": "拍卖算法维护价格 $p_j$ 和匹配；未匹配的 $i$ 选择最大化 $c_{ij}-p_j$ 的 $j$，出价 $p_j\\leftarrow p_j+\\epsilon$。ε-scaling 从大 $\\epsilon$ 开始逐步减小，提高精度。",
+      "formula": "$$j^\\star=\\arg\\max_j\\,(c_{ij}-p_j),\\qquad p_{j^\\star}\\leftarrow p_{j^\\star}+\\epsilon$$",
+      "how": "拍卖算法用于多目标跟踪、资源分配和稀疏 OT；它的 ε-scaling 版本在实践中很有竞争力，尤其当 $n$ 很大但每个点只与少数目标相连。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "拍卖"
+        },
+        {
+          "id": "kress",
+          "p": "算法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "多尺度 OT",
+      "alias": "multiscale OT",
+      "plain": "多尺度方法先在粗网格上求解 OT，得到粗略的运输计划，再逐步细化到细网格。粗网格的解提供了好的初始化和对偶势，细网格只需局部修正。这样可以把大规模问题拆成一系列小问题。",
+      "math": "多尺度 OT 通过聚合/粗化测度，先在低分辨率上求 OT，再插值回细网格，作为热启动或限制对偶势的范围。Schmitzer 的稀疏多尺度算法利用最优计划的稀疏性，只保留重要边。",
+      "formula": "$$\\mu^{(0)}\\to\\mu^{(1)}\\to\\cdots\\to\\mu^{(L)},\\qquad \\pi^{(L)}\\ \\text{细化到}\\ \\pi$$",
+      "how": "多尺度用于图像、点云和 3D 形状；它显著减少内存和迭代次数，但粗化策略会影响精度，需要小心处理质量守恒。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "多尺度"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "半离散 OT",
+      "alias": "semi-discrete OT",
+      "plain": "半离散 OT 一边连续、一边离散，最优映射把连续区域划分成 Laguerre 胞腔。求解等价于找一个势函数，使每个胞腔的质量等于目标权重。它比全离散 LP 省内存，比 Sinkhorn 更精确。",
+      "math": "半离散 OT 的势 $\\varphi$ 满足 $\\int_{L_j(\\varphi)}\\mathrm{d}\\mu=b_j$，其中 $L_j$ 是 Laguerre 胞腔。可以用 Newton 法、梯度下降或 Lloyd 型迭代求解；每次迭代要计算胞腔和积分。",
+      "formula": "$$\\int_{L_j(\\varphi)}\\mathrm{d}\\mu=b_j,\\qquad L_j(\\varphi)=\\{x:\\varphi(x)+\\psi_j\\le c(x,y_j)\\}$$",
+      "how": "半离散 OT 用于网格生成、蓝噪声采样、颜色量化和无线网络；它适合目标点不多但源分布复杂的情形。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "随机与在线 OT",
+      "alias": "stochastic OT",
+      "plain": "当分布只能通过样本访问，精确 OT 需要两两距离矩阵，成本 $O(n^2)$。随机 OT 每次只采样一小批点，估计梯度或对偶势，用随机优化更新。它适合流式数据和在线学习。",
+      "math": "随机 OT 的梯度估计用 mini-batch 的耦合或对偶势；SGD/Adam 更新势函数或映射参数。样本复杂度通常随 $1/\\sqrt{n}$，但常数和几何维度有关。",
+      "formula": "$$\\nabla_\\theta\\,\\mathbb E_{\\pi\\sim\\Pi(\\hat\\mu,\\hat\\nu)}\\left[\\int c\\,\\mathrm{d}\\pi\\right]\\approx\\frac1B\\sum_{b=1}^B\\nabla_\\theta\\,\\mathrm{OT}(\\hat\\mu_b,\\hat\\nu_b)$$",
+      "how": "随机 OT 用于大规模生成模型、域适应和在线匹配；它牺牲精确性换取可扩展性，收敛保证依赖批大小和分布假设。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "随机优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Benamou–Brenier 流求解",
+      "alias": "Benamou–Brenier solver",
+      "plain": "Benamou–Brenier 把 $W_2$ 写成“最小动能”的流体问题：找一条密度路径和速度场，满足连续性方程，使总动能最小。数值上可以用 proximal splitting、Newton 法或最优控制求解。它适合需要整条测地线的场景。",
+      "math": "$W_2^2=\\inf_{(\\rho,v)}\\int_0^1\\int\\rho|v|^2\\,\\mathrm{d}x\\,\\mathrm{d}t$，约束 $\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$，边界 $\\rho_0=\\mu,\\rho_1=\\nu$。离散后用交替方向法或牛顿法求解。",
+      "formula": "$$W_2^2(\\mu,\\nu)=\\inf_{\\rho,v}\\int_0^1\\int\\rho|v|^2\\,\\mathrm{d}x\\,\\mathrm{d}t\\quad\\text{s.t.}\\quad\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$$",
+      "how": "Benamou–Brenier 求解器用于位移插值、流体动画和最优控制；它给出整条路径，而不仅是距离值。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "连续性方程"
+        },
+        {
+          "id": "arnold",
+          "p": "流体"
+        }
+      ],
+      "deep": "",
+      "sim": "interp",
+      "label": "核心表述"
+    },
+    {
+      "name": "神经 OT",
+      "alias": "neural OT",
+      "plain": "神经 OT 用神经网络参数化传输映射或对偶势，直接从数据学习 OT。常见做法是 ICNN 参数化凸势、用对偶目标训练，或者用循环一致性学习映射。它把 OT 从“解一个 LP”变成“训练一个网络”。",
+      "math": "ICNN 势 $u_\\theta$ 凸，映射 $T_\\theta=\\nabla u_\\theta$；对偶损失 $\\sup_\\theta\\int\\varphi_\\theta\\,\\mathrm{d}\\mu+\\int\\varphi_\\theta^c\\,\\mathrm{d}\\nu$；或最小化 $\\int c(x,T_\\theta(x))\\,\\mathrm{d}\\mu$ 加 $T_\\theta$ 的逆一致性。",
+      "formula": "$$\\mathcal L(\\theta)=\\int\\varphi_\\theta\\,\\mathrm{d}\\mu+\\int\\varphi_\\theta^c\\,\\mathrm{d}\\nu$$",
+      "how": "神经 OT 用于高维生成模型、域适应和形状匹配；它可扩展，但训练不稳定、理论保证弱，需要仔细调参。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "sinkhorn2d",
+      "label": "核心表述"
+    },
+    {
+      "name": "复杂度与近似",
+      "alias": "complexity",
+      "plain": "OT 的精确算法在最坏情况下很贵：LP 的单纯形最坏指数时间，匈牙利 $O(n^3)$，网络单纯形实际快但无强保证。Sinkhorn 在固定 $\\varepsilon$ 下近似线性时间，但 $\\varepsilon$ 小的时候退化。没有免费的午餐。",
+      "math": "Sinkhorn 每次迭代 $O(n^2)$，迭代次数随 $1/\\varepsilon$ 增长；加速梯度法可以达到 $O(n^2\\sqrt{1/\\varepsilon})$ 级别的复杂度；近线性时间算法利用 Sinkhorn 的近似结构。精确 OT 的强多项式算法仍是大规模问题的挑战。",
+      "formula": "$$\\text{Sinkhorn: }O(n^2/\\varepsilon^2)\\ \\text{（量级）},\\qquad \\text{精确 LP: 最坏指数}$$",
+      "how": "复杂度分析决定算法选择；实际中还要考虑内存、并行度和数据稀疏性。对 $n=10^5$，显式 $n\\times n$ 矩阵已经不可行，必须用多尺度或低秩。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "软件生态与基准",
+      "alias": "software ecosystem",
+      "plain": "OT 的软件生态已经很成熟：POT 提供经典算法，OTT-JAX 支持 GPU 和可微，GeomLoss 专注核与 Sinkhorn 散度，KeOps 用符号矩阵省内存。选择工具要看规模、是否需要梯度、是否支持非平衡/多边际。",
+      "math": "POT（Python Optimal Transport）包含 EMD、Sinkhorn、 barycenter、GW；OTT-JAX 基于 JAX，支持 jit/vmap；GeomLoss 提供 Sinkhorn 散度和核；KeOps 用公式计算避免显式矩阵。",
+      "formula": "$$\\text{POT / OTT-JAX / GeomLoss / KeOps}$$",
+      "how": "工具选择影响实验复现；POT 适合教学和中小规模，OTT-JAX 适合 GPU 和大规模，GeomLoss 适合生成模型损失。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "基准与常见陷阱",
+      "alias": "benchmarks and pitfalls",
+      "plain": "OT 基准不能只看距离值：要同时看计划是否满足边缘、是否稀疏、对偶间隙、内存和运行时间。常见陷阱包括：忘记归一化权重、把 $W_2$ 和 $W_2^2$ 混用、在 $\\varepsilon$ 太小时下溢、把 Sinkhorn 的有偏距离当真实 OT。",
+      "math": "评估指标：边缘误差 $\\|\\pi\\mathbf1-\\mu\\|$、对偶间隙、计划稀疏度、运行时间、峰值内存。常见 bug：权重和不为 1、成本矩阵单位不一致、$\\varepsilon$ 与成本尺度不匹配。",
+      "formula": "$$\\text{边缘误差： }\\|\\pi\\mathbf{1}-\\mu\\|_1+\\|\\pi^\\top\\mathbf{1}-\\nu\\|_1$$",
+      "how": "严谨的基准让不同算法可比；在实际项目中，先检查边缘误差，再比较距离值，往往能发现隐蔽的 bug。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

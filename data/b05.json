@@ -1,0 +1,241 @@
+{
+  "id": "b05",
+  "num": "05",
+  "track": "数学",
+  "title": "熵正则与 Sinkhorn",
+  "subtitle": "entropic OT · matrix scaling · Sinkhorn divergence",
+  "intro": "精确 OT 是线性规划，规模一大就昂贵；而且最优计划常常是稀疏的，梯度对参数不友好。Cuturi 在 2013 年加了一项熵正则，把问题变成矩阵缩放：最优计划写成 $\\mathrm{diag}(a)K\\mathrm{diag}(b)$，交替更新 $a,b$ 就能收敛。这个看似简单的改动，让 OT 进入深度学习、单细胞和图形学。代价是解有偏、$\\varepsilon$ 难调、数值下溢；Sinkhorn 散度和 log-domain 技巧是对这些问题的回应。",
+  "nodes": [
+    {
+      "name": "熵正则 OT",
+      "alias": "entropic OT",
+      "plain": "精确 OT 只挑一个最优计划，熵正则则在运费之外加一项“计划有多分散”的惩罚。$\\varepsilon$ 大时计划更模糊、计算更稳定；$\\varepsilon$ 小时计划更尖锐、接近精确 OT。它像给运输问题加了一点温度。",
+      "math": "熵正则：$\\mathrm{OT}_\\varepsilon(\\mu,\\nu)=\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int c\\,\\mathrm{d}\\pi+\\varepsilon\\,\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$，或等价地加 $\\varepsilon\\int\\pi\\log\\pi$。离散时 $\\mathrm{OT}_\\varepsilon\\ge\\mathrm{OT}$，当 $\\varepsilon\\to0$ 时收敛到 OT（在适当条件下）。",
+      "formula": "$$\\mathrm{OT}_\\varepsilon(\\mu,\\nu)=\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int c\\,\\mathrm{d}\\pi+\\varepsilon\\,\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$$",
+      "how": "熵正则让 OT 可微、可用 GPU、可嵌入神经网络；它是 Sinkhorn、生成模型、域适应和单细胞轨迹的标准工具。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "sinkhorn2d",
+      "label": "核心表述"
+    },
+    {
+      "name": "KL 散度与正则化",
+      "alias": "KL regularization",
+      "plain": "KL 散度衡量计划 $\\pi$ 与乘积分布 $\\mu\\otimes\\nu$ 的差异。加 KL 后，问题严格凸，解唯一，而且形式非常简洁：$\\pi^\\star(x,y)=a(x)b(y)e^{-c(x,y)/\\varepsilon}$。$a,b$ 是拉格朗日乘子，负责满足边缘约束。",
+      "math": "对离散问题，$\\pi_{ij}=a_i b_j e^{-c_{ij}/\\varepsilon}$。对连续问题，$\\pi^\\star(\\mathrm{d}x,\\mathrm{d}y)=e^{(\\varphi(x)+\\psi(y)-c(x,y))/\\varepsilon}\\mu(\\mathrm{d}x)\\nu(\\mathrm{d}y)$。KL 的强凸性保证解存在唯一。",
+      "formula": "$$\\pi^\\star_{ij}=a_i b_j e^{-c_{ij}/\\varepsilon}$$",
+      "how": "KL 正则的指数形式让 Sinkhorn 可以用矩阵乘法实现；它也把 OT 和 Gibbs 测度、统计物理的配分函数联系起来。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "KL 散度"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Sinkhorn 迭代",
+      "alias": "Sinkhorn iterations",
+      "plain": "Sinkhorn 交替调整行和列：先缩放 $a$ 使行和等于 $\\mu$，再缩放 $b$ 使列和等于 $\\nu$，反复直到两边都满足。每次更新都是对角缩放，计算量主要是矩阵乘法 $Kb$ 和 $K^\\top a$。",
+      "math": "初始化 $b=1$，重复 $a\\leftarrow\\mu/(Kb)$、$b\\leftarrow\\nu/(K^\\top a)$，其中 $K_{ij}=e^{-c_{ij}/\\varepsilon}$，除法逐元素。收敛后 $\\pi=\\mathrm{diag}(a)K\\mathrm{diag}(b)$。",
+      "formula": "$$a\\leftarrow\\frac{\\mu}{Kb},\\qquad b\\leftarrow\\frac{\\nu}{K^\\top a},\\qquad \\pi=\\operatorname{diag}(a)K\\operatorname{diag}(b)$$",
+      "how": "Sinkhorn 是 OT 最常用的算法；它简单、可并行、可微；在 POT、OTT-JAX、GeomLoss 里都是核心例程。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "矩阵计算"
+        }
+      ],
+      "deep": "",
+      "sim": "sinkhorn2d",
+      "label": "核心表述"
+    },
+    {
+      "name": "矩阵缩放",
+      "alias": "matrix scaling",
+      "plain": "Sinkhorn 本质上是在做矩阵缩放：给 $K$ 左乘对角矩阵、右乘对角矩阵，使行和列和等于给定向量。这个问题在数值线性代数里叫“对角等价”，Sinkhorn 和 Knopp 在 1960 年代就研究过。OT 把它重新发现为熵正则的最优解。",
+      "math": "给定正矩阵 $K$ 和正向量 $r,c$，找对角 $D_1,D_2$ 使 $D_1KD_2$ 的行和为 $r$、列和为 $c$。Sinkhorn 迭代收敛当且仅当 $K$ 有全正对角支撑（或满足不可约条件）。",
+      "formula": "$$D_1KD_2\\mathbf{1}=r,\\qquad \\mathbf{1}^\\top D_1KD_2=c^\\top$$",
+      "how": "矩阵缩放用于交通流量估计、图像配准和概率表调整；它的收敛理论（Hilbert 度量）解释了 Sinkhorn 的线性收敛速度。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "矩阵计算"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "收敛性与 ε 依赖",
+      "alias": "convergence",
+      "plain": "固定 $\\varepsilon$ 时，Sinkhorn 以线性速度收敛，收敛率由 $K$ 的条件数或 Hilbert 度量决定。$\\varepsilon$ 越小，$K$ 越“尖”，条件数越差，收敛越慢，甚至下溢。实际使用要平衡精度和稳定性。",
+      "math": "Sinkhorn 在 Hilbert 度量下是压缩映射，压缩因子约为 $\\kappa(K)^{-1}$；迭代次数大致随 $1/\\varepsilon$ 增长。若 $\\varepsilon$ 太小，$e^{-c/\\varepsilon}$ 在双精度下下溢，需要 log-domain 或 ε-scaling。",
+      "formula": "$$\\|a^{(t+1)}-a^\\star\\|_H\\le\\kappa(K)^{-1}\\|a^{(t)}-a^\\star\\|_H$$",
+      "how": "收敛速度决定实际可用性；ε-scaling 从大 $\\varepsilon$ 逐步减小，用前一步的解热启动；log-domain 用 log-sum-exp 避免下溢。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "log-domain 稳定化",
+      "alias": "log-domain Sinkhorn",
+      "plain": "当 $\\varepsilon$ 很小时，$e^{-c/\\varepsilon}$ 会下溢成 0，Sinkhorn 直接失效。log-domain 版本在对数空间做加法，用 log-sum-exp 稳定地计算 $\\log(Kb)$ 和 $\\log(K^\\top a)$，代价是每次迭代更贵。",
+      "math": "令 $f_i=\\varepsilon\\log a_i$、$g_j=\\varepsilon\\log b_j$。更新为 $f_i=-\\varepsilon\\,\\mathrm{LSE}_j\\bigl((g_j-c_{ij})/\\varepsilon\\bigr)+\\varepsilon\\log\\mu_i$，其中 $\\mathrm{LSE}$ 是 log-sum-exp。",
+      "formula": "$$f_i\\leftarrow-\\varepsilon\\,\\mathrm{LSE}_j\\left(\\frac{g_j-c_{ij}}{\\varepsilon}\\right)+\\varepsilon\\log\\mu_i$$",
+      "how": "log-domain 是精确 OT 和高精度 Sinkhorn 的必备技巧；它在 GPU 上可用 fused log-sum-exp 加速，但内存和计算仍是大规模瓶颈。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值稳定"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Sinkhorn 散度",
+      "alias": "Sinkhorn divergence",
+      "plain": "熵正则 OT 有一个偏差：即使 $\\mu=\\nu$，$\\mathrm{OT}_\\varepsilon(\\mu,\\mu)$ 也不为零。Sinkhorn 散度把自传输项减掉，得到一个非负、零值当且仅当分布相同的“去偏”距离。它比原始熵正则 OT 更适合做损失函数。",
+      "math": "$S_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\frac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\frac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$。对 $\\varepsilon>0$，$S_\\varepsilon\\ge0$，且 $S_\\varepsilon(\\mu,\\nu)=0\\iff\\mu=\\nu$；当 $\\varepsilon\\to0$ 时收敛到 OT。",
+      "formula": "$$S_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\tfrac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\tfrac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$$",
+      "how": "Sinkhorn 散度用于生成模型、域适应和梯度流；它比原始熵正则 OT 更稳定，梯度在 $\\mu=\\nu$ 处不会爆炸。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "去偏与插值性质",
+      "alias": "debiasing",
+      "plain": "Sinkhorn 散度不仅去偏，还在 OT 和 MMD 之间插值：$\\varepsilon\\to0$ 时接近 OT，$\\varepsilon\\to\\infty$ 时接近 MMD（最大均值差异）。这给了一个可调的“几何 vs 核”光谱，用户可以用 $\\varepsilon$ 选择对局部结构还是全局均值敏感。",
+      "math": "当 $\\varepsilon\\to\\infty$，$S_\\varepsilon$ 的极限与 MMD 有关；当 $\\varepsilon\\to0$，$S_\\varepsilon\\to W_2^2$（在适当条件下）。Feydy 等人的实验显示，中等 $\\varepsilon$ 在样本效率和几何敏感性之间取得平衡。",
+      "formula": "$$\\varepsilon\\to0:\\ S_\\varepsilon\\to W_2^2,\\qquad \\varepsilon\\to\\infty:\\ S_\\varepsilon\\sim\\mathrm{MMD}$$",
+      "how": "这个插值性质让 Sinkhorn 散度成为通用的分布距离；在生成模型里，它比固定核的 MMD 更能捕捉几何，又比精确 OT 更易训练。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "ε→0 的极限",
+      "alias": "small epsilon limit",
+      "plain": "当 $\\varepsilon\\to0$，熵正则 OT 收敛到精确 OT，最优计划趋于稀疏。但数值上 $\\varepsilon$ 不能真的取 0：矩阵 $K$ 的条件数爆炸，Sinkhorn 迭代变慢，双精度下溢。实际做法是 ε-scaling 或直接用精确算法。",
+      "math": "在 $c$ 连续、$\\mu,\\nu$ 紧支撑时，$\\mathrm{OT}_\\varepsilon\\to\\mathrm{OT}$；最优计划 $\\pi_\\varepsilon$ 弱收敛到某个最优计划。收敛速度依赖成本函数的退化程度，可能很慢。",
+      "formula": "$$\\lim_{\\varepsilon\\downarrow0}\\mathrm{OT}_\\varepsilon(\\mu,\\nu)=\\mathrm{OT}(\\mu,\\nu)$$",
+      "how": "小 $\\varepsilon$ 用于需要精确匹配的场景；大 $\\varepsilon$ 用于稳定训练；ε-scaling 是两者之间的实用折中。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "非平衡 Sinkhorn",
+      "alias": "unbalanced Sinkhorn",
+      "plain": "实际数据常有质量不守恒：一个分布比另一个多、或者有异常点。非平衡 OT 允许边缘约束被软化，用 KL 或 $L^1$ 惩罚偏离边缘的程度。Sinkhorn 的更新变成带阻尼的缩放，质量可以“部分传输、部分丢弃”。",
+      "math": "非平衡 OT：$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi+\\tau_1\\mathrm{KL}(\\pi_1\\|\\mu)+\\tau_2\\mathrm{KL}(\\pi_2\\|\\nu)+\\varepsilon\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$。Sinkhorn 更新为 $a=(\\mu/(Kb))^{\\tau_1/(\\tau_1+\\varepsilon)}$ 等形式。",
+      "formula": "$$a\\leftarrow\\left(\\frac{\\mu}{Kb}\\right)^{\\frac{\\tau_1}{\\tau_1+\\varepsilon}},\\qquad b\\leftarrow\\left(\\frac{\\nu}{K^\\top a}\\right)^{\\frac{\\tau_2}{\\tau_2+\\varepsilon}}$$",
+      "how": "非平衡 OT 用于异常检测、单细胞发育（细胞增殖/死亡）、域适应和图像配准；它比平衡 OT 更容忍质量差异。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "GPU 与大规模实现",
+      "alias": "GPU Sinkhorn",
+      "plain": "Sinkhorn 的核心是矩阵乘法，天然适合 GPU。但 $n\\times n$ 的 $K$ 矩阵内存是 $O(n^2)$，点数上万就会爆显存。实用技巧包括分块、低秩近似、KeOps 符号矩阵、多尺度粗化，以及只保留稀疏计划。",
+      "math": "GPU 实现通常用分块矩阵乘法、半精度或 log-domain 融合核；KeOps 用符号矩阵避免显式存储 $K$；多尺度方法先在粗网格上求解，再插值到细网格。",
+      "formula": "$$\\text{内存 }O(n^2)\\ \\Longrightarrow\\ \\text{分块、低秩、多尺度}$$",
+      "how": "GPU Sinkhorn 用于大规模点云、单细胞和生成模型；内存是主要瓶颈，算法设计往往比硬件更重要。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "boyd",
+          "p": "矩阵计算"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

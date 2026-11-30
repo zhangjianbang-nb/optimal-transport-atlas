@@ -1,0 +1,241 @@
+{
+  "id": "b08",
+  "num": "08",
+  "track": "物理",
+  "title": "梯度流：JKO、Fokker–Planck 与统计物理",
+  "subtitle": "Wasserstein gradient flows · entropy · diffusion",
+  "intro": "物理里的扩散、热传导和多孔介质流动，都可以写成“自由能下降”的梯度流。普通梯度流用欧氏度量，Wasserstein 梯度流用最优传输的度量：每一步都找“搬运代价最小、同时让能量下降最多”的新分布。JKO 格式把这个思想变成隐式时间步：先惩罚搬运距离，再最小化能量。于是 Fokker–Planck、多孔介质方程、聚集-扩散方程都成了同一个几何框架里的不同能量。",
+  "nodes": [
+    {
+      "name": "能量泛函与第一变分",
+      "alias": "energy functional",
+      "plain": "梯度流需要一个能量。对概率密度 $\\rho$，常见能量包括势能 $\\int V\\rho$、内能 $\\int \\rho\\log\\rho$、相互作用能 $\\frac12\\int\\rho(W*\\rho)$。能量对密度的“第一变分” $\\delta\\mathcal F/\\delta\\rho$ 就像普通函数的梯度。",
+      "math": "能量 $\\mathcal F(\\rho)=\\int V\\rho\\,\\mathrm{d}x+\\int \\rho\\log\\rho\\,\\mathrm{d}x+\\frac12\\int\\rho(W*\\rho)\\,\\mathrm{d}x$。第一变分 $\\mu=\\delta\\mathcal F/\\delta\\rho=V+\\log\\rho+W*\\rho$（差一个常数）。",
+      "formula": "$$\\mathcal F(\\rho)=\\int V\\rho+\\int\\rho\\log\\rho+\\frac12\\int\\rho(W*\\rho)$$",
+      "how": "能量泛函统一了扩散、吸引和排斥；在机器学习中，能量模型、变分推断和粒子方法都用它；第一变分决定梯度流的速度场。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "变分法"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Wasserstein 梯度",
+      "alias": "Wasserstein gradient",
+      "plain": "在 Wasserstein 空间里，梯度不是普通函数导数，而是“沿最优传输方向的速度场”。梯度流方程是 $\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla\\mu)$，其中 $\\mu=\\delta\\mathcal F/\\delta\\rho$。这个形式自动保证质量守恒。",
+      "math": "Wasserstein 梯度流：$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$，$v=-\\nabla\\mu$，$\\mu=\\delta\\mathcal F/\\delta\\rho$。等价地 $\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla(\\delta\\mathcal F/\\delta\\rho))$。",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot\\left(\\rho\\nabla\\frac{\\delta\\mathcal F}{\\delta\\rho}\\right)$$",
+      "how": "Wasserstein 梯度用于 Fokker–Planck、多孔介质和聚集-扩散；它比欧氏梯度流更自然地处理质量守恒和几何约束。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "连续性方程"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "JKO 格式",
+      "alias": "JKO scheme",
+      "plain": "JKO 是 Wasserstein 梯度流的隐式欧拉格式：每一步先惩罚“搬到现在分布的距离”，再最小化能量。它把连续时间的梯度流拆成一串最优传输问题，每一步都有唯一解（在凸能量下）。",
+      "math": "JKO：$\\rho_{k+1}=\\arg\\min_{\\rho}\\frac{1}{2\\tau}W_2^2(\\rho,\\rho_k)+\\mathcal F(\\rho)$。当 $\\tau\\to0$，$\\rho_k$ 收敛到梯度流解；这是度量空间里梯度流的通用构造。",
+      "formula": "$$\\rho_{k+1}=\\arg\\min_{\\rho}\\left[\\frac{1}{2\\tau}W_2^2(\\rho,\\rho_k)+\\mathcal F(\\rho)\\right]$$",
+      "how": "JKO 用于证明扩散方程的存在性、构造数值格式和连接最优传输与 PDE；它是“最小化运动+能量”的物理直觉的数学化。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "变分法"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "jko",
+      "label": "核心表述"
+    },
+    {
+      "name": "Fokker–Planck 方程",
+      "alias": "Fokker–Planck",
+      "plain": "Fokker–Planck 描述粒子在势场中扩散：漂移把粒子拉向低势能，扩散把它摊开。它是 Wasserstein 梯度流，能量是自由能 $\\int V\\rho+\\beta^{-1}\\int\\rho\\log\\rho$。平衡态是 Gibbs 分布。",
+      "math": "$\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla V)+\\beta^{-1}\\Delta\\rho$。自由能 $\\mathcal F=\\int V\\rho+\\beta^{-1}\\int\\rho\\log\\rho$；梯度流速度 $v=-\\nabla(V+\\beta^{-1}\\log\\rho)$。平衡解 $\\rho_\\infty\\propto e^{-\\beta V}$。",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla V)+\\beta^{-1}\\Delta\\rho,\\qquad \\rho_\\infty\\propto e^{-\\beta V}$$",
+      "how": "Fokker–Planck 用于布朗运动、朗之万采样和扩散模型；它是 JKO 的标准例子，也是理解生成扩散过程的基础。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "扩散方程"
+        },
+        {
+          "id": "prob",
+          "p": "布朗运动"
+        }
+      ],
+      "deep": "",
+      "sim": "jko",
+      "label": "核心表述"
+    },
+    {
+      "name": "熵与自由能",
+      "alias": "entropy and free energy",
+      "plain": "自由能 = 平均势能 - 温度 × 熵。温度高时熵占主导，分布更宽；温度低时势能占主导，分布集中在低势能处。Wasserstein 梯度流让自由能单调下降，这就是热力学第二定律的几何版本。",
+      "math": "$\\mathcal F(\\rho)=\\int V\\rho+\\beta^{-1}\\int\\rho\\log\\rho$。熵 $S=-\\int\\rho\\log\\rho$，自由能 $F=U-\\beta^{-1}S$。沿梯度流，$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\mathcal F=-\\int\\rho|\\nabla\\mu|^2\\le0$。",
+      "formula": "$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\mathcal F(\\rho_t)=-\\int\\rho_t\\left|\\nabla\\frac{\\delta\\mathcal F}{\\delta\\rho}\\right|^2\\mathrm{d}x\\le0$$",
+      "how": "自由能用于统计物理、变分推断和采样；熵-自由能平衡决定相变和亚稳态；Wasserstein 梯度流给出收敛到平衡态的定量速率。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "prob",
+          "p": "统计物理"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "多孔介质方程",
+      "alias": "porous medium equation",
+      "plain": "多孔介质方程描述气体在多孔介质中的扩散：密度越高，扩散越快，因为通量正比于密度的幂。它是 Wasserstein 梯度流，能量是 $\\int\\rho^m/(m-1)$。解会出现紧支撑和有限传播速度，和线性热方程很不一样。",
+      "math": "$\\partial_t\\rho=\\Delta(\\rho^m)$，$m>1$。能量 $\\mathcal F(\\rho)=\\frac{1}{m-1}\\int\\rho^m$；梯度流速度 $v=-\\frac{m}{m-1}\\nabla\\rho^{m-1}$。解在有限时间内外扩，支撑边界以有限速度移动。",
+      "formula": "$$\\partial_t\\rho=\\Delta(\\rho^m),\\qquad \\mathcal F(\\rho)=\\frac{1}{m-1}\\int\\rho^m$$",
+      "how": "多孔介质方程用于地下水、等离子体和图像去噪；它是 Otto 微积分的旗舰例子，展示了 Wasserstein 几何如何解释非线性扩散。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "非线性 PDE"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Otto 形式计算",
+      "alias": "Otto calculus",
+      "plain": "Otto 把 Wasserstein 空间当成黎曼流形，用形式计算推导梯度流。把能量的一阶变分当作势，速度场取负梯度，连续性方程给出密度演化。这套计算不需要严格的泛函分析，就能快速得到正确的 PDE。",
+      "math": "形式计算：$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$，$v=-\\nabla\\mu$，$\\mu=\\delta\\mathcal F/\\delta\\rho$。Wasserstein 度量 $g_\\rho(v,w)=\\int\\rho\\langle v,w\\rangle$。对 $\\mathcal F=\\int\\rho\\log\\rho$，得到 $\\partial_t\\rho=\\Delta\\rho$。",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot\\left(\\rho\\nabla\\frac{\\delta\\mathcal F}{\\delta\\rho}\\right)$$",
+      "how": "Otto 计算用于快速推导扩散方程、聚集-扩散方程和量子梯度流；它是物理学家和数学家共享的“形式语言”。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "熵耗散与 HWI",
+      "alias": "entropy dissipation",
+      "plain": "梯度流不仅让能量下降，还给出耗散率。熵耗散不等式把熵的变化率、Fisher 信息和 Wasserstein 距离联系起来，形成 HWI 不等式。它是证明收敛速度、曲率条件和热核估计的工具。",
+      "math": "HWI：$\\mathrm{Ent}(\\mu)-\\mathrm{Ent}(\\nu)\\le W_2(\\mu,\\nu)\\sqrt{I(\\mu)}+\\frac{K}{2}W_2^2(\\mu,\\nu)$（符号依曲率而定），其中 $I$ 是 Fisher 信息。熵耗散 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\mathrm{Ent}=-I$。",
+      "formula": "$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\mathrm{Ent}(\\rho_t)=-I(\\rho_t),\\qquad I(\\rho)=\\int\\frac{|\\nabla\\rho|^2}{\\rho}$$",
+      "how": "熵耗散用于证明 Fokker–Planck 的指数收敛、Ricci 曲率下界的等价刻画和热核估计；它是 OT 与信息几何的桥梁。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "petersen",
+          "p": "曲率"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "曲率-熵等价",
+      "alias": "curvature-entropy equivalence",
+      "plain": "Lott–Sturm–Villani 理论说：Ricci 曲率下界等价于熵沿 Wasserstein 测地线的凸性。正曲率让测地线汇聚，熵变得更凸；负曲率让测地线发散，熵的凸性变弱。这把黎曼几何和分析绑在一起。",
+      "math": "若 $\\mathrm{Ric}\\ge K$，则 $\\mathrm{Ent}$ 沿 $W_2$ 测地线满足 $K$-凸性；反之，若对所有测地线成立，则流形满足 $\\mathrm{Ric}\\ge K$（在光滑情形）。这是 LSV 理论的核心。",
+      "formula": "$$\\mathrm{Ent}(\\mu_t)\\le(1-t)\\mathrm{Ent}(\\mu_0)+t\\mathrm{Ent}(\\mu_1)-\\frac{K}{2}t(1-t)W_2^2$$",
+      "how": "曲率-熵等价用于 Ricci 流、热核估计和广义相对论的能量条件；它说明 OT 不只是工具，而是几何的内在结构。",
+      "books": [
+        {
+          "id": "petersen",
+          "p": "Ricci 曲率"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Langevin 动力学",
+      "alias": "Langevin dynamics",
+      "plain": "朗之万方程是带噪声的梯度下降：粒子被势场拉向低处，同时被布朗运动踢来踢去。它的密度演化是 Fokker–Planck，平衡态是 Gibbs 分布。Wasserstein 梯度流给出确定性版本，噪声给出随机版本。",
+      "math": "$\\mathrm{d}X_t=-\\nabla V(X_t)\\,\\mathrm{d}t+\\sqrt{2\\beta^{-1}}\\,\\mathrm{d}W_t$。密度满足 $\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla V)+\\beta^{-1}\\Delta\\rho$；长期分布 $\\propto e^{-\\beta V}$。",
+      "formula": "$$\\mathrm{d}X_t=-\\nabla V(X_t)\\,\\mathrm{d}t+\\sqrt{2\\beta^{-1}}\\,\\mathrm{d}W_t$$",
+      "how": "朗之万动力学用于分子模拟、贝叶斯采样和扩散生成模型；Wasserstein 梯度流解释其确定性极限和收敛性。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "随机微分方程"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "jko",
+      "label": "核心表述"
+    },
+    {
+      "name": "聚集-扩散与热力学",
+      "alias": "aggregation-diffusion",
+      "plain": "聚集-扩散方程同时包含吸引（粒子互相靠近）和扩散（热运动摊开）。能量里既有相互作用势，又有熵。Wasserstein 梯度流描述这两股力量的平衡，能产生团簇、空洞和相变。",
+      "math": "$\\partial_t\\rho=\\nabla\\cdot(\\rho\\nabla(V+W*\\rho))+\\Delta(\\rho^m)$。能量 $\\mathcal F=\\int V\\rho+\\frac12\\int\\rho(W*\\rho)+\\frac{1}{m-1}\\int\\rho^m$。不同 $m$ 和 $W$ 给出不同的稳态。",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot\\bigl(\\rho\\nabla(V+W*\\rho)\\bigr)+\\Delta(\\rho^m)$$",
+      "how": "聚集-扩散用于群体行为、细胞黏附、星系形成和机器学习中的粒子优化；它是热力学第二定律在非平衡系统里的几何表述。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "非线性 PDE"
+        },
+        {
+          "id": "prob",
+          "p": "统计物理"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

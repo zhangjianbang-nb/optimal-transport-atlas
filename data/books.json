@@ -1,0 +1,144 @@
+{
+  "books": [
+    {
+      "id": "halmos",
+      "short": "Halmos, Measure Theory",
+      "author": "Paul R. Halmos",
+      "pages": 316,
+      "tags": [
+        "数学基础"
+      ],
+      "note": "GTM 18；测度、积分与概率的基础。"
+    },
+    {
+      "id": "real",
+      "short": "Stein & Shakarchi, Real Analysis",
+      "author": "Elias M. Stein, Rami Shakarchi",
+      "pages": 423,
+      "tags": [
+        "数学基础"
+      ],
+      "note": "Measure Theory, Integration, and Hilbert Spaces；实分析与测度论。"
+    },
+    {
+      "id": "conway",
+      "short": "Conway, A Course in Functional Analysis",
+      "author": "John B. Conway",
+      "pages": 414,
+      "tags": [
+        "数学基础"
+      ],
+      "note": "GTM 96；泛函分析、弱拓扑与凸性。"
+    },
+    {
+      "id": "evans",
+      "short": "Evans, Partial Differential Equations",
+      "author": "Lawrence C. Evans",
+      "pages": 775,
+      "tags": [
+        "PDE"
+      ],
+      "note": "PDE 标准教材；Monge–Ampère、守恒律与变分法。"
+    },
+    {
+      "id": "taylor",
+      "short": "Taylor, Partial Differential Equations I",
+      "author": "Michael E. Taylor",
+      "pages": 678,
+      "tags": [
+        "PDE"
+      ],
+      "note": "PDE 三卷本第一卷；线性与非线性方程。"
+    },
+    {
+      "id": "arnold",
+      "short": "Arnold, Mathematical Methods of Classical Mechanics",
+      "author": "V. I. Arnold",
+      "pages": 537,
+      "tags": [
+        "物理"
+      ],
+      "note": "GTM 60；经典力学、变分原理与流体几何。"
+    },
+    {
+      "id": "teschl",
+      "short": "Teschl, Mathematical Methods in Quantum Mechanics",
+      "author": "Gerald Teschl",
+      "pages": 370,
+      "tags": [
+        "物理"
+      ],
+      "note": "量子力学数学方法；Schrödinger 算子与谱理论。"
+    },
+    {
+      "id": "petersen",
+      "short": "Petersen, Riemannian Geometry",
+      "author": "Peter Petersen",
+      "pages": 413,
+      "tags": [
+        "几何"
+      ],
+      "note": "GTM 171；Ricci 曲率、测地线与比较定理。"
+    },
+    {
+      "id": "boyd",
+      "short": "Boyd & Vandenberghe, Convex Optimization",
+      "author": "Stephen Boyd, Lieven Vandenberghe",
+      "pages": 714,
+      "tags": [
+        "优化"
+      ],
+      "note": "凸优化、对偶与线性规划的标准参考。"
+    },
+    {
+      "id": "kress",
+      "short": "Kress, Numerical Analysis",
+      "author": "Rainer Kress",
+      "pages": 342,
+      "tags": [
+        "数值"
+      ],
+      "note": "GTM 181；数值线性代数、迭代法与误差分析。"
+    },
+    {
+      "id": "var",
+      "short": "Gelfand & Fomin, Calculus of Variations",
+      "author": "I. M. Gelfand, S. V. Fomin",
+      "pages": 240,
+      "tags": [
+        "数学基础"
+      ],
+      "note": "变分法入门；Euler–Lagrange 与最优控制。"
+    },
+    {
+      "id": "prob",
+      "short": "Klenke, Probability Theory",
+      "author": "Achim Klenke",
+      "pages": 638,
+      "tags": [
+        "概率"
+      ],
+      "note": "概率论教材；分布、收敛与随机过程。"
+    },
+    {
+      "id": "nielsen",
+      "short": "Nielsen & Chuang, Quantum Computation and Quantum Information",
+      "author": "Michael A. Nielsen, Isaac L. Chuang",
+      "pages": 710,
+      "tags": [
+        "量子"
+      ],
+      "note": "量子信息标准教材；密度矩阵、信道与纠缠。"
+    },
+    {
+      "id": "peskin",
+      "short": "Peskin & Schroeder, Quantum Field Theory",
+      "author": "Michael E. Peskin, Daniel V. Schroeder",
+      "pages": 842,
+      "tags": [
+        "物理"
+      ],
+      "note": "量子场论入门；路径积分与重整化。"
+    }
+  ]
+}

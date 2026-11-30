@@ -1,0 +1,241 @@
+{
+  "id": "b03",
+  "num": "03",
+  "track": "数学",
+  "title": "Wasserstein 空间与测地线",
+  "subtitle": "W_p metric · geodesics · displacement interpolation",
+  "intro": "Wasserstein 距离把“概率分布”变成一个有几何的空间：两个分布之间的距离是最优搬运代价，最优耦合给出它们之间的一条测地线。沿着这条测地线，质量不是瞬间跳过去，而是连续地、按比例地移动，这叫位移插值。于是我们可以谈分布的“中点”、切空间、曲率、梯度流。OT 的几何不是比喻：它有度量、有测地线、有曲率，甚至能把 Ricci 曲率写成熵的凸性。",
+  "nodes": [
+    {
+      "name": "W_p 作为度量",
+      "alias": "Wasserstein metric",
+      "plain": "$W_p$ 把两个概率分布的距离定义成“最优搬运代价的 $1/p$ 次方”。它不像 KL 散度那样在支撑不重叠时爆炸，而是随几何距离连续变化。$W_p$ 是概率空间上的真度量：对称、非负、满足三角不等式。",
+      "math": "对 $p\\ge1$，$W_p(\\mu,\\nu)=\\left(\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int|x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p}$。在 $\\mathcal P_p(X)$（$p$ 阶矩有限的测度）上，$W_p$ 是度量；$W_p(\\mu,\\nu)=0$ 当且仅当 $\\mu=\\nu$。",
+      "formula": "$$W_p(\\mu,\\nu)=\\left(\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int |x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p}$$",
+      "how": "$W_p$ 用于比较图像、点云、词嵌入分布和生成样本；它比 KL 更适合梯度下降，因为即使分布不重叠也有非零梯度。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "测度论"
+        },
+        {
+          "id": "real",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "三角不等式与粘合",
+      "alias": "triangle inequality、gluing",
+      "plain": "三角不等式不是显然的：要从 $\\mu$ 到 $\\nu$ 再到 $\\rho$，需要把两段最优计划“粘”起来。粘合引理说，如果 $\\pi_{12}$ 匹配 $(\\mu,\\nu)$、$\\pi_{23}$ 匹配 $(\\nu,\\rho)$，可以构造一个三元耦合，使前两段的条件分布与给定计划一致。于是 $W_p(\\mu,\\rho)\\le W_p(\\mu,\\nu)+W_p(\\nu,\\rho)$。",
+      "math": "粘合引理：给定 $\\pi_{12}\\in\\Pi(\\mu,\\nu)$ 和 $\\pi_{23}\\in\\Pi(\\nu,\\rho)$，存在 $\\pi_{123}$，其边缘为 $\\pi_{12},\\pi_{23}$。由此用 Minkowski 不等式证明 $W_p$ 的三角不等式。",
+      "formula": "$$W_p(\\mu,\\rho)\\le W_p(\\mu,\\nu)+W_p(\\nu,\\rho)$$",
+      "how": "粘合引理是 Wasserstein 空间几何的基石；它用于构造测地线、证明曲率条件和定义多边际耦合；在最优控制中对应路径的拼接。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "弱收敛与矩条件",
+      "alias": "weak convergence",
+      "plain": "在 $W_p$ 下收敛比弱收敛更强：不仅要分布收敛，还要 $p$ 阶矩收敛。反过来，若 $\\mu_n$ 弱收敛到 $\\mu$ 且 $p$ 阶矩收敛，则 $W_p(\\mu_n,\\mu)\\to0$。这使 Wasserstein 距离成为衡量“分布整体移动”的严格尺度。",
+      "math": "若 $\\mu_n\\Rightarrow\\mu$ 且 $\\int|x|^p\\,\\mathrm{d}\\mu_n\\to\\int|x|^p\\,\\mathrm{d}\\mu$，则 $W_p(\\mu_n,\\mu)\\to0$。在紧空间上，$W_p$ 与弱收敛等价；在非紧空间上，缺少矩条件时可能失败。",
+      "formula": "$$\\mu_n\\Rightarrow\\mu,\\quad \\int|x|^p\\mathrm{d}\\mu_n\\to\\int|x|^p\\mathrm{d}\\mu\\ \\Longrightarrow\\ W_p(\\mu_n,\\mu)\\to0$$",
+      "how": "这个等价性用于证明算法的收敛性；在生成模型中，$W_p$ 收敛意味着样本分布不仅概率接近，而且位置和尺度也接近。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "弱收敛"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "W_1 与有界 Lipschitz 对偶",
+      "alias": "W1 duality",
+      "plain": "$W_1$ 有最简单的对偶：它是 1-Lipschitz 函数上的期望差。因此 $W_1$ 可以写成“把分布看成线性泛函，在 Lipschitz 球上的对偶范数”。这也解释了为什么 $W_1$ 对异常值稳健：它只按距离线性惩罚。",
+      "math": "$W_1(\\mu,\\nu)=\\sup_{\\mathrm{Lip}(\\varphi)\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$。若 $X$ 有界，$W_1$ 与有界 Lipschitz 对偶等价；在 $\\mathbb R^d$ 上还可写成 $\\int_0^\\infty W_1(\\mu_t,\\nu_t)\\,\\mathrm{d}t$ 的切片形式。",
+      "formula": "$$W_1(\\mu,\\nu)=\\sup_{\\|\\varphi\\|_{\\mathrm{Lip}}\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$$",
+      "how": "$W_1$ 用于鲁棒统计、最优传输的线性规划、WGAN；它的对偶形式让“距离”变成可学习的函数，而不需要显式耦合。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "W_2 与二次成本",
+      "alias": "W2 quadratic",
+      "plain": "$W_2$ 用平方距离，优点是几何性质最好：最优映射是凸函数的梯度，测地线有显式公式，梯度流理论完整。代价是它对远距离异常值更敏感。物理里的动能、扩散和最优控制都自然落在 $W_2$。",
+      "math": "$W_2^2(\\mu,\\nu)=\\inf_\\pi\\int|x-y|^2\\,\\mathrm{d}\\pi$。当 $\\mu$ 绝对连续时，Brenier 定理给出最优映射 $T=\\nabla u$，$u$ 凸；测地线由 $\\mu_t=((1-t)x+tT(x))_\\#\\mu$ 给出。",
+      "formula": "$$W_2^2(\\mu,\\nu)=\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int |x-y|^2\\,\\mathrm{d}\\pi$$",
+      "how": "$W_2$ 是 JKO 梯度流、Fokker–Planck、Benamou–Brenier 和生成模型的主度量；它把概率分布空间变成类似黎曼流形的结构。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "测地线：从最优耦合到路径",
+      "alias": "geodesics",
+      "plain": "如果 $\\pi$ 是 $\\mu$ 到 $\\nu$ 的最优耦合，那么把每个质量点从 $x$ 沿直线移动到 $y$，就得到一条从 $\\mu$ 到 $\\nu$ 的路径。这条路径在 $W_2$ 下是测地线：它的长度正好等于 $W_2(\\mu,\\nu)$。",
+      "math": "对 $\\pi\\in\\Pi(\\mu,\\nu)$ 最优，定义 $\\mu_t=((1-t)\\,\\mathrm{proj}_X+t\\,\\mathrm{proj}_Y)_\\#\\pi$，$t\\in[0,1]$。则 $W_2(\\mu_s,\\mu_t)=(t-s)W_2(\\mu,\\nu)$，所以 $\\mu_t$ 是常数速度测地线。",
+      "formula": "$$\\mu_t=\\bigl((1-t)x+t y\\bigr)_\\#\\pi,\\qquad W_2(\\mu_s,\\mu_t)=(t-s)W_2(\\mu,\\nu)$$",
+      "how": "测地线用于形状插值、颜色迁移、动画和生成模型的连续路径；在物理中，它对应自由粒子的直线运动（无势能时的最优传输）。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "interp",
+      "label": "核心表述"
+    },
+    {
+      "name": "位移插值",
+      "alias": "displacement interpolation",
+      "plain": "位移插值不是把两个分布的密度做线性混合（那会留下重影），而是让每个质量点沿最优路径移动。中间时刻的分布是“移动中的质量”的快照，所以形状会连续变形，而不是淡入淡出。",
+      "math": "若 $\\mu$ 绝对连续且 $T=\\nabla u$ 是最优映射，则 $\\mu_t=(\\nabla u_t)_\\#\\mu$，其中 $\\nabla u_t=(1-t)\\,\\mathrm{id}+t\\nabla u$。密度满足连续性方程 $\\partial_t\\mu_t+\\nabla\\cdot(\\mu_t v_t)=0$，速度场 $v_t$ 是 $W_2$ 测地线的切向量。",
+      "formula": "$$\\mu_t=\\bigl((1-t)\\,\\mathrm{id}+t\\nabla u\\bigr)_\\#\\mu,\\qquad \\partial_t\\mu_t+\\nabla\\cdot(\\mu_t v_t)=0$$",
+      "how": "位移插值用于图像变形、形状平均、单细胞轨迹和生成模型的插值；它比线性像素插值更能保持几何结构。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "连续性方程"
+        }
+      ],
+      "deep": "",
+      "sim": "interp",
+      "label": "核心表述"
+    },
+    {
+      "name": "McCann 插值",
+      "alias": "McCann interpolation",
+      "plain": "McCann 把位移插值推广到凸成本：最优路径上的分布由“沿测地线移动”给出，并且位移凸性（displacement convexity）沿这条路径成立。这使许多能量泛函在 Wasserstein 空间里是凸的，从而 JKO 格式有唯一解。",
+      "math": "对 $c(x,y)=|x-y|^2/2$，McCann 插值 $\\mu_t=((1-t)x+t y)_\\#\\pi$ 是最优的；若泛函 $\\mathcal F$ 是位移凸的，则 $t\\mapsto\\mathcal F(\\mu_t)$ 是凸函数。这给出熵、势能等泛函的凸性。",
+      "formula": "$$\\mathcal F(\\mu_t)\\le(1-t)\\mathcal F(\\mu_0)+t\\mathcal F(\\mu_1)$$",
+      "how": "位移凸性是 JKO 梯度流、Wasserstein 重心和曲率理论的基石；它解释了为什么在 Wasserstein 空间里做凸优化比在普通密度空间更自然。",
+      "books": [
+        {
+          "id": "conway",
+          "p": "凸分析"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Otto 切空间",
+      "alias": "Otto calculus",
+      "plain": "Otto 把 Wasserstein 空间看成无穷维黎曼流形：切向量是速度场 $v=\\nabla\\varphi$，度量是 $\\int\\langle\\nabla\\varphi,\\nabla\\psi\\rangle\\,\\mathrm{d}\\mu$。连续性方程把速度场和密度变化连起来，于是梯度、散度、曲率都能在测度空间上定义。",
+      "math": "切空间 $T_\\mu\\mathcal P_2=\\overline{\\{\\nabla\\varphi:\\varphi\\in C_c^\\infty\\}}^{L^2(\\mu)}$。度量 $g_\\mu(\\nabla\\varphi,\\nabla\\psi)=\\int\\langle\\nabla\\varphi,\\nabla\\psi\\rangle\\,\\mathrm{d}\\mu$。连续性方程 $\\partial_t\\mu+\\nabla\\cdot(\\mu v)=0$ 定义路径的速度。",
+      "formula": "$$g_\\mu(\\nabla\\varphi,\\nabla\\psi)=\\int\\langle\\nabla\\varphi,\\nabla\\psi\\rangle\\,\\mathrm{d}\\mu,\\qquad \\partial_t\\mu+\\nabla\\cdot(\\mu v)=0$$",
+      "how": "Otto 微积分把 PDE 写成 Wasserstein 梯度流；它用于 Fokker–Planck、多孔介质、聚合-扩散方程，也是最优传输几何的核心语言。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "曲率与 Ricci 下界",
+      "alias": "Ricci curvature",
+      "plain": "Wasserstein 空间也有曲率。Lott–Sturm–Villani 理论把 Ricci 曲率下界 $\\mathrm{Ric}\\ge K$ 等价于熵沿 Wasserstein 测地线的凸性。直观上，正曲率让测地线“汇聚”，负曲率让它们“发散”；这跟黎曼几何的 Ricci 曲率是同一件事。",
+      "math": "若流形满足 $\\mathrm{Ric}\\ge K$，则熵泛函 $\\mathrm{Ent}(\\mu)=\\int\\rho\\log\\rho$ 沿 $W_2$ 测地线满足 $K$-凸性：$\\mathrm{Ent}(\\mu_t)\\le(1-t)\\mathrm{Ent}(\\mu_0)+t\\mathrm{Ent}(\\mu_1)-\\frac{K}{2}t(1-t)W_2^2$。",
+      "formula": "$$\\mathrm{Ent}(\\mu_t)\\le(1-t)\\mathrm{Ent}(\\mu_0)+t\\mathrm{Ent}(\\mu_1)-\\frac{K}{2}t(1-t)W_2^2(\\mu_0,\\mu_1)$$",
+      "how": "曲率条件用于证明扩散方程的收敛速度、热核估计和 Ricci 流；它把 OT 与黎曼几何、广义相对论的能量条件连接起来。",
+      "books": [
+        {
+          "id": "petersen",
+          "p": "Ricci 曲率"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "高斯分布间的 W_2",
+      "alias": "Gaussian Wasserstein",
+      "plain": "两个高斯分布之间的 $W_2$ 有闭式解：它由均值差和协方差矩阵的“矩阵平方根”给出。这个公式是 OT 中最常用的解析例子，也是高斯重心、线性高斯模型和生成模型评估的基础。",
+      "math": "若 $\\mu=\\mathcal N(m_1,\\Sigma_1)$、$\\nu=\\mathcal N(m_2,\\Sigma_2)$，则 $W_2^2(\\mu,\\nu)=\\|m_1-m_2\\|^2+\\mathrm{tr}(\\Sigma_1+\\Sigma_2-2(\\Sigma_1^{1/2}\\Sigma_2\\Sigma_1^{1/2})^{1/2})$。最优映射是仿射的：$T(x)=m_2+\\Sigma_1^{-1/2}(\\Sigma_1^{1/2}\\Sigma_2\\Sigma_1^{1/2})^{1/2}\\Sigma_1^{-1/2}(x-m_1)$。",
+      "formula": "$$W_2^2=\\|m_1-m_2\\|^2+\\operatorname{tr}\\left(\\Sigma_1+\\Sigma_2-2\\left(\\Sigma_1^{1/2}\\Sigma_2\\Sigma_1^{1/2}\\right)^{1/2}\\right)$$",
+      "how": "高斯 W_2 用于协方差对齐、高斯重心、卡尔曼滤波和生成模型的分布比较；它也是理解 Brenier 映射（仿射梯度）的最简单例子。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "高斯分布"
+        },
+        {
+          "id": "boyd",
+          "p": "矩阵计算"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

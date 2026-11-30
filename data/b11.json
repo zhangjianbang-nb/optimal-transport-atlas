@@ -1,0 +1,262 @@
+{
+  "id": "b11",
+  "num": "11",
+  "track": "AI",
+  "title": "人工智能：生成模型与表示学习",
+  "subtitle": "WGAN · WAE · Sinkhorn · neural OT",
+  "intro": "OT 进入 AI 的第一站是生成模型：WGAN 用 Kantorovich–Rubinstein 对偶代替 JS 散度，解决了对抗训练中梯度消失的问题；WAE 用自编码器加分布匹配；Sinkhorn 散度让 OT 可微、可训练。随后，OT 被用来做域适应、表示对齐、单细胞轨迹和结构化数据匹配。AI 看重的是 OT 的几何直觉和可微性，但也必须面对计算成本、样本复杂度和理论假设。",
+  "nodes": [
+    {
+      "name": "WGAN",
+      "alias": "Wasserstein GAN",
+      "plain": "WGAN 用 Wasserstein 距离代替 JS 散度训练生成器。判别器不再输出“真/假概率”，而是输出一个满足 Lipschitz 约束的实值函数；生成器的目标是让真实分布和生成分布在这个函数下的期望差最小。这样即使两个分布不重叠，梯度仍然存在。",
+      "math": "$\\min_G\\max_{\\|f\\|_L\\le1}\\mathbb E_{x\\sim p_{\\mathrm{data}}}[f(x)]-\\mathbb E_{z\\sim p_z}[f(G(z))]$。$f$ 是 critic，Lipschitz 约束通常用权重裁剪或梯度惩罚实现。",
+      "formula": "$$\\min_G\\max_{\\|f\\|_L\\le1}\\ \\mathbb E_{x\\sim p_{\\mathrm{data}}}[f(x)]-\\mathbb E_{z\\sim p_z}[f(G(z))]$$",
+      "how": "WGAN 用于图像生成、文本生成和音乐生成；它比原始 GAN 更稳定，但训练仍需要调参，Lipschitz 约束的实现会影响质量。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Kantorovich–Rubinstein 与 Lipschitz",
+      "alias": "Kantorovich–Rubinstein",
+      "plain": "WGAN 的理论核心是 Kantorovich–Rubinstein 公式：$W_1$ 等于 1-Lipschitz 函数上的期望差。于是判别器就是那个函数，生成器就是那个分布。这个公式把“比较分布”变成“训练一个受约束的函数”。",
+      "math": "$W_1(p,q)=\\sup_{\\|f\\|_L\\le1}\\mathbb E_p[f]-\\mathbb E_q[f]$。若 $f$ 的 Lipschitz 常数超过 1，对偶值会高估 $W_1$；若太小，会低估。",
+      "formula": "$$W_1(p,q)=\\sup_{\\|f\\|_L\\le1}\\left(\\mathbb E_p[f]-\\mathbb E_q[f]\\right)$$",
+      "how": "这个公式用于 WGAN、鲁棒优化和最优传输的统计估计；它解释了为什么 critic 不能随便放大。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "WGAN-GP",
+      "alias": "WGAN-GP",
+      "plain": "WGAN 的权重裁剪会把 critic 压得太死，导致训练不稳定。WGAN-GP 改用梯度惩罚：在真实样本和生成样本的连线上采样，惩罚梯度范数偏离 1。这样 critic 可以更自由，同时近似满足 Lipschitz 约束。",
+      "math": "$\\mathcal L=\\mathbb E_{\\tilde x}[D(\\tilde x)]-\\mathbb E_x[D(x)]+\\lambda\\mathbb E_{\\hat x}[(\\|\\nabla_{\\hat x}D(\\hat x)\\|_2-1)^2]$，其中 $\\hat x=\\epsilon x+(1-\\epsilon)\\tilde x$。",
+      "formula": "$$\\mathcal L_{\\mathrm{GP}}=\\lambda\\,\\mathbb E_{\\hat x}\\left[\\left(\\|\\nabla_{\\hat x}D(\\hat x)\\|_2-1\\right)^2\\right]$$",
+      "how": "WGAN-GP 是图像生成的标准基线；梯度惩罚比权重裁剪更稳定，但计算更贵，因为要对插值点求梯度。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "约束优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Wasserstein 自编码器",
+      "alias": "Wasserstein Auto-Encoder",
+      "plain": "WAE 把自编码器的潜变量分布匹配到先验，而不是逐点重建。它最小化重建损失加上潜变量聚合分布与先验的 Wasserstein 距离。这样潜空间更连续，生成质量更好。",
+      "math": "$\\min_{\\phi,\\theta}\\mathbb E_{x\\sim\\mu}[c(x,G_\\theta(z))]+\\lambda D_W(Q_Z,P_Z)$，其中 $Q_Z$ 是编码器推前的聚合分布。$D_W$ 可以用对抗或 MMD 近似。",
+      "formula": "$$\\min_{\\phi,\\theta}\\ \\mathbb E_{x\\sim\\mu}\\bigl[c(x,G_\\theta(z))\\bigr]+\\lambda D_W(Q_Z,P_Z)$$",
+      "how": "WAE 用于表示学习、生成建模和域适应；它比 VAE 的 KL 正则更灵活，能匹配任意先验。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Sinkhorn 生成模型",
+      "alias": "Sinkhorn generative models",
+      "plain": "Sinkhorn 散度是可微的 OT 距离，可以直接作为生成模型的损失。生成器把噪声变成样本，损失是生成分布与真实分布之间的 Sinkhorn 散度；训练时对散度做梯度下降。",
+      "math": "$\\min_\\theta S_\\varepsilon(\\mu_{\\mathrm{data}},\\mu_\\theta)$，其中 $\\mu_\\theta=G_\\theta\\#p_z$。$S_\\varepsilon$ 通过 Sinkhorn 迭代计算，梯度可以反传到生成器。",
+      "formula": "$$\\min_\\theta\\ S_\\varepsilon\\bigl(\\mu_{\\mathrm{data}},\\mu_\\theta\\bigr)$$",
+      "how": "Sinkhorn 生成模型用于图像、点云和分子生成；它比 WGAN 更稳定，但每次迭代要解 Sinkhorn，计算成本高。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "sinkhorn2d",
+      "label": "核心表述"
+    },
+    {
+      "name": "Sinkhorn 自编码器",
+      "alias": "Sinkhorn autoencoder",
+      "plain": "Sinkhorn 自编码器用 Sinkhorn 散度匹配潜变量分布与先验。编码器把数据映射到潜空间，解码器重建；潜空间的聚合分布通过 Sinkhorn 与先验对齐。它结合了 WAE 的思想和 Sinkhorn 的可微性。",
+      "math": "$\\mathcal L=\\mathbb E[c(x,\\mathrm{Dec}(\\mathrm{Enc}(x)))]+\\lambda S_\\varepsilon(Q_Z,P_Z)$。$Q_Z$ 是编码器推前分布，$P_Z$ 是先验（如高斯）。",
+      "formula": "$$\\mathcal L=\\mathbb E\\bigl[c(x,\\mathrm{Dec}(\\mathrm{Enc}(x)))\\bigr]+\\lambda S_\\varepsilon(Q_Z,P_Z)$$",
+      "how": "Sinkhorn 自编码器用于表示学习、聚类和生成；它比 VAE 的 KL 更几何，但 Sinkhorn 的计算限制了大规模应用。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "神经 OT",
+      "alias": "neural OT",
+      "plain": "神经 OT 用神经网络参数化传输映射或对偶势。最常见的是输入凸神经网络（ICNN）：网络对输入凸，梯度就是传输映射。训练用 Kantorovich 对偶或循环一致性，把 OT 的结构注入网络。",
+      "math": "ICNN 势 $u_\\theta$，映射 $T_\\theta=\\nabla u_\\theta$；对偶损失 $\\sup_\\theta\\int\\varphi_\\theta\\,\\mathrm{d}\\mu+\\int\\varphi_\\theta^c\\,\\mathrm{d}\\nu$。也可以用 $W_2$ 的循环一致性：$T$ 和 $T^{-1}$ 互逆。",
+      "formula": "$$\\mathcal L(\\theta)=\\int\\varphi_\\theta\\,\\mathrm{d}\\mu+\\int\\varphi_\\theta^c\\,\\mathrm{d}\\nu$$",
+      "how": "神经 OT 用于高维生成模型、域适应和形状匹配；它可扩展，但训练不稳定、理论保证弱，需要仔细正则化。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "sinkhorn2d",
+      "label": "核心表述"
+    },
+    {
+      "name": "域适应",
+      "alias": "domain adaptation",
+      "plain": "域适应要把源域上学到的模型迁移到目标域，但两个域的数据分布不同。OT 可以对齐源域和目标域的特征分布：找一个传输计划，把源样本搬到目标分布，同时保持标签关系。",
+      "math": "给定源分布 $\\mu_S$ 和目标 $\\mu_T$，求 OT 计划 $\\pi$；用 $\\pi$ 的耦合关系做样本重加权或特征对齐。分类器在源域训练，通过 OT 映射应用到目标域。",
+      "formula": "$$\\pi^\\star=\\arg\\min_{\\pi\\in\\Pi(\\mu_S,\\mu_T)}\\int c\\,\\mathrm{d}\\pi$$",
+      "how": "域适应用于跨域图像分类、语音识别和医疗诊断；OT 提供了比对抗训练更可解释的分布对齐。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "DeepJDOT",
+      "alias": "DeepJDOT",
+      "plain": "DeepJDOT 把 OT 放进深度网络的联合特征-标签空间：不仅对齐特征分布，还对齐“特征 + 标签”的联合分布。这样源域和目标域的同类样本会被拉近，分类边界更稳。",
+      "math": "DeepJDOT 的损失包括源域分类损失和联合分布 OT 项：$\\min\\mathcal L_{\\mathrm{cls}}+\\lambda\\mathrm{OT}(\\mu_S^{f,y},\\mu_T^{f,\\hat y})$，其中 $f$ 是特征，$y$ 是标签。",
+      "formula": "$$\\min\\ \\mathcal L_{\\mathrm{cls}}+\\lambda\\,\\mathrm{OT}\\bigl(\\mu_S^{f,y},\\mu_T^{f,\\hat y}\\bigr)$$",
+      "how": "DeepJDOT 用于无监督域适应、跨域分割和目标检测；它比只对齐特征的方法更能保持类条件结构。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "OT 与表示学习",
+      "alias": "representation learning",
+      "plain": "OT 可以用来对齐表示空间：把不同模态、不同语言或不同任务的嵌入分布搬到一起。它比逐点对齐更全局，能保持分布的几何结构。Wasserstein 嵌入、词移距离和跨模态检索都用这个思路。",
+      "math": "给定两个嵌入分布 $\\mu,\\nu$，求 OT 映射 $T$；用 $T$ 对齐样本或学习共享表示。词移距离（Word Mover's Distance）把文档看成词向量的质量分布，用 OT 比较文档。",
+      "formula": "$$T^\\star=\\arg\\min_{T_\\#\\mu=\\nu}\\int\\|T(x)-x\\|^2\\,\\mathrm{d}\\mu(x)$$",
+      "how": "表示学习中的 OT 用于跨语言词嵌入、跨模态检索和多任务学习；它提供了分布级的对齐信号，而不只是样本对的监督。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "OT 与公平、鲁棒性",
+      "alias": "fairness and robustness",
+      "plain": "OT 可以用来定义分布鲁棒优化：在 Wasserstein 球内考虑最坏分布，训练对分布漂移稳健的模型。它也可以用来衡量公平性：不同群体分布之间的距离，或把决策边界搬到更公平的位置。",
+      "math": "分布鲁棒优化：$\\min_\\theta\\sup_{\\mu:W_p(\\mu,\\hat\\mu)\\le\\rho}\\mathbb E_\\mu[\\ell_\\theta]$。公平性：用 OT 对齐不同群体的预测分布，或最小化群体间的 Wasserstein 距离。",
+      "formula": "$$\\min_\\theta\\sup_{\\mu:\\,W_p(\\mu,\\hat\\mu)\\le\\rho}\\mathbb E_\\mu[\\ell_\\theta]$$",
+      "how": "OT 鲁棒性用于对抗攻击防御、分布漂移和公平机器学习；它给出了“最坏分布”的几何定义，但计算和保守性仍是挑战。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "评估与基准",
+      "alias": "evaluation",
+      "plain": "生成模型的评估不能只看 FID；OT 距离（如 $W_2$、Sinkhorn 散度）能直接衡量样本分布与真实分布的几何差异。但 OT 距离对样本量敏感，高维估计有偏差，需要配合其他指标。",
+      "math": "常用指标：$W_2$ 的样本估计、Sinkhorn 散度、FID、MMD。OT 距离随样本量 $n$ 的收敛速度通常慢于参数率，高维时更慢；要报告样本量和估计方法。",
+      "formula": "$$\\hat W_p(\\hat\\mu_n,\\hat\\nu_n)\\ \\text{的偏差与方差依赖 }n\\text{ 和维度}$$",
+      "how": "评估时同时看几何距离、样本质量和多样性；OT 距离适合比较整体分布，但不擅长捕捉局部模式崩溃。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

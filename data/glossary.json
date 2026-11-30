@@ -1,0 +1,372 @@
+{
+  "terms": [
+    {
+      "dt": "最优传输（Optimal Transport）",
+      "dd": "把质量从一个分布搬到另一个分布、使总成本最小的一类数学问题。"
+    },
+    {
+      "dt": "蒙日问题（Monge problem）",
+      "dd": "要求一个映射 $T$ 把 $\\mu$ 推到 $\\nu$，并最小化 $\\int c(x,T(x))\\,\\mathrm{d}\\mu$。"
+    },
+    {
+      "dt": "康托洛维奇松弛（Kantorovich relaxation）",
+      "dd": "把映射换成联合分布（耦合），允许质量分裂；问题是线性规划。"
+    },
+    {
+      "dt": "耦合（Coupling）",
+      "dd": "联合分布 $\\pi$，其两个边缘分别等于给定的 $\\mu$ 和 $\\nu$。"
+    },
+    {
+      "dt": "传输计划（Transport plan）",
+      "dd": "耦合的另一个名字；离散时是一个行和、列和固定的矩阵。"
+    },
+    {
+      "dt": "推前测度（Pushforward）",
+      "dd": "$(T_\\#\\mu)(B)=\\mu(T^{-1}(B))$；把 $\\mu$ 的质量按 $T$ 搬过去。"
+    },
+    {
+      "dt": "成本函数（Cost）",
+      "dd": "搬一单位质量从 $x$ 到 $y$ 的代价，常取 $|x-y|$ 或 $|x-y|^2$。"
+    },
+    {
+      "dt": "地面距离（Ground distance）",
+      "dd": "定义在空间上的基础距离，用来构造运输成本。"
+    },
+    {
+      "dt": "Wasserstein 距离",
+      "dd": "最优运输成本开 $p$ 次方；$W_p$ 是概率空间上的度量（$p\\ge1$）。"
+    },
+    {
+      "dt": "$p$-Wasserstein",
+      "dd": "$W_p=(\\inf_\\pi\\int|x-y|^p\\,\\mathrm{d}\\pi)^{1/p}$。"
+    },
+    {
+      "dt": "$W_1$",
+      "dd": "用 $|x-y|$ 成本的 Wasserstein 距离；有 1-Lipschitz 对偶公式。"
+    },
+    {
+      "dt": "$W_2$",
+      "dd": "用平方成本的 Wasserstein 距离；有 Brenier 定理、测地线和梯度流。"
+    },
+    {
+      "dt": "$W_\\infty$",
+      "dd": "控制最大位移的 Wasserstein 距离；常用于形状匹配和极小极大问题。"
+    },
+    {
+      "dt": "对偶（Duality）",
+      "dd": "把极小化运输成本写成极大化势函数收益的等价问题。"
+    },
+    {
+      "dt": "Kantorovich 对偶",
+      "dd": "$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi=\\sup_{\\varphi+\\psi\\le c}\\int\\varphi\\,\\mathrm{d}\\mu+\\int\\psi\\,\\mathrm{d}\\nu$。"
+    },
+    {
+      "dt": "$c$-变换（c-transform）",
+      "dd": "$\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$；把势修正成满足约束的最优形式。"
+    },
+    {
+      "dt": "$c$-凸（c-convex）",
+      "dd": "等于某个函数 $c$-变换的函数；对偶势通常取 $c$-凸。"
+    },
+    {
+      "dt": "$c$-梯度（c-gradient）",
+      "dd": "由 $\\nabla_y c(x,\\cdot)$ 的逆定义的映射；二次成本下就是普通梯度。"
+    },
+    {
+      "dt": "循环单调性（Cyclical monotonicity）",
+      "dd": "最优耦合支撑集的闭环不等式；是最优性的几何刻画。"
+    },
+    {
+      "dt": "互补松弛（Complementary slackness）",
+      "dd": "正流量只出现在价格约束取等号的边上。"
+    },
+    {
+      "dt": "Kantorovich 势",
+      "dd": "对偶问题中的函数 $\\varphi,\\psi$；可解释为价格或势能。"
+    },
+    {
+      "dt": "Kantorovich–Rubinstein 公式",
+      "dd": "$W_1=\\sup_{\\mathrm{Lip}\\le1}\\int\\varphi\\,\\mathrm{d}(\\mu-\\nu)$。"
+    },
+    {
+      "dt": "Lipschitz 常数",
+      "dd": "函数值变化不超过输入距离变化的倍数；WGAN 的 critic 需满足它。"
+    },
+    {
+      "dt": "影子价格",
+      "dd": "对偶变量；表示放松一单位约束时目标值的边际变化。"
+    },
+    {
+      "dt": "分配问题（Assignment）",
+      "dd": "两边点数相同、权重相等的 OT；最优解是置换。"
+    },
+    {
+      "dt": "匈牙利算法",
+      "dd": "用增广路径求最小成本分配的 $O(n^3)$ 算法。"
+    },
+    {
+      "dt": "拍卖算法",
+      "dd": "用价格和出价求解分配/OT 的算法，适合并行和稀疏问题。"
+    },
+    {
+      "dt": "网络单纯形",
+      "dd": "利用运输网络结构的最小费用流算法，精确且实际很快。"
+    },
+    {
+      "dt": "运输问题",
+      "dd": "有仓库、客户、运费和供需约束的最小费用流问题。"
+    },
+    {
+      "dt": "全幺模（Totally unimodular）",
+      "dd": "约束矩阵的所有子方阵行列式为 0 或 ±1，保证 LP 顶点是整数。"
+    },
+    {
+      "dt": "线性规划（LP）",
+      "dd": "目标线性、约束线性的优化；离散 OT 是标准 LP。"
+    },
+    {
+      "dt": "对偶间隙（Duality gap）",
+      "dd": "原问题与对偶问题目标值之差；为零表示强对偶。"
+    },
+    {
+      "dt": "Brenier 定理",
+      "dd": "二次成本、$\\mu$ 绝对连续时，最优映射是凸势的梯度，且唯一。"
+    },
+    {
+      "dt": "极分解（Polar factorization）",
+      "dd": "把向量场分解成保测度重排与凸梯度的复合。"
+    },
+    {
+      "dt": "Monge–Ampère 方程",
+      "dd": "$g(\\nabla u)\\det D^2u=f$；Brenier 势满足的非线性 PDE。"
+    },
+    {
+      "dt": "位移凸性（Displacement convexity）",
+      "dd": "泛函沿 Wasserstein 测地线是凸的；熵、势能等常满足。"
+    },
+    {
+      "dt": "McCann 插值",
+      "dd": "沿最优传输测地线定义的分布插值；位移凸性的载体。"
+    },
+    {
+      "dt": "测地线（Geodesic）",
+      "dd": "长度等于两端距离的路径；OT 中由最优耦合给出。"
+    },
+    {
+      "dt": "位移插值（Displacement interpolation）",
+      "dd": "让质量沿最优路径移动得到的中间分布，不是密度线性混合。"
+    },
+    {
+      "dt": "Wasserstein 空间",
+      "dd": "带 $W_p$ 度量的概率测度空间；有测地线、切空间和曲率。"
+    },
+    {
+      "dt": "Otto 微积分",
+      "dd": "把 Wasserstein 空间当黎曼流形做形式计算；导出梯度流 PDE。"
+    },
+    {
+      "dt": "切空间（Tangent space）",
+      "dd": "由梯度向量场 $\\nabla\\varphi$ 在 $L^2(\\mu)$ 中张成的空间。"
+    },
+    {
+      "dt": "Ricci 曲率",
+      "dd": "描述体积沿测地线如何变化的曲率；与熵凸性等价。"
+    },
+    {
+      "dt": "Lott–Sturm–Villan 理论",
+      "dd": "Ricci 下界等价于熵沿 $W_2$ 测地线的凸性。"
+    },
+    {
+      "dt": "熵（Entropy）",
+      "dd": "$-\\int\\rho\\log\\rho$；衡量分布的分散程度。"
+    },
+    {
+      "dt": "相对熵（KL divergence）",
+      "dd": "$\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$；衡量计划偏离乘积分布的程度。"
+    },
+    {
+      "dt": "自由能（Free energy）",
+      "dd": "平均势能减去温度乘熵；Fokker–Planck 的能量。"
+    },
+    {
+      "dt": "熵正则（Entropic regularization）",
+      "dd": "在 OT 目标中加 $\\varepsilon\\mathrm{KL}$，使问题严格凸、可微。"
+    },
+    {
+      "dt": "Sinkhorn 算法",
+      "dd": "交替缩放行和列求解熵正则 OT；$a\\leftarrow\\mu/(Kb)$、$b\\leftarrow\\nu/(K^\\top a)$。"
+    },
+    {
+      "dt": "矩阵缩放（Matrix scaling）",
+      "dd": "用对角矩阵左乘右乘，使矩阵行和列和等于给定向量。"
+    },
+    {
+      "dt": "Hilbert 度量",
+      "dd": "正向量之间的射影度量；用于证明 Sinkhorn 线性收敛。"
+    },
+    {
+      "dt": "log-domain",
+      "dd": "在对数空间做 Sinkhorn，用 log-sum-exp 避免下溢。"
+    },
+    {
+      "dt": "Sinkhorn 散度",
+      "dd": "去偏的熵正则 OT：$S_\\varepsilon=\\mathrm{OT}_\\varepsilon(\\mu,\\nu)-\\frac12\\mathrm{OT}_\\varepsilon(\\mu,\\mu)-\\frac12\\mathrm{OT}_\\varepsilon(\\nu,\\nu)$。"
+    },
+    {
+      "dt": "去偏（Debiasing）",
+      "dd": "减去自传输项，使距离在 $\\mu=\\nu$ 时为零。"
+    },
+    {
+      "dt": "非平衡 OT（Unbalanced OT）",
+      "dd": "软化边缘约束，允许总质量不同；用 KL 惩罚偏离边缘。"
+    },
+    {
+      "dt": "部分 OT（Partial OT）",
+      "dd": "只传输一部分质量，其余丢弃；加质量惩罚。"
+    },
+    {
+      "dt": "多边际 OT（Multi-marginal OT）",
+      "dd": "同时匹配 $k$ 个分布；耦合是 $k$ 元联合分布。"
+    },
+    {
+      "dt": "切片 OT（Sliced OT）",
+      "dd": "投影到一维方向，算一维 OT 再平均；计算快。"
+    },
+    {
+      "dt": "Radon 变换",
+      "dd": "沿所有直线积分；切片重心用它反投影。"
+    },
+    {
+      "dt": "Wasserstein 重心",
+      "dd": "$\\arg\\min_\\mu\\sum_i\\lambda_iW_2^2(\\mu,\\mu_i)$；分布的几何平均。"
+    },
+    {
+      "dt": "固定支撑重心",
+      "dd": "重心支撑点固定，只优化质量；可写成 LP。"
+    },
+    {
+      "dt": "自由支撑重心",
+      "dd": "支撑位置也优化；非凸，容易局部最优。"
+    },
+    {
+      "dt": "高斯重心",
+      "dd": "高斯分布的重心；均值加权平均，协方差满足矩阵不动点方程。"
+    },
+    {
+      "dt": "重心方程",
+      "dd": "$\\sum_i\\lambda_iT_i(x)=x$；Agueh–Carlier 的刻画。"
+    },
+    {
+      "dt": "梯度流（Gradient flow）",
+      "dd": "沿能量下降方向的演化；Wasserstein 梯度流保持质量守恒。"
+    },
+    {
+      "dt": "JKO 格式",
+      "dd": "$\\rho_{k+1}=\\arg\\min\\frac{1}{2\\tau}W_2^2(\\rho,\\rho_k)+\\mathcal F(\\rho)$；隐式欧拉。"
+    },
+    {
+      "dt": "Fokker–Planck 方程",
+      "dd": "描述漂移-扩散的密度演化；是自由能的 Wasserstein 梯度流。"
+    },
+    {
+      "dt": "多孔介质方程",
+      "dd": "$\\partial_t\\rho=\\Delta(\\rho^m)$；$\\int\\rho^m/(m-1)$ 的梯度流。"
+    },
+    {
+      "dt": "聚集-扩散方程",
+      "dd": "吸引、排斥和扩散共同作用的梯度流；能形成团簇。"
+    },
+    {
+      "dt": "Langevin 动力学",
+      "dd": "带噪声的梯度下降；密度满足 Fokker–Planck。"
+    },
+    {
+      "dt": "Benamou–Brenier 公式",
+      "dd": "把 $W_2$ 写成最小动能的流体变分问题。"
+    },
+    {
+      "dt": "连续性方程",
+      "dd": "$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$；质量守恒。"
+    },
+    {
+      "dt": "无压 Euler",
+      "dd": "没有压力的 Euler 方程；OT 测地线对应其 Lagrangian 解。"
+    },
+    {
+      "dt": "不可压 Euler",
+      "dd": "$\\operatorname{div}v=0$ 的 Euler 方程；$\\mathrm{SDiff}$ 上的测地线。"
+    },
+    {
+      "dt": "Schrödinger 桥",
+      "dd": "固定两端边缘、最小化相对熵的随机路径问题。"
+    },
+    {
+      "dt": "扩散 Schrödinger 桥",
+      "dd": "用扩散过程实现的 Schrödinger 桥；用于生成模型和翻译。"
+    },
+    {
+      "dt": "得分匹配（Score matching）",
+      "dd": "学习 $\\nabla\\log p_t$ 的方法；扩散生成模型的核心。"
+    },
+    {
+      "dt": "量子耦合",
+      "dd": "二分密度矩阵，偏迹等于给定边缘；量子 OT 的可行集。"
+    },
+    {
+      "dt": "非交换 Wasserstein",
+      "dd": "用密度矩阵和非交换导数定义的 Wasserstein 度量。"
+    },
+    {
+      "dt": "量子 Wasserstein",
+      "dd": "量子态之间的 OT 距离；如一阶 Hamming 型距离。"
+    },
+    {
+      "dt": "Gromov–Wasserstein",
+      "dd": "比较两个度量空间距离结构的 OT 距离；不要求共同坐标。"
+    },
+    {
+      "dt": "融合 Gromov–Wasserstein",
+      "dd": "同时利用结构和节点特征的 GW 变体。"
+    },
+    {
+      "dt": "神经 OT（Neural OT）",
+      "dd": "用神经网络参数化传输映射或对偶势的 OT。"
+    },
+    {
+      "dt": "ICNN",
+      "dd": "输入凸神经网络；其梯度可作为 Brenier 映射。"
+    },
+    {
+      "dt": "WGAN",
+      "dd": "用 Wasserstein 距离和 Lipschitz critic 训练的生成对抗网络。"
+    },
+    {
+      "dt": "WAE",
+      "dd": "Wasserstein 自编码器；匹配聚合后验与先验。"
+    },
+    {
+      "dt": "域适应（Domain adaptation）",
+      "dd": "把源域模型迁移到分布不同的目标域；OT 用于分布对齐。"
+    },
+    {
+      "dt": "Waddington-OT",
+      "dd": "用 OT 推断单细胞发育轨迹的方法。"
+    },
+    {
+      "dt": "TrajectoryNet",
+      "dd": "用连续时间网络和 OT 正则建模细胞动态。"
+    },
+    {
+      "dt": "因果 OT（Causal OT）",
+      "dd": "只允许尊重因果序的传输计划；用于时空和因果推断。"
+    },
+    {
+      "dt": "量子通道",
+      "dd": "完全正的保迹映射；可视为量子 OT 的广义传输计划。"
+    },
+    {
+      "dt": "样本复杂度",
+      "dd": "用 $n$ 个样本估计 OT 距离时，误差随 $n$ 和维度衰减的速率。"
+    }
+  ]
+}

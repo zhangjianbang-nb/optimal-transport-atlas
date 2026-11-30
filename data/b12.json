@@ -1,0 +1,241 @@
+{
+  "id": "b12",
+  "num": "12",
+  "track": "AI",
+  "title": "单细胞、图与前沿扩展",
+  "subtitle": "Waddington-OT · Gromov–Wasserstein · partial/unbalanced",
+  "intro": "OT 的应用边界一直在扩张。单细胞生物学用 Waddington-OT 推断细胞发育轨迹；图匹配用 Gromov–Wasserstein 比较度量空间；部分 OT 和非平衡 OT 处理质量不守恒、只匹配一部分的场景；多边际 OT 同时对齐多个分布；切片 OT 把高维问题降成一维。这些扩展共同回答一个问题：当两个分布不在同一个空间、质量不守恒、或者有多个条件时，OT 还能怎么用？",
+  "nodes": [
+    {
+      "name": "Waddington-OT",
+      "alias": "Waddington-OT",
+      "plain": "Waddington-OT 用 OT 推断细胞发育轨迹：不同时间点的单细胞表达谱是分布，OT 把早期细胞“搬”到后期细胞，给出发育路径。它结合了熵正则、增长项和不平衡质量，能处理细胞增殖和死亡。",
+      "math": "给定时间点 $t$ 和 $t+1$ 的表达分布 $\\mu_t,\\mu_{t+1}$，求熵正则 OT 计划 $\\pi_t$，并加入细胞增长因子 $g$；通过链式耦合构造轨迹。WOT 用 Sinkhorn 求解大规模问题。",
+      "formula": "$$\\pi_t=\\arg\\min_{\\pi\\in\\Pi(\\mu_t,\\mu_{t+1})}\\int c\\,\\mathrm{d}\\pi+\\varepsilon\\,\\mathrm{KL}(\\pi\\|\\mu_t\\otimes\\mu_{t+1})$$",
+      "how": "WOT 用于重编程、发育和疾病轨迹；它把“细胞命运”变成可计算的传输计划，但轨迹推断依赖时间点和成本选择。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "TrajectoryNet",
+      "alias": "TrajectoryNet",
+      "plain": "TrajectoryNet 用连续时间网络建模细胞动态：学习一个速度场，使细胞分布沿最优传输路径演化。它把 OT 作为正则项，约束轨迹的“搬运成本”，同时用神经网络拟合表达数据。",
+      "math": "TrajectoryNet 学习速度场 $v_\\theta(x,t)$，用常微分方程 $\\dot x=v_\\theta(x,t)$ 演化分布；损失包括数据拟合、OT 正则和速度场平滑。",
+      "formula": "$$\\dot x=v_\\theta(x,t),\\qquad \\mathcal L=\\text{数据拟合}+\\lambda\\,\\mathrm{OT}(x(0),x(1))$$",
+      "how": "TrajectoryNet 用于单细胞轨迹、药物响应和发育动力学；它比离散 WOT 更连续，但训练更复杂。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Gromov–Wasserstein",
+      "alias": "Gromov–Wasserstein",
+      "plain": "Gromov–Wasserstein（GW）比较两个度量空间的结构，而不要求它们在同一坐标系里。它寻找一个耦合，使两边距离矩阵在耦合下的差异最小。GW 用于图匹配、分子比较和流形对齐。",
+      "math": "GW 距离：$\\mathrm{GW}(\\mu,\\nu)=\\min_{\\pi\\in\\Pi(\\mu,\\nu)}\\sum_{i,j,k,l}|d_X(i,k)-d_Y(j,l)|^2\\pi_{ij}\\pi_{kl}$。它是二次分配问题的松弛，通常非凸。",
+      "formula": "$$\\mathrm{GW}=\\min_{\\pi\\in\\Pi(\\mu,\\nu)}\\sum_{i,j,k,l}\\bigl|d_X(i,k)-d_Y(j,l)\\bigr|^2\\pi_{ij}\\pi_{kl}$$",
+      "how": "GW 用于图匹配、分子性质预测和跨语言对齐；它不依赖特征坐标，但计算是二次分配，通常用 Frank–Wolfe 或 Sinkhorn 近似。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图算法"
+        },
+        {
+          "id": "boyd",
+          "p": "优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "融合 Gromov–Wasserstein",
+      "alias": "fused GW",
+      "plain": "融合 GW 在结构匹配的同时利用节点特征：目标既保持距离结构，又让特征相近的点匹配。它比纯 GW 更灵活，适合带属性的图、分子和知识图谱。",
+      "math": "FGW：$\\min_\\pi(1-\\alpha)\\sum_{i,j}c_{ij}\\pi_{ij}+\\alpha\\,\\mathrm{GW}(\\pi)$，其中 $c_{ij}$ 是特征成本，$\\alpha$ 平衡结构与特征。",
+      "formula": "$$\\mathrm{FGW}=\\min_\\pi(1-\\alpha)\\sum_{i,j}c_{ij}\\pi_{ij}+\\alpha\\,\\mathrm{GW}(\\pi)$$",
+      "how": "FGW 用于分子图、社交网络和跨模态匹配；$\\alpha$ 的选择决定结构还是特征主导。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图算法"
+        },
+        {
+          "id": "boyd",
+          "p": "优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "部分 OT",
+      "alias": "partial OT",
+      "plain": "部分 OT 不要求把所有质量都搬完，只匹配一部分。它适合异常点、缺失数据或“只关心共同部分”的场景。目标里加一个质量惩罚，决定搬多少、丢多少。",
+      "math": "部分 OT：$\\inf_{\\pi}\\int c\\,\\mathrm{d}\\pi+\\lambda(\\mu(X)-\\pi(X\\times Y))$，允许边缘不等式而非等式。等价于在耦合上加质量约束 $\\pi(X\\times Y)\\le1$。",
+      "formula": "$$\\inf_{\\pi\\ge0}\\int c\\,\\mathrm{d}\\pi+\\lambda\\bigl(\\mu(X)-\\pi(X\\times Y)\\bigr)$$",
+      "how": "部分 OT 用于鲁棒匹配、图像配准和异常检测；它比平衡 OT 更容忍离群点，但“丢多少”需要调参。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "非平衡 OT",
+      "alias": "unbalanced OT",
+      "plain": "非平衡 OT 允许两个分布的总质量不同，边缘约束被软化。它适合细胞增殖/死亡、交通流量变化和缺失数据。Sinkhorn 的阻尼更新可以求解。",
+      "math": "非平衡 OT：$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi+\\tau_1\\mathrm{KL}(\\pi_1\\|\\mu)+\\tau_2\\mathrm{KL}(\\pi_2\\|\\nu)+\\varepsilon\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$。$\\tau$ 控制边缘约束的强度。",
+      "formula": "$$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi+\\tau_1\\mathrm{KL}(\\pi_1\\|\\mu)+\\tau_2\\mathrm{KL}(\\pi_2\\|\\nu)$$",
+      "how": "非平衡 OT 用于单细胞、域适应和异常检测；它比平衡 OT 更现实，但理论性质（如度量性）更复杂。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "多边际 OT",
+      "alias": "multi-marginal OT",
+      "plain": "多边际 OT 同时匹配三个或更多分布。耦合是高维联合分布，边缘分别固定。它用于多视图匹配、量子多体和时间序列对齐。计算复杂度随边际数指数增长。",
+      "math": "多边际 OT：$\\inf_{\\pi\\in\\Pi(\\mu_1,\\dots,\\mu_k)}\\int c(x_1,\\dots,x_k)\\,\\mathrm{d}\\pi$。对偶是 $k$ 个势函数之和，约束 $\\sum_i\\varphi_i(x_i)\\le c$。",
+      "formula": "$$\\inf_{\\pi\\in\\Pi(\\mu_1,\\dots,\\mu_k)}\\int c(x_1,\\dots,x_k)\\,\\mathrm{d}\\pi$$",
+      "how": "多边际 OT 用于量子纠缠、多视图学习和条件生成；它比两边 OT 难得多，通常需要低秩或结构化成本。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "切片 OT",
+      "alias": "sliced OT",
+      "plain": "切片 OT 把高维分布投影到一维方向，在一维上算 OT（分位数对齐），再对所有方向平均。它把高维问题降成一维，计算快，适合大规模数据。",
+      "math": "$\\mathrm{SW}_p(\\mu,\\nu)=\\int_{S^{d-1}}W_p(\\Pi_\\theta\\#\\mu,\\Pi_\\theta\\#\\nu)\\,\\mathrm{d}\\theta$。离散时采样有限方向，用一维分位数公式计算。",
+      "formula": "$$\\mathrm{SW}_p(\\mu,\\nu)=\\int_{S^{d-1}}W_p\\bigl(\\Pi_\\theta\\#\\mu,\\Pi_\\theta\\#\\nu\\bigr)\\mathrm{d}\\theta$$",
+      "how": "切片 OT 用于大规模点云、图像和生成模型；它比全 OT 快，但方向采样会引入方差，且对某些结构不敏感。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "sliced",
+      "label": "核心表述"
+    },
+    {
+      "name": "图与网络",
+      "alias": "graphs and networks",
+      "plain": "OT 可以比较图上的质量分布：节点有质量，边有距离，传输成本沿最短路或图拉普拉斯定义。图上的 OT 用于社区发现、网络对齐和谣言传播。",
+      "math": "图上的 $W_p$：成本 $d_G(i,j)$ 是图距离；耦合满足节点质量约束。也可以用图拉普拉斯定义 $W_2$ 型度量。",
+      "formula": "$$W_p(\\mu,\\nu)=\\left(\\min_{\\pi\\in\\Pi(\\mu,\\nu)}\\sum_{i,j}d_G(i,j)^p\\pi_{ij}\\right)^{1/p}$$",
+      "how": "图 OT 用于网络对齐、节点嵌入和社区检测；它把 OT 从欧氏空间推广到离散结构。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图算法"
+        },
+        {
+          "id": "boyd",
+          "p": "网络流"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "医学影像与反问题",
+      "alias": "medical imaging",
+      "plain": "OT 在医学影像里用于配准、重建和分割：把图像看成密度，OT 映射给出器官或组织的对应；在反问题中，OT 作为正则项，约束重建图像与先验的几何差异。",
+      "math": "图像配准：把源图像密度搬到目标图像，最小化 $W_2$ 或熵正则 OT；反问题：$\\min_x\\|Ax-y\\|^2+\\lambda\\mathrm{OT}(x,x_0)$。",
+      "formula": "$$\\min_x\\ \\|Ax-y\\|^2+\\lambda\\,\\mathrm{OT}(x,x_0)$$",
+      "how": "医学影像中的 OT 用于多模态配准、低剂量 CT 重建和细胞分割；它比像素级损失更能保持解剖结构。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图像处理"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "开放问题与前沿",
+      "alias": "open problems",
+      "plain": "OT 仍有很多开放问题：高维样本复杂度、非凸 GW 的全局优化、量子 OT 的可扩展算法、因果 OT 的统计推断、非平衡 OT 的度量性质、以及生成模型中 OT 的理论保证。这些问题让 OT 既是成熟理论，也是活跃研究领域。",
+      "math": "高维 OT 的样本复杂度随维度指数增长；GW 是 NP-hard 的二次分配松弛；量子 OT 的 SDP 规模随量子比特指数增长；因果 OT 需要因果结构先验。",
+      "formula": "$$\\text{高维、非凸、量子、因果：四个开放方向}$$",
+      "how": "开放问题决定未来方向；做应用时要知道哪些假设已证明、哪些仍是经验；本站把“定理、类比、前沿”分开标注，避免过度宣称。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

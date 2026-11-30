@@ -1,0 +1,241 @@
+{
+  "id": "b09",
+  "num": "09",
+  "track": "物理",
+  "title": "流体、相对论与场论",
+  "subtitle": "fluid geodesics · Einstein equations · collider physics",
+  "intro": "最优传输与物理的接触面比想象中宽。Benamou–Brenier 把 $W_2$ 写成最小动能原理；Arnold 把 Euler 方程看成体积保持微分同胚群上的测地线；爱因斯坦方程可以用熵沿最优传输曲线的凸性来刻画；对撞机事件用 EMD 比较能量分布。这些联系不是“把 OT 套到物理上”，而是两边共享同一套变分结构：质量守恒、最小作用量、熵与曲率。",
+  "nodes": [
+    {
+      "name": "Benamou–Brenier 动能公式",
+      "alias": "Benamou–Brenier",
+      "plain": "Benamou 和 Brenier 发现，$W_2$ 距离等于“把所有质量从起点搬到终点所需的最小总动能”。想象一团可压缩流体，密度和速度随时间演化，满足连续性方程；总动能最小时，这条路径就是最优传输测地线。",
+      "math": "$W_2^2(\\mu,\\nu)=\\inf_{\\rho,v}\\int_0^1\\int\\rho|v|^2\\,\\mathrm{d}x\\,\\mathrm{d}t$，约束 $\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$，$\\rho_0=\\mu$、$\\rho_1=\\nu$。最优速度场是无旋的，$v=\\nabla\\varphi$。",
+      "formula": "$$W_2^2(\\mu,\\nu)=\\inf_{\\rho,v}\\int_0^1\\int\\rho|v|^2\\,\\mathrm{d}x\\,\\mathrm{d}t\\quad\\text{s.t.}\\quad\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$$",
+      "how": "BB 公式把 OT 变成流体力学变分问题；它用于位移插值、流体动画、最优控制和数值求解；也是“OT 是几何”的最直观证据。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "流体力学"
+        },
+        {
+          "id": "evans",
+          "p": "连续性方程"
+        }
+      ],
+      "deep": "",
+      "sim": "interp",
+      "label": "核心表述"
+    },
+    {
+      "name": "连续性方程与压力",
+      "alias": "continuity equation",
+      "plain": "连续性方程是质量守恒的微分形式：密度的变化率等于负的质量通量散度。它不决定速度，只约束密度和速度的关系。OT 的最优速度场还要满足动量方程（或无压 Euler），压力由质量守恒和最优性共同决定。",
+      "math": "$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$。若 $v=\\nabla\\varphi$，则 $\\partial_t\\rho+\\nabla\\rho\\cdot\\nabla\\varphi+\\rho\\Delta\\varphi=0$。在无压 Euler 中，$\\partial_t v+(v\\cdot\\nabla)v=0$；压力版本加入 $-\\nabla p/\\rho$。",
+      "formula": "$$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0,\\qquad \\partial_t v+(v\\cdot\\nabla)v=-\\frac{\\nabla p}{\\rho}$$",
+      "how": "连续性方程是流体、等离子体和动理学的基础；OT 的最优速度场给出无压 Euler 的解，压力版本则对应不可压 Euler 的测地线。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "流体力学"
+        },
+        {
+          "id": "evans",
+          "p": "守恒律"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Arnold 的 Euler 测地线",
+      "alias": "Arnold geodesic",
+      "plain": "Arnold 在 1966 年指出，理想流体的 Euler 方程是体积保持微分同胚群上的测地线方程，度量是 $L^2$ 动能。流体的运动不是粒子在固定空间里走，而是整个“流体构型”在群上沿测地线移动。这是 OT 测地线思想的先驱。",
+      "math": "在群 $\\mathrm{SDiff}(M)$ 上，右不变 $L^2$ 度量 $\\langle v,w\\rangle=\\int\\rho\\langle v,w\\rangle$；Euler 方程 $\\partial_t v+(v\\cdot\\nabla)v=-\\nabla p$ 是测地线方程。OT 的 $W_2$ 测地线对应无压（或势流）版本。",
+      "formula": "$$\\partial_t v+(v\\cdot\\nabla)v=-\\nabla p,\\qquad \\operatorname{div}v=0$$",
+      "how": "Arnold 的几何观点把流体力学变成无穷维黎曼几何；它启发了 OT 的 Otto 微积分、不可压 Euler 的曲率研究和涡旋动力学。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "流体力学"
+        },
+        {
+          "id": "petersen",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "无压 Euler 与 OT",
+      "alias": "pressureless Euler",
+      "plain": "如果没有压力，流体粒子只靠惯性沿直线走，密度会被压缩成激波。OT 的最优测地线正是这种无压运动：每个质量点沿直线从起点到终点，速度场是无旋梯度。压力出现后，粒子会互相推挤，路径不再是直线。",
+      "math": "无压 Euler：$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$，$\\partial_t v+(v\\cdot\\nabla)v=0$。若 $v=\\nabla\\varphi$，则 $\\partial_t\\varphi+\\frac12|\\nabla\\varphi|^2=0$（Hamilton–Jacobi）。OT 测地线对应 $v_t=(y-x)$ 的线性插值。",
+      "formula": "$$\\partial_t\\varphi+\\tfrac12|\\nabla\\varphi|^2=0,\\qquad v=\\nabla\\varphi$$",
+      "how": "无压 Euler 用于尘埃模型、冷暗物质和交通流；OT 测地线是它的 Lagrangian 解，激波形成对应质量分布的奇异点。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "流体力学"
+        },
+        {
+          "id": "evans",
+          "p": "Hamilton–Jacobi"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "不可压 Euler 的几何",
+      "alias": "incompressible Euler",
+      "plain": "不可压 Euler 要求速度散度为零，流体体积保持。它是 $\\mathrm{SDiff}$ 群上的测地线，但不是 $W_2$ 测地线：$W_2$ 允许密度压缩，不可压流体不允许。两者共享“最小动能”的变分结构，但约束不同。",
+      "math": "不可压 Euler：$\\partial_t v+(v\\cdot\\nabla)v=-\\nabla p$，$\\operatorname{div}v=0$。它是 $\\mathrm{SDiff}(M)$ 上 $L^2$ 测地线；$W_2$ 测地线则允许 $\\rho$ 变化，对应可压缩无压流。",
+      "formula": "$$\\operatorname{div}v=0,\\qquad \\partial_t v+(v\\cdot\\nabla)v=-\\nabla p$$",
+      "how": "不可压 Euler 的几何用于涡旋、稳定性 and 曲率研究；它和 OT 的区别提醒我们：$W_2$ 测地线不是所有流体测地线的同义词。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "流体力学"
+        },
+        {
+          "id": "petersen",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "爱因斯坦方程的 OT 表述",
+      "alias": "Einstein equations",
+      "plain": "Mondino 和 Suhr 在 2018 年给出完整爱因斯坦方程的最优传输表述：在满足几何与正则性条件的时空中，Ricci 曲率、宇宙学常数和能量-动量张量可以用 Shannon–Boltzmann 熵沿最优传输曲线的凸性/凹性来刻画。这把广义相对论和热力学/信息论的联系数学化。",
+      "math": "在时空 $(M,g)$ 上，爱因斯坦方程 $\\mathrm{Ric}-\\frac12Rg+\\Lambda g=8\\pi T$ 等价于熵沿适当最优传输曲线的 $K$-凸性/凹性条件（在相应假设下）。这是 Lott–Sturm–Villan 型曲率-熵等价在洛伦兹几何的推广。",
+      "formula": "$$\\mathrm{Ric}-\\tfrac12Rg+\\Lambda g=8\\pi T\\quad\\Longleftrightarrow\\quad \\text{熵沿 OT 曲线的凸性/凹性}$$",
+      "how": "这个表述把黑洞、宇宙学和能量条件与 OT 联系起来；它仍是研究前沿，具体等价条件依赖时空的正则性和因果结构。",
+      "books": [
+        {
+          "id": "petersen",
+          "p": "洛伦兹几何"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "因果 OT 与时空",
+      "alias": "causal OT",
+      "plain": "在时空中，不是所有传输都允许：原因必须早于结果。因果 OT 只允许尊重因果序的耦合，把“可行计划”限制在因果结构内。它用于比较时空中的质量分布、宇宙学和量子场论。",
+      "math": "因果 OT 在因果序空间上定义：若 $(x,y)$ 在因果未来，才允许传输；耦合的支撑集必须包含在因果关系内。成本可以是proper time、Lorentzian distance 等。",
+      "formula": "$$\\pi\\in\\Pi(\\mu,\\nu),\\qquad \\operatorname{supp}\\pi\\subseteq\\{(x,y):x\\preceq y\\}$$",
+      "how": "因果 OT 用于宇宙学质量分布、黑洞时空和相对论性连续介质；它把 OT 的“可行传输”与时空因果结构结合。",
+      "books": [
+        {
+          "id": "petersen",
+          "p": "洛伦兹几何"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "对撞机事件与 EMD",
+      "alias": "collider EMD",
+      "plain": "高能对撞机的一次事件是一堆粒子的能量-动量分布。比较两个事件，就像比较两堆质量：把一事件的粒子“搬”到另一事件，最小搬运代价就是 Energy Mover's Distance（EMD）。它比传统观测量更能捕捉事件的整体几何。",
+      "math": "把事件看成 $\\mathbb R^2$（rapidity-azimuth）上的能量分布 $\\mu=\\sum_i E_i\\delta_{p_i}$；EMD 是 $W_1$（或 $W_p$）距离。Komiske–Metodiev–Thaler 2019 证明它满足度量性质，并用于喷注标记。",
+      "formula": "$$\\mathrm{EMD}(\\mathcal E_1,\\mathcal E_2)=\\inf_{\\pi\\in\\Pi(\\mu_1,\\mu_2)}\\sum_{ij}\\pi_{ij}\\,d(p_i,p_j)$$",
+      "how": "EMD 用于粒子物理的事件分类、喷注标记和新物理搜索；线性化 OT（LOT）进一步把事件嵌入欧氏空间，便于机器学习。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "相关章节"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Vlasov 与动理学",
+      "alias": "Vlasov equation",
+      "plain": "Vlasov 方程描述无碰撞等离子体或星系中粒子的相空间分布。它和 OT 的联系在于：Wasserstein 距离可以衡量相空间分布的稳定性，梯度流结构解释耗散和收敛。动理学中的 OT 把“粒子分布”当成测度来搬运。",
+      "math": "Vlasov–Poisson：$\\partial_t f+v\\cdot\\nabla_x f+\\nabla_x\\phi\\cdot\\nabla_v f=0$，$\\Delta\\phi=\\rho-1$。Wasserstein 距离用于证明稳定性；动理学 OT 研究相空间中的最优传输和梯度流。",
+      "formula": "$$\\partial_t f+v\\cdot\\nabla_x f+\\nabla_x\\phi\\cdot\\nabla_v f=0$$",
+      "how": "Vlasov 用于等离子体、星系动力学和束流物理；OT 提供稳定性度量和无碰撞阻尼的几何解释。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "动理学"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "几何光学与反射面设计",
+      "alias": "geometric optics",
+      "plain": "Monge–Ampère 最初的应用之一就是光学：设计反射面或透镜，把光源的能量分布精确地映射到目标屏幕。OT 给出“能量守恒 + 最小作用量”的数学形式，反射面就是 Monge–Ampère 方程的解。",
+      "math": "反射面设计：给定光源分布 $\\mu$ 和目标照度 $\\nu$，求反射面使反射光线把 $\\mu$ 搬到 $\\nu$。在近轴近似下，反射面高度 $u$ 满足 Monge–Ampère 型方程；成本与光程有关。",
+      "formula": "$$\\det D^2u(x)=\\frac{f(x)}{g(\\nabla u(x))}$$",
+      "how": "几何光学用于照明设计、太阳能聚光器和自由曲面透镜；OT 提供了从光源到目标的全局最优设计，而不是逐条光线追迹。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "Monge–Ampère"
+        },
+        {
+          "id": "kress",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "物理 OT 的边界与争议",
+      "alias": "limits and debates",
+      "plain": "OT 与物理的联系很丰富，但并非所有“物理中的 OT”都有严格定理。有些是类比（如把熵凸性类比为能量条件），有些是精确等价（如 BB 公式、JKO）。读者要区分：哪些是已证明的数学定理，哪些是启发式类比，哪些仍是研究前沿。",
+      "math": "已证明：BB 公式、JKO 收敛、LSV 曲率-熵等价、Mondino–Suhr 的 Einstein 表述（在条件下）。启发式：把 OT 用于量子场论、宇宙学中的质量输运。前沿：因果 OT、量子 OT、洛伦兹几何中的曲率-熵。",
+      "formula": "$$\\text{定理 vs 类比 vs 前沿：看假设、看证明、看可证伪预言}$$",
+      "how": "区分层次能避免过度宣称；在跨学科应用中，先问“成本是什么、测度是什么、约束是什么”，再谈物理解释。",
+      "books": [
+        {
+          "id": "petersen",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

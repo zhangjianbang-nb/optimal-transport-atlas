@@ -1,0 +1,241 @@
+{
+  "id": "b01",
+  "num": "01",
+  "track": "数学",
+  "title": "从搬土到耦合",
+  "subtitle": "Monge 问题 · Kantorovich 松弛 · 线性规划",
+  "intro": "最优传输最早是一个很土的问题：把一堆土从旧坑搬到新坑，怎样走总路程最短？蒙日要求每一粒土只去一个目的地，这个“映射”约束太硬，很多分布之间根本不存在这样的映射。康托洛维奇把“一粒土去一个点”换成“一份质量可以按比例分给多个点”，于是问题变成联合分布的线性规划。这个松弛不仅救活了存在性，还长出了对偶、价格、势函数和整套计算理论。本站从这里出发，因为后面所有几何、物理和生成模型，都是在这条松弛线上继续加结构。",
+  "nodes": [
+    {
+      "name": "蒙日的搬土问题",
+      "alias": "Monge problem、搬土问题",
+      "plain": "1781 年，蒙日设想把一堆土从旧位置搬到新位置，每一锹土走一条路线，总路程最小。这不是普通优化：你要同时决定每一粒土去哪里，而且搬完之后新土堆的形状必须正好等于目标形状。直觉上最优搬运不会让路线交叉，因为交叉的两条路线交换目的地会更短。",
+      "math": "给定两个概率测度 $\\mu$ 在 $X$ 上、$\\nu$ 在 $Y$ 上，寻找可测映射 $T:X\\to Y$，使推前测度满足 $T_\\#\\mu=\\nu$，并最小化 $\\int c(x,T(x))\\,\\mathrm{d}\\mu$。当 $c(x,y)=|x-y|^p$ 时，最优值给出 $p$-Wasserstein 距离的 $p$ 次方。",
+      "formula": "$$\\inf_{T:\\,T_\\#\\mu=\\nu}\\int_X c\\bigl(x,T(x)\\bigr)\\,\\mathrm{d}\\mu(x)$$",
+      "how": "图像颜色迁移、形状对应、网格重参数化都是蒙日形式。难点在于约束 $T_\\#\\mu=\\nu$ 非凸，而且映射可能不存在：把原子测度搬到连续测度时，一个点无法“分裂”成一片。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "测度论基础"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "传输映射与推前测度",
+      "alias": "pushforward、推前",
+      "plain": "推前测度就是把 $\\mu$ 中的质量按映射 $T$ 搬到 $T(x)$ 处。若 $\\mu$ 有密度 $\\rho$，则 $T_\\#\\mu$ 的密度是 $\\rho(T^{-1}(y))/|\\det DT|$，这就是变量替换公式。传输映射不是把每个点独立移动，而是整体保持总质量的一份“搬运工”。",
+      "math": "对任意测试函数 $\\varphi$，有 $\\int_Y\\varphi\\,\\mathrm{d}(T_\\#\\mu)=\\int_X\\varphi\\circ T\\,\\mathrm{d}\\mu$。若 $T$ 可逆且光滑，密度按雅可比行列式变换：$\\rho_{T_\\#\\mu}(y)=\\rho(T^{-1}(y))/|\\det DT(T^{-1}(y))|$。",
+      "formula": "$$\\int_Y \\varphi(y)\\,\\mathrm{d}(T_\\#\\mu)(y)=\\int_X \\varphi\\bigl(T(x)\\bigr)\\,\\mathrm{d}\\mu(x)$$",
+      "how": "生成模型把潜变量 $z$ 通过解码器 $G$ 推前到数据分布；normalizing flow 用可逆映射和雅可比算密度；OT 则要求 $T_\\#\\mu$ 恰好匹配目标，而不只是最大化似然。",
+      "books": [
+        {
+          "id": "real",
+          "p": "相关章节"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "成本函数与 p 次代价",
+      "alias": "cost、p-Wasserstein",
+      "plain": "成本 $c(x,y)$ 决定“搬一单位质量从 $x$ 到 $y$ 有多贵”。最常用的是 $|x-y|$（$W_1$，像出租车里程）和 $|x-y|^2$（$W_2$，像能量或平方距离）。$p$ 次代价把距离的 $p$ 次方积分，得到 $W_p^p$；$p$ 越大，越惩罚远距离。",
+      "math": "对 $p\\ge 1$，$W_p(\\mu,\\nu)=\\left(\\inf_\\pi\\int|x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p}$。$c=|x-y|$ 时对偶势满足 $|\\varphi(x)-\\varphi(y)|\\le|x-y|$；$c=|x-y|^2/2$ 时对偶势是凸函数。$0<p<1$ 时 $W_p^p$ 仍是度量，但 $W_p$ 不满足三角不等式。",
+      "formula": "$$W_p(\\mu,\\nu)=\\left(\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int |x-y|^p\\,\\mathrm{d}\\pi\\right)^{1/p},\\qquad p\\ge 1$$",
+      "how": "$W_1$ 对异常值稳健，常用于鲁棒统计；$W_2$ 有 Brenier 定理、测地线和梯度流，是物理与生成模型的主力；$W_\\infty$ 控制最大位移，用于形状匹配和极小极大问题。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "测度论基础"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "耦合与 Kantorovich 松弛",
+      "alias": "coupling、transport plan",
+      "plain": "蒙日要求每个 $x$ 只去一个 $y$，太苛刻。康托洛维奇允许 $x$ 的质量按比例分给多个 $y$：用一个联合分布 $\\pi(x,y)$，它的两个边缘分别是 $\\mu$ 和 $\\nu$。这样“映射”换成了“计划”，可行集变成凸的线性规划，存在性大大改善。",
+      "math": "耦合集 $\\Pi(\\mu,\\nu)=\\{\\pi\\in\\mathcal P(X\\times Y):(\\mathrm{proj}_X)_\\#\\pi=\\mu,\\ (\\mathrm{proj}_Y)_\\#\\pi=\\nu\\}$。目标是 $\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int c\\,\\mathrm{d}\\pi$。离散时 $\\pi$ 是 $m\\times n$ 矩阵，行和等于 $\\mu$、列和等于 $\\nu$。",
+      "formula": "$$\\Pi(\\mu,\\nu)=\\left\\{\\pi\\ge 0:\\ \\sum_j \\pi_{ij}=\\mu_i,\\ \\sum_i \\pi_{ij}=\\nu_j\\right\\}$$",
+      "how": "离散 OT 直接变成运输问题；耦合矩阵是 Sinkhorn、WGAN 和域适应的共同语言；允许分裂质量后，原子测度也能和连续测度匹配。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "测度论基础"
+        },
+        {
+          "id": "boyd",
+          "p": "线性规划"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "离散传输与线性规划",
+      "alias": "transportation problem、运输问题",
+      "plain": "把两个分布换成有限个点上的权重，OT 就是：有 $m$ 个仓库、$n$ 个客户，每个仓库的货必须清空，每个客户的需求必须满足，运费为 $c_{ij}$，求最小运费。变量是 $m\\times n$ 个流量，约束是行和与列和。",
+      "math": "最小化 $\\sum_{ij}c_{ij}\\pi_{ij}$，满足 $\\pi_{ij}\\ge0$、$\\sum_j\\pi_{ij}=a_i$、$\\sum_i\\pi_{ij}=b_j$。约束矩阵是全幺模的，所以线性规划有整数顶点；当 $m=n$ 且权重相等，最优解是置换矩阵，退化为分配问题。",
+      "formula": "$$\\min_{\\pi\\in\\mathbb{R}^{m\\times n}}\\sum_{i,j}c_{ij}\\pi_{ij}\\quad\\text{s.t.}\\quad \\pi\\mathbf{1}=a,\\ \\pi^\\top\\mathbf{1}=b,\\ \\pi\\ge 0$$",
+      "how": "小规模用匈牙利算法或拍卖算法；中等规模用网络单纯形；大规模用 Sinkhorn 或半离散方法。运输问题的对偶变量就是“影子价格”，解释为什么某条路线值得加量。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "线性规划"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "对偶的雏形：价格与势",
+      "alias": "dual prices、影子价格",
+      "plain": "运输问题里，每个仓库和客户各有一个价格。若把货从 $i$ 运到 $j$，运费 $c_{ij}$ 必须不低于两地价差 $u_i+v_j$，否则可以套利。对偶就是找一组价格，使总价差最大，同时不违反这条约束。强对偶说：最大总价差等于最小总运费。",
+      "math": "原问题 $\\min c\\cdot\\pi$，对偶 $\\max a\\cdot u+b\\cdot v$，约束 $u_i+v_j\\le c_{ij}$。这就是 Kantorovich 对偶的离散版；$u,v$ 可解释为 Kantorovich 势。",
+      "formula": "$$\\max_{u,v}\\ \\sum_i a_i u_i+\\sum_j b_j v_j\\quad\\text{s.t.}\\quad u_i+v_j\\le c_{ij}\\ \\ \\forall i,j$$",
+      "how": "对偶价格用于解释运输市场、拍卖和匹配；在连续情形，$u(x)+v(y)\\le c(x,y)$ 变成势函数约束；WGAN 的判别器就是这种对偶势的神经网络参数化。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶理论"
+        },
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "一维单调传输",
+      "alias": "monotone map、quantile",
+      "plain": "在一维，最优搬运不会交叉：左边的土永远去左边，右边的去右边。于是把两个分布的分位数函数对齐即可。分位数是累积分布的逆，单调传输映射就是 $T=F_\\nu^{-1}\\circ F_\\mu$。这给了一维 OT 的闭式解，也是切片 OT 的基础。",
+      "math": "若 $\\mu,\\nu$ 在一维且有累积分布 $F_\\mu,F_\\nu$，则 $T(x)=F_\\nu^{-1}(F_\\mu(x))$ 是最优单调映射；并且 $W_p^p=\\int_0^1|F_\\mu^{-1}(t)-F_\\nu^{-1}(t)|^p\\,\\mathrm{d}t$。",
+      "formula": "$$T(x)=F_\\nu^{-1}\\bigl(F_\\mu(x)\\bigr),\\qquad W_p^p(\\mu,\\nu)=\\int_0^1\\left|F_\\mu^{-1}(t)-F_\\nu^{-1}(t)\\right|^p\\mathrm{d}t$$",
+      "how": "一维 OT 可用于直方图均衡、分位数回归、切片 Wasserstein 和 Wasserstein 重心；高维问题常投影到多个一维方向，把一维解拼回去。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "分位数"
+        },
+        {
+          "id": "real",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "ot1d",
+      "label": "核心表述"
+    },
+    {
+      "name": "存在性与紧性",
+      "alias": "existence、compactness",
+      "plain": "连续 OT 的存在性不是自动的：成本函数要足够好，测度要足够紧。直观上，如果成本下半连续、测度是紧的（或有紧性和矩条件），最优计划不会“跑到无穷远”，于是能在弱收敛拓扑里取极限。Kantorovich 松弛最大的好处，就是把非凸映射问题变成紧凸集上的线性优化。",
+      "math": "若 $c$ 下半连续且有下界，$\\mu,\\nu$ 为 Polish 空间上的概率测度，则 $\\Pi(\\mu,\\nu)$ 在弱拓扑下紧；目标泛函弱下半连续，故最小值存在。若成本无界，需要 $p$ 阶矩有限和紧性论证。",
+      "formula": "$$\\Pi(\\mu,\\nu)\\ \\text{紧},\\qquad \\pi\\mapsto\\int c\\,\\mathrm{d}\\pi\\ \\text{弱下半连续}\\ \\Longrightarrow\\ \\exists\\,\\pi^\\star$$",
+      "how": "存在性是所有算法的基础；实际数据若重尾，$W_p$ 可能无穷大，需要截断或换鲁棒版本；紧性也解释为什么 Sinkhorn 在 $\\varepsilon>0$ 时总有解。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "紧性"
+        },
+        {
+          "id": "conway",
+          "p": "弱拓扑"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "非唯一性与病态例子",
+      "alias": "non-uniqueness、ill-posedness",
+      "plain": "OT 解不总是唯一。两个原子分布之间的最优计划可能有很多种；当成本是常数或存在平坦方向时，任何耦合都同价。连续情形也可能出现多个最优映射，尤其当目标分布有对称性。非唯一性会让算法输出依赖初始化，也让“最优映射”的统计解释变弱。",
+      "math": "例：$\\mu=\\delta_0$、$\\nu=(\\delta_{-1}+\\delta_1)/2$，成本 $|x-y|$ 时两种分配同价；若 $c(x,y)=0$ 对所有 $x,y$，则所有耦合最优。唯一性通常需要严格凸成本、$\\mu$ 绝对连续以及几何条件。",
+      "formula": "$$\\mu=\\delta_0,\\quad \\nu=\\tfrac12(\\delta_{-1}+\\delta_1),\\quad \\int|x-y|\\,\\mathrm{d}\\pi=1\\ \\text{对任意耦合}$$",
+      "how": "生成模型里非唯一映射会导致模式崩溃或随机性；熵正则或 L2 正则可以挑出唯一解；评估 OT 距离时距离值仍唯一，但映射不一定唯一。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "分配问题与匈牙利算法",
+      "alias": "assignment、Hungarian algorithm",
+      "plain": "当两边点数相同、权重相等，OT 退化为“谁配谁”的分配问题。匈牙利算法用增广路径找最小成本匹配，复杂度 $O(n^3)$。它是组合优化的经典，也是小规模 OT 的精确解法。",
+      "math": "分配问题 $\\min_{\\sigma\\in S_n}\\sum_i c_{i,\\sigma(i)}$。匈牙利算法维护对偶势 $u,v$ 和可行匹配，通过交替树寻找增广路；当成本为整数时，对偶势也可取整数。",
+      "formula": "$$\\min_{\\sigma\\in S_n}\\sum_{i=1}^n c_{i,\\sigma(i)}$$",
+      "how": "目标跟踪、多目标匹配、资源分配都用它；当点数上万时 $O(n^3)$ 太慢，改用拍卖算法或 Sinkhorn；分配问题是 OT 的“整数顶点”特例。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "算法"
+        },
+        {
+          "id": "boyd",
+          "p": "组合优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "从 EMD 到 Wasserstein",
+      "alias": "Earth Mover's Distance",
+      "plain": "计算机视觉里把直方图之间的 OT 叫 Earth Mover's Distance（EMD）；概率论里同一个对象叫 Wasserstein 距离。名字不同，数学核心相同：把一堆质量搬到另一堆的最小代价。EMD 让图像检索能比较纹理分布，Wasserstein 让概率空间变成度量空间。",
+      "math": "对离散直方图 $a,b$，$\\mathrm{EMD}=\\min_{\\pi\\in\\Pi(a,b)}\\sum_{ij}c_{ij}\\pi_{ij}$；若 $c_{ij}$ 是 ground distance，EMD 与 $W_1$ 成比例。连续极限下 EMD 收敛到 $W_1$；$W_p$ 还要求 $p$ 阶矩有限。",
+      "formula": "$$\\mathrm{EMD}(a,b)=\\min_{\\pi\\in\\Pi(a,b)}\\sum_{ij}c_{ij}\\pi_{ij}$$",
+      "how": "图像检索、纹理合成、颜色迁移、点云比较都用 EMD/Wasserstein；深度学习中 Wasserstein 损失比交叉熵更能反映几何差异，但计算更贵。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "相关章节"
+        },
+        {
+          "id": "real",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "links": [
+    {
+      "id": "L01",
+      "title": "对偶：价格、势与判别器",
+      "en": "Duality",
+      "formula": "$$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi=\\sup_{\\varphi+\\psi\\le c}\\int\\varphi\\,\\mathrm{d}\\mu+\\int\\psi\\,\\mathrm{d}\\nu$$",
+      "text": "同一个对偶，在经济学里是影子价格，在物理里是势能，在 WGAN 里是判别器。它把“搬质量”的极小化变成“找函数”的极大化，是 OT 最通用的语言。",
+      "branches": [
+        "b02",
+        "b08",
+        "b11"
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "熵：正则、热力学与信息",
+      "en": "Entropy",
+      "formula": "$$\\mathrm{OT}_\\varepsilon=\\inf_\\pi\\int c\\,\\mathrm{d}\\pi+\\varepsilon\\,\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)$$",
+      "text": "熵正则让 OT 可微；自由能里的熵让扩散发生；Schrödinger 桥用相对熵选路径。熵是连接计算、物理和信息的同一把尺。",
+      "branches": [
+        "b05",
+        "b08",
+        "b10"
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "几何：测地线、曲率与形状",
+      "en": "Geometry",
+      "formula": "$$\\mu_t=((1-t)\\mathrm{id}+tT)_\\#\\mu$$",
+      "text": "最优耦合给出测地线，测地线给出位移插值和重心；曲率让熵沿测地线凸。OT 的几何不是比喻，它有度量、切空间和曲率。",
+      "branches": [
+        "b03",
+        "b07",
+        "b09"
+      ]
+    },
+    {
+      "id": "L04",
+      "title": "梯度流：JKO、扩散与采样",
+      "en": "Gradient flows",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot\\left(\\rho\\nabla\\frac{\\delta\\mathcal F}{\\delta\\rho}\\right)$$",
+      "text": "Fokker–Planck、多孔介质、聚集-扩散都是 Wasserstein 梯度流。JKO 把连续时间拆成一串最优传输问题，是“能量下降”的几何版本。",
+      "branches": [
+        "b08",
+        "b09",
+        "b10"
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "耦合：联合分布与量子纠缠",
+      "en": "Couplings",
+      "formula": "$$\\Pi(\\mu,\\nu)=\\{\\pi:\\pi_1=\\mu,\\pi_2=\\nu\\}$$",
+      "text": "经典耦合是联合分布，量子耦合是二分密度矩阵；边缘约束从求和变成偏迹。耦合是 OT 的可行集，也是量子 OT 的起点。",
+      "branches": [
+        "b01",
+        "b10",
+        "b12"
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "凸性：Brenier 势与 ICNN",
+      "en": "Convexity",
+      "formula": "$$T=\\nabla u,\\qquad u\\text{ 凸}$$",
+      "text": "Brenier 说最优映射是凸势的梯度；ICNN 把这句话变成网络结构。凸性让 OT 有唯一解、有正则性，也让神经 OT 有可解释的参数化。",
+      "branches": [
+        "b04",
+        "b06",
+        "b11"
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "多尺度：粗化与层次传输",
+      "en": "Multiscale",
+      "formula": "$$\\mu^{(0)}\\to\\mu^{(1)}\\to\\cdots\\to\\mu^{(L)}$$",
+      "text": "大规模 OT 先在粗网格上求解，再逐层细化；切片 OT 把高维投影到一维；多尺度是计算和几何的共同策略。",
+      "branches": [
+        "b06",
+        "b07",
+        "b12"
+      ]
+    },
+    {
+      "id": "L08",
+      "title": "边界：部分与非平衡",
+      "en": "Partial and unbalanced",
+      "formula": "$$\\inf_\\pi\\int c\\,\\mathrm{d}\\pi+\\tau_1\\mathrm{KL}(\\pi_1\\|\\mu)+\\tau_2\\mathrm{KL}(\\pi_2\\|\\nu)$$",
+      "text": "现实数据质量不守恒、异常点多。部分 OT 只匹配一部分，非平衡 OT 软化边缘约束；它们让 OT 从理想数学走向真实数据。",
+      "branches": [
+        "b12",
+        "b05",
+        "b08"
+      ]
+    },
+    {
+      "id": "L09",
+      "title": "结构：Gromov–Wasserstein 与图",
+      "en": "Structure",
+      "formula": "$$\\mathrm{GW}=\\min_\\pi\\sum|d_X(i,k)-d_Y(j,l)|^2\\pi_{ij}\\pi_{kl}$$",
+      "text": "当两个空间没有共同坐标时，GW 比较距离结构；图匹配、分子比较和跨语言对齐都用它。结构比坐标更根本。",
+      "branches": [
+        "b12",
+        "b04",
+        "b11"
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "随机性：Schrödinger 桥与扩散模型",
+      "en": "Stochasticity",
+      "formula": "$$\\inf_{P:P_0=\\mu,P_1=\\nu}\\mathrm{KL}(P\\|R)$$",
+      "text": "Schrödinger 桥把 OT 从确定性搬运推广到带噪声路径；扩散生成模型用 score 采样，桥用两端约束。随机性是 OT 与生成模型的接口。",
+      "branches": [
+        "b10",
+        "b11",
+        "b08"
+      ]
+    },
+    {
+      "id": "L11",
+      "title": "量子：非交换与通道",
+      "en": "Quantum",
+      "formula": "$$\\min_{\\rho^{AB}}\\operatorname{Tr}(C\\rho^{AB})$$",
+      "text": "量子耦合、非交换 Wasserstein、量子通道：OT 的交换代数假设被拿掉后，边缘、对偶和梯度流都要重新定义。这是最前沿的分支之一。",
+      "branches": [
+        "b10",
+        "b09",
+        "b03"
+      ]
+    },
+    {
+      "id": "L12",
+      "title": "学习：从对偶到神经 OT",
+      "en": "Learning",
+      "formula": "$$\\min_G\\max_{\\|f\\|_L\\le1}\\mathbb E_p[f]-\\mathbb E_q[f]$$",
+      "text": "WGAN 把对偶变成对抗训练；WAE 和 Sinkhorn 生成模型把 OT 变成损失；神经 OT 把 Brenier 势变成网络。学习让 OT 可扩展，也让理论面临新问题。",
+      "branches": [
+        "b11",
+        "b05",
+        "b06"
+      ]
+    }
+  ]
+}

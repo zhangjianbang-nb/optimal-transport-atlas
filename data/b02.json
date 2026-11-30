@@ -1,0 +1,241 @@
+{
+  "id": "b02",
+  "num": "02",
+  "track": "数学",
+  "title": "对偶、c-变换与最优性",
+  "subtitle": "Kantorovich duality · c-transform · cyclical monotonicity",
+  "intro": "线性规划的对偶给出价格，连续 OT 的对偶给出势函数。康托洛维奇对偶把一个“搬质量”的极小化问题，变成“找一对势函数”的极大化问题；c-变换则把任意势修正成满足约束的最优势。最优计划的结构由互补松弛和循环单调性刻画：最优耦合只把质量放在“价格刚好等于运费”的地方。这套语言后来直接变成 WGAN 的判别器、经济学里的影子价格，以及 Brenier 定理的凸分析证明。",
+  "nodes": [
+    {
+      "name": "Kantorovich 对偶",
+      "alias": "Kantorovich duality",
+      "plain": "原问题在耦合上最小化运费，对偶则在势函数上最大化总势能。直观上，势函数给每个位置标一个“价值”，要求从 $x$ 到 $y$ 的运费至少覆盖两地价值差；对偶要找一组价值，使总价值最大。强对偶说这两个数相等。",
+      "math": "在 $c$ 下半连续、$\\mu,\\nu$ 满足矩条件时，$\\inf_{\\pi}\\int c\\,\\mathrm{d}\\pi=\\sup_{\\varphi,\\psi:\\varphi\\oplus\\psi\\le c}\\int\\varphi\\,\\mathrm{d}\\mu+\\int\\psi\\,\\mathrm{d}\\nu$，其中 $(\\varphi\\oplus\\psi)(x,y)=\\varphi(x)+\\psi(y)$。",
+      "formula": "$$\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\int c\\,\\mathrm{d}\\pi=\\sup_{\\varphi(x)+\\psi(y)\\le c(x,y)}\\left(\\int\\varphi\\,\\mathrm{d}\\mu+\\int\\psi\\,\\mathrm{d}\\nu\\right)$$",
+      "how": "对偶把非光滑的运输问题变成势函数的优化；在 WGAN 中，$\\varphi$ 是判别器、$c$ 是距离；在经济学中，$\\varphi,\\psi$ 是两地价格。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶"
+        },
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "c-变换",
+      "alias": "c-transform",
+      "plain": "给定一个势 $\\varphi$，c-变换把它修正成“最紧的上界”：$\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$。这样 $\\varphi(x)+\\varphi^c(y)\\le c(x,y)$ 自动成立，而且 $\\varphi^c$ 是给定 $\\varphi$ 时最好的 $\\psi$。反复做 c-变换会收敛到最优势。",
+      "math": "$c$-变换定义为 $\\varphi^c(y)=\\inf_x[c(x,y)-\\varphi(x)]$；若 $\\psi=\\varphi^c$，则约束自动满足。对 $c=|x-y|$，c-变换是 1-Lipschitz 包络；对 $c=|x-y|^2/2$，它与凸共轭有关。",
+      "formula": "$$\\varphi^c(y)=\\inf_{x\\in X}\\bigl[c(x,y)-\\varphi(x)\\bigr]$$",
+      "how": "c-变换是证明对偶可达、构造最优势的核心工具；在数值上，它对应“取包络”操作；在机器学习中，它解释了为什么对偶势要满足 Lipschitz 或凸性约束。",
+      "books": [
+        {
+          "id": "conway",
+          "p": "凸分析"
+        },
+        {
+          "id": "boyd",
+          "p": "对偶"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "对偶可达与势函数",
+      "alias": "dual attainment",
+      "plain": "对偶上确界不一定被某个函数取到，但在紧致或矩条件下，存在一对最优势 $(\\varphi,\\psi)$。最优势不是唯一的：可以同时加常数、做 c-变换而不改变目标值。它们像“价格场”，在最优计划支撑集上把运费刚好分解成两地价格之和。",
+      "math": "若 $c$ 连续、$\\mu,\\nu$ 紧支撑，则存在 $\\varphi\\in L^1(\\mu)$、$\\psi\\in L^1(\\nu)$ 达到对偶，且可取 $\\psi=\\varphi^c$。最优计划 $\\pi^\\star$ 满足 $\\varphi(x)+\\psi(y)=c(x,y)$ 在 $\\pi^\\star$-几乎处处成立。",
+      "formula": "$$\\exists\\,(\\varphi,\\psi):\\quad \\int\\varphi\\,\\mathrm{d}\\mu+\\int\\psi\\,\\mathrm{d}\\nu=\\inf_\\pi\\int c\\,\\mathrm{d}\\pi$$",
+      "how": "最优势是 OT 的“证书”：给定势，可以用互补松弛检验一个计划是否最优；在数值算法中，对偶势的残差是收敛判据；在 WGAN 中，最优判别器就是 Kantorovich 势。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶"
+        },
+        {
+          "id": "halmos",
+          "p": "紧支撑"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "互补松弛",
+      "alias": "complementary slackness",
+      "plain": "线性规划的最优解满足互补松弛：如果某个流量 $\\pi_{ij}>0$，那么对应的价格约束必须取等号；如果价格约束严格小于运费，那么这条路线不能走正流量。换句话说，最优计划只使用“刚好不亏本”的路线。",
+      "math": "若 $\\pi^\\star$ 与 $(\\varphi,\\psi)$ 最优，则 $\\pi^\\star_{ij}>0\\Rightarrow\\varphi_i+\\psi_j=c_{ij}$；反之 $\\varphi_i+\\psi_j<c_{ij}\\Rightarrow\\pi^\\star_{ij}=0$。连续版本把“正流量”换成“支撑集”。",
+      "formula": "$$\\pi^\\star_{ij}>0\\ \\Longrightarrow\\ \\varphi_i+\\psi_j=c_{ij},\\qquad \\varphi_i+\\psi_j<c_{ij}\\ \\Longrightarrow\\ \\pi^\\star_{ij}=0$$",
+      "how": "互补松弛是检验最优性的实用工具；在 Sinkhorn 中，正则化会把这些等式放松成软约束；在经济学中，它解释为什么只有“价格刚好覆盖运费”的路线会被使用。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "线性规划"
+        },
+        {
+          "id": "kress",
+          "p": "算法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "循环单调性",
+      "alias": "cyclical monotonicity",
+      "plain": "最优耦合的支撑集有一个几何性质：沿着任何闭环走一圈，总运费不会比重新排列后更贵。这就是循环单调性。它是最优性的充要条件之一，也是 Brenier 定理的起点：在二次成本下，循环单调集正好是某个凸函数的次梯度图。",
+      "math": "集合 $\\Gamma\\subset X\\times Y$ 是 $c$-循环单调的，若对任意有限循环 $(x_i,y_i)\\in\\Gamma$，$\\sum_i c(x_i,y_i)\\le\\sum_i c(x_i,y_{i+1})$。若 $c$ 连续且有界，$\\pi$ 最优当且仅当其支撑集 $c$-循环单调。",
+      "formula": "$$\\sum_{i=1}^k c(x_i,y_i)\\le\\sum_{i=1}^k c(x_i,y_{i+1})\\quad(\\text{任意闭环})$$",
+      "how": "循环单调性把“最优计划”变成可检验的几何对象；在二次成本下它给出单调映射；在数值上，它启发了“交换改进”算法和最优性证书。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        },
+        {
+          "id": "conway",
+          "p": "凸分析"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "对偶的凸分析解释",
+      "alias": "convex analysis",
+      "plain": "对偶不是魔法，而是凸共轭。把运输问题写成两个凸集上的极小极大，交换次序就得到对偶。c-变换可以看成在函数空间里做“凸包”或“Lipschitz 包络”。这套凸分析语言让 OT 与 Fenchel 对偶、最优控制、变分法接上了线。",
+      "math": "对 $c(x,y)=\\langle x,y\\rangle$，对偶约束变成 $\\varphi(x)+\\psi(y)\\le\\langle x,y\\rangle$，c-变换与 Legendre 变换相关。对 $c=|x-y|^2/2$，$\\varphi^c$ 是凸共轭的变体；Brenier 势的梯度给出最优映射。",
+      "formula": "$$\\varphi^c(y)=\\inf_x\\left[\\frac{|x-y|^2}{2}-\\varphi(x)\\right]$$",
+      "how": "凸分析解释了对偶势为什么是凸的、为什么最优映射是梯度；在机器学习中，输入凸神经网络（ICNN）就是把这个结构直接参数化。",
+      "books": [
+        {
+          "id": "conway",
+          "p": "凸分析"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Kantorovich–Rubinstein 公式",
+      "alias": "Kantorovich–Rubinstein",
+      "plain": "当成本是距离 $|x-y|$ 时，对偶约束等价于势函数是 1-Lipschitz 的。于是 $W_1$ 等于“在所有 1-Lipschitz 函数上，两个分布的函数期望之差的最大值”。这个公式把 OT 变成了 Lipschitz 函数上的优化，直接启发了 WGAN。",
+      "math": "$W_1(\\mu,\\nu)=\\sup\\{\\int\\varphi\\,\\mathrm{d}\\mu-\\int\\varphi\\,\\mathrm{d}\\nu:\\mathrm{Lip}(\\varphi)\\le1\\}$。更一般地，对度量 $d$，$W_1$ 是 1-Lipschitz 对偶；对 $W_p$ 没有这么简单的单函数公式。",
+      "formula": "$$W_1(\\mu,\\nu)=\\sup_{\\mathrm{Lip}(\\varphi)\\le 1}\\left(\\int\\varphi\\,\\mathrm{d}\\mu-\\int\\varphi\\,\\mathrm{d}\\nu\\right)$$",
+      "how": "WGAN 用神经网络参数化 $\\varphi$ 并约束 Lipschitz 常数；Wasserstein 距离的对抗训练、鲁棒优化和最优传输的统计估计都依赖这个公式。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "对偶"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Lipschitz 对偶与梯度惩罚",
+      "alias": "Lipschitz dual",
+      "plain": "Kantorovich–Rubinstein 公式里的 $\\varphi$ 必须 1-Lipschitz。实际训练中，硬约束很难，于是用梯度惩罚近似：惩罚 $\\|\\nabla\\varphi\\|$ 偏离 1 的程度。WGAN-GP 就是这一思路的代表，它比权重裁剪更稳定。",
+      "math": "约束 $|\\varphi(x)-\\varphi(y)|\\le|x-y|$ 等价于 $\\|\\nabla\\varphi\\|\\le1$（几乎处处）。WGAN-GP 的目标加入 $\\lambda\\,\\mathbb E[(\\|\\nabla\\varphi(\\hat x)\\|_2-1)^2]$，其中 $\\hat x$ 是真实与生成样本的插值。",
+      "formula": "$$\\mathcal L_{\\mathrm{GP}}=\\lambda\\,\\mathbb E_{\\hat x}\\left[\\left(\\|\\nabla_{\\hat x}D(\\hat x)\\|_2-1\\right)^2\\right]$$",
+      "how": "梯度惩罚让判别器近似满足 Lipschitz 约束，从而让对抗目标接近 $W_1$；谱归一化、权重裁剪是另外两种近似方式。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "约束优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "多边际对偶",
+      "alias": "multi-marginal dual",
+      "plain": "多边际 OT 要把 $k$ 个分布同时匹配，耦合是 $k$ 元联合分布。对偶不再是一对势，而是 $k$ 个函数之和，约束是 $\\sum_i\\varphi_i(x_i)\\le c(x_1,\\dots,x_k)$。它在量子多体、匹配市场和生成模型的多条件生成里出现。",
+      "math": "多边际 OT：$\\inf_{\\pi\\in\\Pi(\\mu_1,\\dots,\\mu_k)}\\int c\\,\\mathrm{d}\\pi$。对偶为 $\\sup\\sum_i\\int\\varphi_i\\,\\mathrm{d}\\mu_i$，约束 $\\sum_i\\varphi_i(x_i)\\le c(x_1,\\dots,x_k)$。",
+      "formula": "$$\\sup_{\\sum_i\\varphi_i\\le c}\\ \\sum_{i=1}^k\\int\\varphi_i\\,\\mathrm{d}\\mu_i$$",
+      "how": "多边际 OT 用于量子纠缠、多视图匹配、条件生成和时间序列对齐；计算上比两边 OT 难得多，通常需要结构化成本或低秩近似。",
+      "books": [
+        {
+          "id": "halmos",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "对偶"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "对偶的数值求解",
+      "alias": "dual solvers",
+      "plain": "对偶问题通常是无约束或简单约束的凸优化，可以用梯度上升、坐标上升、半光滑牛顿法求解。离散 OT 的对偶变量是 $m+n$ 个价格，约束是 $u_i+v_j\\le c_{ij}$；Sinkhorn 则在对偶空间做指数化的坐标更新。",
+      "math": "离散对偶：$\\max a\\cdot u+b\\cdot v$ s.t. $u_i+v_j\\le c_{ij}$。梯度上升的更新为 $u_i\\leftarrow u_i+\\eta(a_i-\\sum_j\\pi_{ij})$，其中 $\\pi_{ij}$ 由当前对偶势通过软最小得到；Sinkhorn 是它的熵正则版本。",
+      "formula": "$$u_i^{(t+1)}=u_i^{(t)}+\\eta\\left(a_i-\\sum_j \\pi_{ij}^{(t)}\\right),\\qquad \\pi_{ij}^{(t)}=a_i b_j e^{(u_i+v_j-c_{ij})/\\varepsilon}$$",
+      "how": "对偶求解器在中小规模精确 OT 中很常用；Sinkhorn 的对偶形式解释了它的收敛和数值稳定性；GPU 上的对偶坐标上升可以并行化。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "经济学与物理中的对偶",
+      "alias": "dual interpretation",
+      "plain": "对偶势在经济学里是价格：$u_i$ 是仓库的出货价，$v_j$ 是客户的心理价位；在物理里是势能：质量沿势能梯度流动。同一个数学对象，一边解释市场出清，一边解释能量最小。OT 的对偶因此成了跨学科的语言。",
+      "math": "在经济学中，$u_i+v_j\\le c_{ij}$ 是无套利条件；在物理中，$\\varphi$ 可视为压力或化学势，最优传输的梯度流由 $\\nabla\\varphi$ 驱动。数学上它们都是凸共轭变量。",
+      "formula": "$$\\text{价格约束： }u_i+v_j\\le c_{ij}\\quad\\Longleftrightarrow\\quad \\text{势能约束： }\\varphi(x)+\\psi(y)\\le c(x,y)$$",
+      "how": "影子价格用于供应链和拍卖；化学势用于统计物理和相变；WGAN 的判别器是“学习出来的价格函数”。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "经济学解释"
+        },
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

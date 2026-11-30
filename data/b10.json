@@ -1,0 +1,262 @@
+{
+  "id": "b10",
+  "num": "10",
+  "track": "物理",
+  "title": "Schrödinger 桥与量子 OT",
+  "subtitle": "entropic bridges · quantum couplings · noncommutative geometry",
+  "intro": "Schrödinger 桥问：给定起点和终点的分布，在所有随机路径中，哪条路径最“像”参考的布朗运动？这等价于一个熵正则 OT 问题，Sinkhorn 可以求解。它把 OT 从“确定性搬运”推广到“带噪声的路径”，并直接连到扩散生成模型。量子 OT 则把“联合分布”换成“二分密度矩阵”，把“边缘”换成“偏迹”，把“搬运成本”换成“成本算子”。非交换几何里没有现成的点，但仍有耦合、对偶和梯度流。",
+  "nodes": [
+    {
+      "name": "Schrödinger 问题",
+      "alias": "Schrödinger problem",
+      "plain": "1931 年，Schrödinger 问：如果观察到粒子在起点和终点的分布，那么在这两个时刻之间，最可能的随机路径是什么？它不是找一条确定轨迹，而是找一条路径分布，使它在起点和终点的边缘固定，同时尽可能接近自由布朗运动。",
+      "math": "给定路径空间上的参考测度 $R$（布朗运动），在边缘约束 $P_0=\\mu$、$P_1=\\nu$ 下最小化 $\\mathrm{KL}(P\\|R)$。这就是 Schrödinger 问题；它的静态版本是熵正则 OT。",
+      "formula": "$$\\inf_{P:\\,P_0=\\mu,\\,P_1=\\nu}\\mathrm{KL}(P\\|R)$$",
+      "how": "Schrödinger 问题用于随机最优控制、扩散生成模型和量子力学；它把 OT 的“最小代价”换成“最小相对熵”，更适合带噪声的系统。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "随机过程"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "相对熵与参考过程",
+      "alias": "relative entropy",
+      "plain": "相对熵 $\\mathrm{KL}(P\\|R)$ 衡量路径分布 $P$ 偏离参考过程 $R$ 的程度。参考过程通常是布朗运动；偏离越小，路径越“自然”。在离散时间，KL 分解成每一步转移的 KL，于是问题变成逐层的熵正则 OT。",
+      "math": "若 $R$ 是布朗运动，$P$ 由漂移 $b$ 驱动，则 $\\mathrm{KL}(P\\|R)=\\frac12\\int\\mathbb E|b_t|^2\\,\\mathrm{d}t$（Girsanov）。于是 Schrödinger 问题变成最小能量控制问题。",
+      "formula": "$$\\mathrm{KL}(P\\|R)=\\frac12\\int_0^1\\mathbb E_P\\left[|b_t|^2\\right]\\mathrm{d}t$$",
+      "how": "相对熵把随机路径问题变成最优控制；Girsanov 公式是连接 Schrödinger 桥、随机控制和扩散模型的关键。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "随机分析"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "静态-动态等价",
+      "alias": "static-dynamic equivalence",
+      "plain": "动态 Schrödinger 问题（路径分布）和静态熵正则 OT（耦合）在马尔可夫参考过程下等价。静态解给出端点耦合，动态解给出条件路径；两者通过“桥”测度相互转换。这个等价是 Sinkhorn 能解 Schrödinger 桥的理论基础。",
+      "math": "若参考过程是马尔可夫且满足适当条件，动态问题的最小值等于静态问题 $\\inf_{\\pi\\in\\Pi(\\mu,\\nu)}\\mathrm{KL}(\\pi\\|\\mu\\otimes\\nu)+\\text{路径项}$。静态最优耦合 $\\pi^\\star$ 加上参考过程的桥测度，给出动态最优路径。",
+      "formula": "$$\\text{动态 Schrödinger}=\\text{静态熵正则 OT}+\\text{参考桥}$$",
+      "how": "静态-动态等价让 Sinkhorn 可以求路径问题；它用于生成模型的桥采样、最优控制和量子桥。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "马尔可夫过程"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "熵正则桥",
+      "alias": "entropic bridge",
+      "plain": "在二次成本和高斯参考过程下，Schrödinger 桥的解有显式形式：端点耦合是熵正则 OT 的最优计划，路径是布朗桥加上漂移。$\\varepsilon$ 控制噪声强度：$\\varepsilon\\to0$ 时桥退化为确定性 OT 测地线。",
+      "math": "端点耦合 $\\pi_\\varepsilon(x,y)=a(x)b(y)e^{-|x-y|^2/(2\\varepsilon)}\\mu(x)\\nu(y)$；路径 $X_t$ 在给定端点下是布朗桥，漂移由势函数梯度给出。$\\varepsilon\\to0$ 时收敛到 OT。",
+      "formula": "$$\\pi_\\varepsilon(\\mathrm{d}x,\\mathrm{d}y)=a(x)b(y)e^{-c(x,y)/\\varepsilon}\\mu(\\mathrm{d}x)\\nu(\\mathrm{d}y)$$",
+      "how": "熵正则桥用于噪声插值、扩散模型和随机最优控制；$\\varepsilon$ 是“温度”，控制路径的随机性。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "布朗桥"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "bridge",
+      "label": "核心表述"
+    },
+    {
+      "name": "Sinkhorn 求桥",
+      "alias": "Sinkhorn for bridges",
+      "plain": "Schrödinger 桥的静态形式就是熵正则 OT，所以 Sinkhorn 可以直接求解：交替缩放端点势，得到最优耦合；再用参考过程的桥测度生成路径。迭代比例拟合（IPF）是同一算法的动态版本。",
+      "math": "Sinkhorn/IPF：初始化 $b=1$，重复 $a=\\mu/(Kb)$、$b=\\nu/(K^\\top a)$，$K=e^{-c/\\varepsilon}$。收敛后耦合 $\\pi=\\mathrm{diag}(a)K\\mathrm{diag}(b)$；路径由条件桥采样。",
+      "formula": "$$a\\leftarrow\\frac{\\mu}{Kb},\\qquad b\\leftarrow\\frac{\\nu}{K^\\top a}$$",
+      "how": "Sinkhorn 求桥用于生成模型的桥采样、单细胞轨迹和随机控制；它把动态路径问题降成矩阵缩放。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "数值方法"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "bridge",
+      "label": "核心表述"
+    },
+    {
+      "name": "扩散 Schrödinger 桥",
+      "alias": "diffusion Schrödinger bridge",
+      "plain": "扩散 Schrödinger 桥把桥问题放进扩散过程：学习一个漂移，使扩散从起点分布到达终点分布，同时尽量接近参考扩散。它可以用迭代比例拟合、分数匹配或最优控制求解。",
+      "math": "扩散 SB：$\\mathrm{d}X_t=b_t(X_t)\\,\\mathrm{d}t+\\sigma\\,\\mathrm{d}W_t$，最小化 $\\int|b_t|^2\\,\\mathrm{d}t$，边缘约束 $X_0\\sim\\mu$、$X_1\\sim\\nu$。解由端点势和参考扩散的桥给出。",
+      "formula": "$$\\mathrm{d}X_t=b_t(X_t)\\,\\mathrm{d}t+\\sigma\\,\\mathrm{d}W_t,\\qquad X_0\\sim\\mu,\\ X_1\\sim\\nu$$",
+      "how": "扩散 SB 用于图像到图像翻译、语音转换和生成建模；它比普通扩散模型多了终点约束，能做无配对数据翻译。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "随机微分方程"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "得分生成模型",
+      "alias": "score-based generative models",
+      "plain": "得分生成模型学习数据分布的对数密度梯度（score），然后用随机微分方程反向采样。Schrödinger 桥可以看成“带终点约束的扩散”：它不仅要求起点是数据，还要求终点是目标分布。",
+      "math": "前向 SDE：$\\mathrm{d}X_t=f(X_t,t)\\,\\mathrm{d}t+g(t)\\,\\mathrm{d}W_t$；反向 SDE 用 score $\\nabla\\log p_t$ 采样。Schrödinger 桥在两端都加约束，用 IPF 或 score matching 学习桥漂移。",
+      "formula": "$$\\mathrm{d}X_t=\\bigl[f(X_t,t)-g(t)^2\\nabla\\log p_t(X_t)\\bigr]\\mathrm{d}t+g(t)\\,\\mathrm{d}\\bar W_t$$",
+      "how": "得分模型用于图像、音频和分子生成；Schrödinger 桥扩展了它的条件生成能力，能做无配对翻译和轨迹推断。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "随机微分方程"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "量子耦合",
+      "alias": "quantum coupling",
+      "plain": "经典耦合是联合分布；量子耦合是二分密度矩阵 $\\rho^{AB}$，它的偏迹分别等于给定的两个密度矩阵。量子 OT 在这个集合上最小化成本算子的期望。它是半正定规划，可以用 SDP 求解。",
+      "math": "给定 $\\rho^A,\\rho^B$，耦合集 $\\mathcal C(\\rho^A,\\rho^B)=\\{\\rho^{AB}\\ge0:\\mathrm{Tr}_B\\rho^{AB}=\\rho^A,\\ \\mathrm{Tr}_A\\rho^{AB}=\\rho^B\\}$。量子 OT 成本 $\\min_{\\rho^{AB}}\\mathrm{Tr}(C\\rho^{AB})$。",
+      "formula": "$$\\min_{\\rho^{AB}\\in\\mathcal C(\\rho^A,\\rho^B)}\\operatorname{Tr}\\bigl(C\\rho^{AB}\\bigr)$$",
+      "how": "量子耦合用于量子信息、量子热力学和量子多体；它是经典耦合的非交换推广，但边缘约束变成偏迹，计算是 SDP。",
+      "books": [
+        {
+          "id": "nielsen",
+          "p": "量子信息"
+        },
+        {
+          "id": "teschl",
+          "p": "量子力学"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "非交换 Wasserstein",
+      "alias": "noncommutative Wasserstein",
+      "plain": "在非交换概率里，随机变量变成算子，联合分布变成密度矩阵。Carlen 和 Maas 构造了一个非交换 2-Wasserstein 度量，使费米子 Fokker–Planck 方程成为熵的梯度流。它不是把经典公式逐字搬过去，而是重新定义切空间和内积。",
+      "math": "Carlen–Maas 度量在密度矩阵空间上定义，切向量由非交换导数给出；费米子 Fokker–Planck 方程是该度量下熵的梯度流。它满足类似经典 OT 的测地线和凸性。",
+      "formula": "$$\\partial_t\\rho=\\text{非交换 Fokker–Planck},\\qquad \\rho_t=\\text{熵的梯度流}$$",
+      "how": "非交换 Wasserstein 用于量子热力学、费米子输运和量子信息；它展示了 OT 的几何思想可以脱离交换代数。",
+      "books": [
+        {
+          "id": "teschl",
+          "p": "量子力学"
+        },
+        {
+          "id": "nielsen",
+          "p": "量子信息"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Carlen–Maas 与费米子",
+      "alias": "Carlen–Maas",
+      "plain": "Carlen–Maas 的出发点是：费米子的 Fokker–Planck 方程应该像经典扩散一样，是熵的梯度流。他们找到了对应的非交换 Wasserstein 度量，并证明熵沿测地线是凸的。这是量子 OT 最早、最完整的几何理论之一。",
+      "math": "费米子 Fokker–Planck：$\\partial_t\\rho=[H,\\rho]+\\text{耗散项}$；Carlen–Maas 度量使 $\\mathrm{Ent}(\\rho)=\\mathrm{Tr}(\\rho\\log\\rho)$ 的梯度流正好给出该方程。",
+      "formula": "$$\\partial_t\\rho=\\nabla_{\\!W}\\mathrm{Ent}(\\rho)$$",
+      "how": "Carlen–Maas 理论用于量子热力学、费米子输运和量子采样；它说明“熵的梯度流”不是经典概率的专利。",
+      "books": [
+        {
+          "id": "teschl",
+          "p": "量子力学"
+        },
+        {
+          "id": "nielsen",
+          "p": "量子信息"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "一阶量子 Wasserstein",
+      "alias": "quantum W1",
+      "plain": "De Palma、Marvian、Trevisan 和 Lloyd 定义了量子一阶 Wasserstein 距离：它用二分耦合和 Hamming 型成本衡量多量子比特态之间的“搬运”代价。这个距离在量子信道、相干性和量子算法里有应用。",
+      "math": "对 $n$ 个量子比特，成本算子基于 Hamming 距离；量子 $W_1$ 是 $\\min_{\\rho^{AB}}\\mathrm{Tr}(C\\rho^{AB})$。它满足度量性质，并在经典对角态上退化为经典 $W_1$。",
+      "formula": "$$W_1^Q(\\rho,\\sigma)=\\min_{\\rho^{AB}\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{Tr}\\bigl(C_{\\mathrm{Hamming}}\\rho^{AB}\\bigr)$$",
+      "how": "量子 $W_1$ 用于量子信道容量、相干性量化和量子机器学习；它把“搬动一个量子比特”的成本变成可计算的几何量。",
+      "books": [
+        {
+          "id": "nielsen",
+          "p": "量子信息"
+        },
+        {
+          "id": "teschl",
+          "p": "量子力学"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "量子通道与相干性",
+      "alias": "quantum channels",
+      "plain": "De Palma 和 Trevisan 把量子通道当作“广义传输计划”：通道把输入态变成输出态，成本由通道的 Kraus 算子决定。这个视角把量子 OT 从态推广到过程，能衡量信道之间的“传输距离”。",
+      "math": "量子通道 $\\mathcal E(\\rho)=\\sum_k K_k\\rho K_k^\\dagger$；量子 OT 成本可以写成 $\\min\\sum_k\\mathrm{Tr}(C_k K_k\\rho K_k^\\dagger)$。通道的 Stinespring 表示给出耦合。",
+      "formula": "$$\\mathcal E(\\rho)=\\sum_k K_k\\rho K_k^\\dagger,\\qquad \\text{成本}=\\sum_k\\operatorname{Tr}(C_kK_k\\rho K_k^\\dagger)$$",
+      "how": "量子通道 OT 用于信道比较、相干性量化和量子纠错；它把“传输计划”从态扩展到动力学。",
+      "books": [
+        {
+          "id": "nielsen",
+          "p": "量子信息"
+        },
+        {
+          "id": "teschl",
+          "p": "量子力学"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

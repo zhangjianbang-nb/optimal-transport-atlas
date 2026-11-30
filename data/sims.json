@@ -1,0 +1,67 @@
+{
+  "sims": [
+    {
+      "id": "ot1d",
+      "title": "一维最优传输",
+      "tag": "1D",
+      "en": "Quantile transport",
+      "desc": "拖动两个分布的均值与宽度，看最优单调映射如何把分位数对齐；切换 $p$ 观察 $W_p$ 的变化。",
+      "note": "一维最优映射不会交叉：$T=F_\\nu^{-1}\\circ F_\\mu$。图中箭头是分位数对齐，阴影是搬运代价。",
+      "hint": "试试把两个分布完全分开，再切换 $p=1$ 与 $p=2$，看距离和映射的差别。"
+    },
+    {
+      "id": "sinkhorn2d",
+      "title": "二维 Sinkhorn 耦合",
+      "tag": "2D",
+      "en": "Entropic coupling",
+      "desc": "两个点云之间的最优计划；调节熵正则 $\\varepsilon$，看耦合矩阵从模糊变尖锐，运输线段如何重排。",
+      "note": "Sinkhorn 交替缩放行和列：$a\\leftarrow\\mu/(Kb)$、$b\\leftarrow\\nu/(K^\\top a)$。$\\varepsilon$ 越小，计划越接近精确 OT。",
+      "hint": "把 $\\varepsilon$ 拉到很小，观察计划变稀疏；再拉大，观察质量如何分散。"
+    },
+    {
+      "id": "interp",
+      "title": "位移插值",
+      "tag": "GEODESIC",
+      "en": "Displacement interpolation",
+      "desc": "两个形状之间的测地线：拖动 $t$，看每个质量点沿最优路径移动，而不是像素淡入淡出。",
+      "note": "二次成本下，中间分布是 $\\mu_t=((1-t)\\mathrm{id}+tT)_\\#\\mu$；$T$ 是最优映射。",
+      "hint": "对比 $t=0.5$ 的位移插值与线性密度混合：前者保持形状，后者出现重影。"
+    },
+    {
+      "id": "bary",
+      "title": "Wasserstein 重心",
+      "tag": "BARYCENTER",
+      "en": "Wasserstein barycenter",
+      "desc": "三个一维分布的加权重心；拖动权重，看分位数平均如何移动重心。",
+      "note": "一维重心：$F_{\\bar\\mu}^{-1}(t)=\\sum_i\\lambda_iF_{\\mu_i}^{-1}(t)$。权重和为 1。",
+      "hint": "把某个权重调到 1，重心退化为对应分布；把权重平均，观察重心的位置。"
+    },
+    {
+      "id": "jko",
+      "title": "JKO 梯度流",
+      "tag": "GRADIENT FLOW",
+      "en": "JKO scheme",
+      "desc": "粒子在双势阱中扩散：调节温度与时间步，看密度如何沿 Wasserstein 梯度流演化到 Gibbs 平衡。",
+      "note": "JKO：$\\rho_{k+1}=\\arg\\min_\\rho\\frac{1}{2\\tau}W_2^2(\\rho,\\rho_k)+\\mathcal F(\\rho)$。温度高时熵主导，分布更宽。",
+      "hint": "把温度调低，粒子会聚集到两个势阱；调高，分布变宽。"
+    },
+    {
+      "id": "sliced",
+      "title": "切片 Wasserstein",
+      "tag": "SLICED",
+      "en": "Sliced Wasserstein",
+      "desc": "把二维分布投影到不同方向，在一维上算 OT；旋转方向，看切片距离如何随角度变化。",
+      "note": "切片 OT：$\\mathrm{SW}_p=\\int W_p(\\Pi_\\theta\\#\\mu,\\Pi_\\theta\\#\\nu)\\,\\mathrm{d}\\theta$。每个方向都是一维分位数问题。",
+      "hint": "旋转方向，观察两个投影分布何时最接近；切片距离是这些一维距离的平均。"
+    },
+    {
+      "id": "bridge",
+      "title": "Schrödinger 桥",
+      "tag": "ENTROPIC BRIDGE",
+      "en": "Schrödinger bridge",
+      "desc": "带噪声的位移插值：调节 $\\varepsilon$，看路径从确定性测地线变成随机布朗桥。",
+      "note": "Schrödinger 桥最小化 $\\mathrm{KL}(P\\|R)$，端点固定；静态形式是熵正则 OT，Sinkhorn 可解。",
+      "hint": "把 $\\varepsilon$ 调大，路径更随机；调小，路径更接近直线测地线。"
+    }
+  ]
+}

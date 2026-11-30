@@ -1,0 +1,241 @@
+{
+  "id": "b04",
+  "num": "04",
+  "track": "数学",
+  "title": "Brenier 定理与 Monge–Ampère",
+  "subtitle": "optimal maps · convex potentials · regularity",
+  "intro": "Brenier 定理是 OT 最漂亮的结构定理之一：在二次成本下，只要起点分布没有原子，最优传输映射一定是某个凸函数的梯度。于是“搬质量”变成了“求凸势”，非线性 PDE 里的 Monge–Ampère 方程随之出现。正则性理论进一步问：这个势有多光滑？在什么条件下映射连续、甚至 Lipschitz？答案依赖密度、支撑的凸性和成本函数的几何，也解释了为什么高维 OT 的数值会出现奇异集和自由边界。",
+  "nodes": [
+    {
+      "name": "Brenier 定理",
+      "alias": "Brenier theorem",
+      "plain": "在二次成本 $|x-y|^2/2$ 下，如果起点分布 $\\mu$ 没有原子（绝对连续），那么存在唯一的最优传输映射 $T$，而且 $T$ 一定是某个凸函数 $u$ 的梯度。直观上，最优搬运不能“打结”，它的流线是一个凸势的梯度场。",
+      "math": "设 $\\mu$ 绝对连续、$\\mu,\\nu$ 有有限二阶矩，成本 $c(x,y)=|x-y|^2/2$。则存在凸函数 $u$（$\\nabla u$ 唯一 $\\mu$-几乎处处）使 $T=\\nabla u$ 最优，且 $T_\\#\\mu=\\nu$。$u$ 是 Kantorovich 对偶的最优势。",
+      "formula": "$$T=\\nabla u,\\qquad u\\text{ 凸},\\qquad (\\nabla u)_\\#\\mu=\\nu$$",
+      "how": "Brenier 定理把 OT 变成凸势的求解；它是 Monge–Ampère、位移凸性、JKO 和神经 OT 的共同基础；在生成模型里，ICNN 就是在参数化这个凸势。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "Monge–Ampère"
+        },
+        {
+          "id": "conway",
+          "p": "凸分析"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "极分解",
+      "alias": "polar factorization",
+      "plain": "Brenier 还把任意向量场分解成“保持测度的重排”与“最优梯度映射”的复合。就像矩阵的极分解把线性变换拆成旋转和拉伸，向量场的极分解把“乱流”拆成保持体积的置换和一个凸梯度。",
+      "math": "对 $v\\in L^2(\\mu;\\mathbb R^d)$，存在保测度映射 $s$（$s_\\#\\mu=\\mu$）和凸势 $u$，使 $v=\\nabla u\\circ s$，且 $\\nabla u$ 是 $\\mu$ 到 $v_\\#\\mu$ 的最优映射。这是 $L^2$ 意义下的极分解。",
+      "formula": "$$v=\\nabla u\\circ s,\\qquad s_\\#\\mu=\\mu,\\qquad (\\nabla u)_\\#\\mu=v_\\#\\mu$$",
+      "how": "极分解用于流体中的 Clebsch 表示、形状匹配和最优控制；它说明“保持测度的重排”与“几何拉伸”可以分离。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Monge–Ampère 方程",
+      "alias": "Monge–Ampère equation",
+      "plain": "如果 $T=\\nabla u$ 把 $\\mu$ 搬到 $\\nu$，那么密度必须满足变量替换：$\\nu$ 在 $\\nabla u(x)$ 处的密度乘以 $\\det D^2u(x)$ 等于 $\\mu$ 在 $x$ 处的密度。这就是 Monge–Ampère 方程，一个完全非线性的二阶 PDE。",
+      "math": "设 $\\mu=f\\,\\mathrm{d}x$、$\\nu=g\\,\\mathrm{d}y$，则 $g(\\nabla u(x))\\det D^2u(x)=f(x)$，并配以边界条件 $\\nabla u(\\Omega)=\\Lambda$。在弱意义下，$\\det D^2u$ 是凸函数 $u$ 的 Monge–Ampère 测度。",
+      "formula": "$$g\\bigl(\\nabla u(x)\\bigr)\\det D^2u(x)=f(x)$$",
+      "how": "Monge–Ampère 用于最优传输、几何光学、折射设计和曲面参数化；数值上需要处理退化椭圆性和奇异集，常用半离散、牛顿法或广义解。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "Monge–Ampère"
+        },
+        {
+          "id": "taylor",
+          "p": "PDE"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "McCann 存在唯一性",
+      "alias": "McCann theorem",
+      "plain": "McCann 把 Brenier 的结果推广到更一般的凸成本，并证明单调映射的存在唯一性。关键概念是“单调性”：最优映射不能把两个点映射到相反顺序，否则交换它们会更便宜。凸成本保证单调映射存在且唯一。",
+      "math": "对严格凸的 $c(x,y)=h(x-y)$，若 $\\mu$ 绝对连续，则存在唯一的 $c$-单调映射 $T$ 使 $T_\\#\\mu=\\nu$；$T$ 是某个 $c$-凸势的 $c$-梯度。二次成本下 $c$-梯度就是普通梯度。",
+      "formula": "$$T(x)=\\nabla c\\text{-凸势},\\qquad T_\\#\\mu=\\nu$$",
+      "how": "McCann 定理是位移凸性和测地线理论的基础；它保证在凸成本下 OT 映射不会“撕裂”分布；在经济学中对应单调匹配。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "conway",
+          "p": "凸分析"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "正则性理论",
+      "alias": "regularity",
+      "plain": "Brenier 定理只保证映射存在，不保证光滑。正则性理论研究：在什么条件下 $u$ 是 $C^1$、$C^{1,\\alpha}$ 甚至光滑？Caffarelli 的结果表明，若两个密度有界且支撑凸，二次成本下的势可以是 $C^{1,\\alpha}$；更强的条件下可到 $C^\\infty$。",
+      "math": "Caffarelli 理论：若 $f,g$ 有界且远离 0、支撑凸，则 $u\\in C^{1,\\alpha}_{\\mathrm{loc}}$；若 $f,g$ 光滑且满足凸性条件，则 $u$ 光滑。反例表明，密度不连续或支撑非凸时映射可能不连续。",
+      "formula": "$$f,g\\in C^\\infty,\\ \\text{支撑凸}\\ \\Longrightarrow\\ u\\in C^\\infty_{\\mathrm{loc}}$$",
+      "how": "正则性决定数值方法的收敛速度；在图像配准和形状分析中，奇异集会导致网格翻转；在生成模型中，映射的光滑性影响样本质量。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "正则性"
+        },
+        {
+          "id": "taylor",
+          "p": "PDE"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "非二次成本",
+      "alias": "non-quadratic cost",
+      "plain": "二次成本有 Brenier 的梯度结构，但其他成本不一定。对 $c(x,y)=|x-y|^p$（$p>1$），最优映射是 $c$-梯度，涉及 $\\nabla c$ 的逆；对 $p=1$，映射可能不唯一，最优计划沿测地线传输。成本函数的几何决定了映射的结构。",
+      "math": "$c$-梯度定义为 $T(x)=\\nabla_y c(x,\\cdot)^{-1}(\\nabla\\varphi(x))$（在可逆条件下）。对 $c=|x-y|^p$，$T(x)=x-|\\nabla\\varphi|^{1/(p-1)}\\nabla\\varphi$ 的形式；$p=1$ 时出现非唯一和“沿直线传输”的计划。",
+      "formula": "$$T(x)=\\bigl(\\nabla_y c(x,\\cdot)\\bigr)^{-1}\\bigl(\\nabla\\varphi(x)\\bigr)$$",
+      "how": "非二次成本用于鲁棒 OT（$p=1$）、形状匹配（$p=\\infty$）和经济学（一般成本）；不同 $p$ 会改变映射的几何和计算难度。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "conway",
+          "p": "凸分析"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "Ma–Trudinger–Wang 条件",
+      "alias": "MTW condition",
+      "plain": "对非二次成本，Brenier 型的正则性不是自动的。Ma、Trudinger、Wang 发现了一个四阶张量条件（MTW），它保证最优势的正则性。直观上，这个条件要求成本函数的“曲率”不要在某些方向上退化。",
+      "math": "MTW 条件：对 $c$ 的混合偏导，张量 $(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl})$ 在适当方向上非负。它确保 $c$-凸势的严格凸性和正则性；二次成本自动满足。",
+      "formula": "$$\\bigl(c_{ij,kl}-c_{ij,r}c^{rs}c_{s,kl}\\bigr)\\xi^i\\xi^j\\eta^k\\eta^l\\ge0$$",
+      "how": "MTW 条件用于证明非二次成本 OT 映射的光滑性；它出现在反射面设计、最优运输的几何条件和黎曼几何的曲率比较中。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "petersen",
+          "p": "曲率"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "奇异集与自由边界",
+      "alias": "singular set、free boundary",
+      "plain": "即使密度很好，最优映射也可能在奇异集上不连续。奇异集是势函数不可微或映射退化的地方，通常与支撑的几何、成本的退化有关。部分 OT 还会出现自由边界：哪部分质量被传输、哪部分被丢弃，是优化的一部分。",
+      "math": "奇异集 $\\Sigma$ 是 $\\nabla u$ 不存在或 $D^2u$ 退化的集合；Caffarelli–McCann 研究部分 OT 的自由边界，最优传输区域与未传输区域之间有界面。界面满足障碍问题的变分不等式。",
+      "formula": "$$\\Sigma=\\{x:\\ \\nabla u\\ \\text{不存在或}\\ \\det D^2u=0\\}$$",
+      "how": "奇异集影响数值网格和质量守恒；部分 OT 的自由边界用于图像配准、资源分配和鲁棒匹配；理解奇异集是高维 OT 计算的核心难点。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "自由边界"
+        },
+        {
+          "id": "taylor",
+          "p": "PDE"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "半离散 OT",
+      "alias": "semi-discrete OT",
+      "plain": "半离散 OT 是一边连续、一边离散的情形：例如把连续密度搬到有限个目标点。最优映射把源空间划分成若干 Laguerre 胞腔，每个胞腔的质量送到对应的目标点。这样连续问题变成有限维的势函数求解。",
+      "math": "目标点 $\\{y_j\\}$ 带权重 $b_j$。最优势 $\\varphi$ 满足每个 Laguerre 胞腔 $L_j(\\varphi)=\\{x:\\varphi(x)+\\psi_j\\le c(x,y_j)\\}$ 的 $\\mu$-质量等于 $b_j$。求解可转化为凸优化或 Newton 法。",
+      "formula": "$$\\int_{L_j(\\varphi)}\\mathrm{d}\\mu=b_j,\\qquad L_j(\\varphi)=\\{x:\\varphi(x)+\\psi_j\\le c(x,y_j)\\}$$",
+      "how": "半离散 OT 用于网格生成、蓝噪声采样、颜色量化和无线网络覆盖；它比全离散 LP 更省内存，也比 Sinkhorn 更精确。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "二次成本的几何",
+      "alias": "quadratic cost geometry",
+      "plain": "二次成本把 OT 和凸几何绑在一起：最优映射是凸势的梯度，测地线是直线，位移插值保持凸性。它也是 $W_2$ 空间有“非负曲率”感觉的来源。二次成本下的 OT 像在欧氏空间里搬东西，路径不会绕弯。",
+      "math": "二次成本 $c=|x-y|^2/2$ 的 $c$-变换与凸共轭有关；最优势的梯度给出单调映射；沿 McCann 插值，凸泛函保持凸性。若目标也是凸支撑，插值分布的支撑保持凸。",
+      "formula": "$$c(x,y)=\\frac{|x-y|^2}{2},\\qquad T=\\nabla u,\\qquad \\mu_t=((1-t)\\mathrm{id}+t\\nabla u)_\\#\\mu$$",
+      "how": "二次成本是 JKO、Fokker–Planck、Benamou–Brenier 和 Gaussian OT 的标准假设；它让理论最完整，但也是实际应用中最常用的近似。",
+      "books": [
+        {
+          "id": "arnold",
+          "p": "相关章节"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "从 Brenier 到神经 OT",
+      "alias": "Brenier and neural OT",
+      "plain": "Brenier 定理说最优映射是凸势的梯度。神经网络于是可以直接参数化一个凸函数（ICNN），把它的梯度当作传输映射。这样既保留了理论结构，又能用深度学习处理高维数据。神经 OT 的训练通常用对偶目标或循环一致性。",
+      "math": "ICNN 是输入凸神经网络：$u_\\theta(x)$ 对 $x$ 凸，$T_\\theta=\\nabla_x u_\\theta$。目标可以用 Kantorovich 对偶 $\\sup_{\\varphi}\\int\\varphi\\,\\mathrm{d}\\mu+\\int\\varphi^c\\,\\mathrm{d}\\nu$，或用 $W_2$ 的循环一致性损失。",
+      "formula": "$$T_\\theta(x)=\\nabla_x u_\\theta(x),\\qquad u_\\theta\\text{ 为输入凸网络}$$",
+      "how": "神经 OT 用于高维生成模型、域适应和形状匹配；它把 Brenier 的结构先验注入网络，比无约束的对抗训练更稳定，但训练和理论保证仍有限。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

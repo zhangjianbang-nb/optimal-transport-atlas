@@ -1,0 +1,362 @@
+{
+  "title": "最优传输地图",
+  "title_en": "OPTIMAL TRANSPORT ATLAS",
+  "generated": "2026-11-30",
+  "counts": {
+    "分支": "12",
+    "知识点": "134",
+    "篇深读": "12",
+    "个仿真": "7",
+    "道自测": "36",
+    "条术语": "92",
+    "篇核心论文": "48",
+    "本背景书目": "14"
+  },
+  "branches": [
+    {
+      "id": "b01",
+      "num": "01",
+      "track": "数学",
+      "title": "从搬土到耦合",
+      "subtitle": "Monge 问题 · Kantorovich 松弛 · 线性规划",
+      "nodes": [
+        "蒙日的搬土问题",
+        "传输映射与推前测度",
+        "成本函数与 p 次代价",
+        "耦合与 Kantorovich 松弛",
+        "离散传输与线性规划",
+        "对偶的雏形：价格与势",
+        "一维单调传输",
+        "存在性与紧性",
+        "非唯一性与病态例子",
+        "分配问题与匈牙利算法",
+        "从 EMD 到 Wasserstein"
+      ]
+    },
+    {
+      "id": "b02",
+      "num": "02",
+      "track": "数学",
+      "title": "对偶、c-变换与最优性",
+      "subtitle": "Kantorovich duality · c-transform · cyclical monotonicity",
+      "nodes": [
+        "Kantorovich 对偶",
+        "c-变换",
+        "对偶可达与势函数",
+        "互补松弛",
+        "循环单调性",
+        "对偶的凸分析解释",
+        "Kantorovich–Rubinstein 公式",
+        "Lipschitz 对偶与梯度惩罚",
+        "多边际对偶",
+        "对偶的数值求解",
+        "经济学与物理中的对偶"
+      ]
+    },
+    {
+      "id": "b03",
+      "num": "03",
+      "track": "数学",
+      "title": "Wasserstein 空间与测地线",
+      "subtitle": "W_p metric · geodesics · displacement interpolation",
+      "nodes": [
+        "W_p 作为度量",
+        "三角不等式与粘合",
+        "弱收敛与矩条件",
+        "W_1 与有界 Lipschitz 对偶",
+        "W_2 与二次成本",
+        "测地线：从最优耦合到路径",
+        "位移插值",
+        "McCann 插值",
+        "Otto 切空间",
+        "曲率与 Ricci 下界",
+        "高斯分布间的 W_2"
+      ]
+    },
+    {
+      "id": "b04",
+      "num": "04",
+      "track": "数学",
+      "title": "Brenier 定理与 Monge–Ampère",
+      "subtitle": "optimal maps · convex potentials · regularity",
+      "nodes": [
+        "Brenier 定理",
+        "极分解",
+        "Monge–Ampère 方程",
+        "McCann 存在唯一性",
+        "正则性理论",
+        "非二次成本",
+        "Ma–Trudinger–Wang 条件",
+        "奇异集与自由边界",
+        "半离散 OT",
+        "二次成本的几何",
+        "从 Brenier 到神经 OT"
+      ]
+    },
+    {
+      "id": "b05",
+      "num": "05",
+      "track": "数学",
+      "title": "熵正则与 Sinkhorn",
+      "subtitle": "entropic OT · matrix scaling · Sinkhorn divergence",
+      "nodes": [
+        "熵正则 OT",
+        "KL 散度与正则化",
+        "Sinkhorn 迭代",
+        "矩阵缩放",
+        "收敛性与 ε 依赖",
+        "log-domain 稳定化",
+        "Sinkhorn 散度",
+        "去偏与插值性质",
+        "ε→0 的极限",
+        "非平衡 Sinkhorn",
+        "GPU 与大规模实现"
+      ]
+    },
+    {
+      "id": "b06",
+      "num": "06",
+      "track": "数学",
+      "title": "计算算法：从 LP 到神经 OT",
+      "subtitle": "linear programming · network simplex · neural OT",
+      "nodes": [
+        "线性规划与单纯形",
+        "网络单纯形",
+        "拍卖算法",
+        "多尺度 OT",
+        "半离散 OT",
+        "随机与在线 OT",
+        "Benamou–Brenier 流求解",
+        "神经 OT",
+        "复杂度与近似",
+        "软件生态与基准",
+        "基准与常见陷阱"
+      ]
+    },
+    {
+      "id": "b07",
+      "num": "07",
+      "track": "数学",
+      "title": "位移插值、重心与形状",
+      "subtitle": "Wasserstein barycenter · shape interpolation",
+      "nodes": [
+        "Wasserstein 重心问题",
+        "Agueh–Carlier 定理",
+        "固定支撑重心",
+        "自由支撑重心",
+        "高斯重心",
+        "一维重心",
+        "切片与 Radon 重心",
+        "颜色迁移",
+        "图像插值",
+        "形状插值",
+        "重心在 AI 中的应用"
+      ]
+    },
+    {
+      "id": "b08",
+      "num": "08",
+      "track": "物理",
+      "title": "梯度流：JKO、Fokker–Planck 与统计物理",
+      "subtitle": "Wasserstein gradient flows · entropy · diffusion",
+      "nodes": [
+        "能量泛函与第一变分",
+        "Wasserstein 梯度",
+        "JKO 格式",
+        "Fokker–Planck 方程",
+        "熵与自由能",
+        "多孔介质方程",
+        "Otto 形式计算",
+        "熵耗散与 HWI",
+        "曲率-熵等价",
+        "Langevin 动力学",
+        "聚集-扩散与热力学"
+      ]
+    },
+    {
+      "id": "b09",
+      "num": "09",
+      "track": "物理",
+      "title": "流体、相对论与场论",
+      "subtitle": "fluid geodesics · Einstein equations · collider physics",
+      "nodes": [
+        "Benamou–Brenier 动能公式",
+        "连续性方程与压力",
+        "Arnold 的 Euler 测地线",
+        "无压 Euler 与 OT",
+        "不可压 Euler 的几何",
+        "爱因斯坦方程的 OT 表述",
+        "因果 OT 与时空",
+        "对撞机事件与 EMD",
+        "Vlasov 与动理学",
+        "几何光学与反射面设计",
+        "物理 OT 的边界与争议"
+      ]
+    },
+    {
+      "id": "b10",
+      "num": "10",
+      "track": "物理",
+      "title": "Schrödinger 桥与量子 OT",
+      "subtitle": "entropic bridges · quantum couplings · noncommutative geometry",
+      "nodes": [
+        "Schrödinger 问题",
+        "相对熵与参考过程",
+        "静态-动态等价",
+        "熵正则桥",
+        "Sinkhorn 求桥",
+        "扩散 Schrödinger 桥",
+        "得分生成模型",
+        "量子耦合",
+        "非交换 Wasserstein",
+        "Carlen–Maas 与费米子",
+        "一阶量子 Wasserstein",
+        "量子通道与相干性"
+      ]
+    },
+    {
+      "id": "b11",
+      "num": "11",
+      "track": "AI",
+      "title": "人工智能：生成模型与表示学习",
+      "subtitle": "WGAN · WAE · Sinkhorn · neural OT",
+      "nodes": [
+        "WGAN",
+        "Kantorovich–Rubinstein 与 Lipschitz",
+        "WGAN-GP",
+        "Wasserstein 自编码器",
+        "Sinkhorn 生成模型",
+        "Sinkhorn 自编码器",
+        "神经 OT",
+        "域适应",
+        "DeepJDOT",
+        "OT 与表示学习",
+        "OT 与公平、鲁棒性",
+        "评估与基准"
+      ]
+    },
+    {
+      "id": "b12",
+      "num": "12",
+      "track": "AI",
+      "title": "单细胞、图与前沿扩展",
+      "subtitle": "Waddington-OT · Gromov–Wasserstein · partial/unbalanced",
+      "nodes": [
+        "Waddington-OT",
+        "TrajectoryNet",
+        "Gromov–Wasserstein",
+        "融合 Gromov–Wasserstein",
+        "部分 OT",
+        "非平衡 OT",
+        "多边际 OT",
+        "切片 OT",
+        "图与网络",
+        "医学影像与反问题",
+        "开放问题与前沿"
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "id": "b01",
+      "title": "搬土的人：从蒙日到康托洛维奇",
+      "sections": 5
+    },
+    {
+      "id": "b02",
+      "title": "价格与势：对偶如何把搬运变成估值",
+      "sections": 5
+    },
+    {
+      "id": "b03",
+      "title": "概率空间的形状：测地线、切空间与曲率",
+      "sections": 5
+    },
+    {
+      "id": "b04",
+      "title": "凸势的胜利：Brenier 与 Monge–Ampère",
+      "sections": 5
+    },
+    {
+      "id": "b05",
+      "title": "温度下的最优传输：Sinkhorn 的兴起",
+      "sections": 5
+    },
+    {
+      "id": "b06",
+      "title": "从单纯形到神经网络：OT 的计算史",
+      "sections": 5
+    },
+    {
+      "id": "b07",
+      "title": "分布的中间点：重心、颜色与形状",
+      "sections": 5
+    },
+    {
+      "id": "b08",
+      "title": "能量下降的几何：JKO 与扩散",
+      "sections": 5
+    },
+    {
+      "id": "b09",
+      "title": "流体、时空与对撞机：物理中的 OT",
+      "sections": 5
+    },
+    {
+      "id": "b10",
+      "title": "噪声中的最短路径：Schrödinger 桥与量子 OT",
+      "sections": 5
+    },
+    {
+      "id": "b11",
+      "title": "生成模型的几何转向：WGAN 到神经 OT",
+      "sections": 5
+    },
+    {
+      "id": "b12",
+      "title": "当质量不守恒：单细胞、图与开放问题",
+      "sections": 5
+    }
+  ],
+  "sims": [
+    {
+      "id": "ot1d",
+      "title": "一维最优传输"
+    },
+    {
+      "id": "sinkhorn2d",
+      "title": "二维 Sinkhorn 耦合"
+    },
+    {
+      "id": "interp",
+      "title": "位移插值"
+    },
+    {
+      "id": "bary",
+      "title": "Wasserstein 重心"
+    },
+    {
+      "id": "jko",
+      "title": "JKO 梯度流"
+    },
+    {
+      "id": "sliced",
+      "title": "切片 Wasserstein"
+    },
+    {
+      "id": "bridge",
+      "title": "Schrödinger 桥"
+    }
+  ],
+  "views": [
+    "top",
+    "branches",
+    "deep",
+    "sims",
+    "links",
+    "quiz",
+    "glossary",
+    "papers",
+    "books"
+  ]
+}

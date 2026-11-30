@@ -1,0 +1,241 @@
+{
+  "id": "b07",
+  "num": "07",
+  "track": "数学",
+  "title": "位移插值、重心与形状",
+  "subtitle": "Wasserstein barycenter · shape interpolation",
+  "intro": "有了测地线，就可以谈“分布的中间点”。Wasserstein 重心要找一个新的分布，使得到若干个给定分布的加权 $W_2$ 距离平方和最小。它不是把密度逐点平均，而是把质量沿最优路径移动后的“共同祖先”。一维重心就是分位数平均；高斯重心有矩阵方程；图像和形状的重心则给出颜色迁移、变形动画和风格插值。重心的计算比两分布 OT 难，因为要同时优化未知分布和多个耦合。",
+  "nodes": [
+    {
+      "name": "Wasserstein 重心问题",
+      "alias": "Wasserstein barycenter",
+      "plain": "给定几个分布和权重，重心是“到它们加权距离平方和最小”的新分布。直观上，它像几个形状的中间形态：不是叠加，而是找到一个位置，让质量搬到每个形状的总代价最小。",
+      "math": "给定 $\\mu_1,\\dots,\\mu_k$ 和权重 $\\lambda_i\\ge0$、$\\sum\\lambda_i=1$，重心 $\\bar\\mu=\\arg\\min_\\mu\\sum_i\\lambda_i W_2^2(\\mu,\\mu_i)$。目标关于 $\\mu$ 是凸的，但空间是 Wasserstein 空间，优化并不平凡。",
+      "formula": "$$\\bar\\mu=\\arg\\min_{\\mu\\in\\mathcal P_2}\\sum_{i=1}^k\\lambda_i W_2^2(\\mu,\\mu_i)$$",
+      "how": "重心用于形状平均、颜色插值、领域泛化和联邦学习；它是“多个分布的共同中心”，比欧氏平均更能保持几何结构。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        }
+      ],
+      "deep": "",
+      "sim": "bary",
+      "label": "核心表述"
+    },
+    {
+      "name": "Agueh–Carlier 定理",
+      "alias": "Agueh–Carlier",
+      "plain": "Agueh 和 Carlier 证明：在适当条件下，$W_2$ 重心存在且唯一，并且可以用一组最优映射刻画。重心到每个 $\\mu_i$ 都有最优映射 $T_i$，这些映射的加权平均等于恒等映射。这个“重心方程”是计算重心的理论基础。",
+      "math": "若 $\\mu_i$ 绝对连续、二阶矩有限，则存在唯一重心 $\\bar\\mu$，且存在最优映射 $T_i:\\bar\\mu\\to\\mu_i$ 使 $\\sum_i\\lambda_i T_i(x)=x$ 对 $\\bar\\mu$-几乎处处成立。等价地，$\\bar\\mu$ 是映射 $\\sum_i\\lambda_i T_i$ 的不动点。",
+      "formula": "$$\\sum_{i=1}^k\\lambda_i T_i(x)=x,\\qquad (T_i)_\\#\\bar\\mu=\\mu_i$$",
+      "how": "Agueh–Carlier 定理保证重心良定义；重心方程用于迭代算法（如固定点迭代、梯度下降）；它也解释了重心为什么是“平均映射”的推前。",
+      "books": [
+        {
+          "id": "evans",
+          "p": "相关章节"
+        },
+        {
+          "id": "conway",
+          "p": "凸分析"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "固定支撑重心",
+      "alias": "fixed-support barycenter",
+      "plain": "如果重心的支撑点已经固定，只优化每个点上的质量，问题就变成线性规划：变量是多个耦合矩阵，目标是把每个耦合的边缘约束和重心质量连起来。固定支撑重心比自由支撑容易，常用 Sinkhorn 或 LP 求解。",
+      "math": "固定支撑 $\\{x_j\\}$ 上的重心质量 $w_j$ 与耦合 $\\pi^{(i)}$ 满足：$\\pi^{(i)}$ 的边缘是 $\\bar\\mu$ 和 $\\mu_i$，目标 $\\sum_i\\lambda_i\\sum_{jl}c_{jl}\\pi^{(i)}_{jl}$。对固定支撑，目标关于 $w$ 是凸的。",
+      "formula": "$$\\min_{\\pi^{(i)},w}\\ \\sum_i\\lambda_i\\sum_{j,l}c_{jl}\\pi^{(i)}_{jl}\\quad\\text{s.t.}\\quad \\pi^{(i)}\\mathbf{1}=w,\\ (\\pi^{(i)})^\\top\\mathbf{1}=\\mu_i$$",
+      "how": "固定支撑重心用于网格上的密度平均、图像颜色重心和传感器融合；它可以用 Sinkhorn 的迭代 Bregman 投影求解。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "线性规划"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "自由支撑重心",
+      "alias": "free-support barycenter",
+      "plain": "自由支撑重心不预设支撑点，支撑位置本身也是优化变量。目标关于支撑位置非凸，可能有多个局部最优。常用交替优化：固定耦合更新支撑，固定支撑更新耦合；或对支撑点做梯度下降。",
+      "math": "自由支撑重心：变量是支撑点 $x_j$ 和质量 $w_j$，以及耦合 $\\pi^{(i)}$。对固定耦合，最优支撑是加权平均 $x_j=\\sum_i\\lambda_i\\sum_l\\pi^{(i)}_{jl}y_l/w_j$；对固定支撑，耦合是 OT 问题。",
+      "formula": "$$x_j=\\frac{\\sum_i\\lambda_i\\sum_l\\pi^{(i)}_{jl}y_l}{w_j}$$",
+      "how": "自由支撑重心用于聚类、生成模型和形状平均；它容易陷入局部最优，初始化很重要。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "非凸优化"
+        },
+        {
+          "id": "kress",
+          "p": "数值方法"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "高斯重心",
+      "alias": "Gaussian barycenter",
+      "plain": "高斯分布的重心有闭式方程：均值是加权平均，协方差满足一个矩阵不动点方程。它像“矩阵版本的加权平均”，但不是简单地把协方差相加，而是通过矩阵平方根做几何平均。",
+      "math": "若 $\\mu_i=\\mathcal N(m_i,\\Sigma_i)$，则重心均值 $\\bar m=\\sum_i\\lambda_i m_i$，协方差 $\\bar\\Sigma$ 满足 $\\bar\\Sigma=\\sum_i\\lambda_i(\\bar\\Sigma^{1/2}\\Sigma_i\\bar\\Sigma^{1/2})^{1/2}$。这个方程可以用不动点迭代求解。",
+      "formula": "$$\\bar\\Sigma=\\sum_{i=1}^k\\lambda_i\\left(\\bar\\Sigma^{1/2}\\Sigma_i\\bar\\Sigma^{1/2}\\right)^{1/2}$$",
+      "how": "高斯重心用于协方差对齐、多传感器融合和高斯混合模型；它也是理解非线性重心（矩阵几何平均）的最简单例子。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "高斯分布"
+        },
+        {
+          "id": "boyd",
+          "p": "矩阵计算"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "一维重心",
+      "alias": "1D barycenter",
+      "plain": "在一维，重心简单得惊人：分位数函数就是加权平均。也就是说，若把每个分布的分位数曲线画出来，重心在每一点 $t$ 取这些曲线的加权平均。这使一维重心可以 $O(kn\\log n)$ 计算。",
+      "math": "一维重心 $\\bar\\mu$ 的分位数满足 $F_{\\bar\\mu}^{-1}(t)=\\sum_i\\lambda_i F_{\\mu_i}^{-1}(t)$。等价地，$\\bar\\mu$ 的累积分布是分位数平均的逆。",
+      "formula": "$$F_{\\bar\\mu}^{-1}(t)=\\sum_{i=1}^k\\lambda_i F_{\\mu_i}^{-1}(t),\\qquad t\\in(0,1)$$",
+      "how": "一维重心用于分位数聚合、切片重心和鲁棒统计；它也是切片 Wasserstein 重心的核心步骤。",
+      "books": [
+        {
+          "id": "prob",
+          "p": "分位数"
+        },
+        {
+          "id": "real",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "bary",
+      "label": "核心表述"
+    },
+    {
+      "name": "切片与 Radon 重心",
+      "alias": "sliced barycenter",
+      "plain": "高维重心很难，切片法把问题投影到多个一维方向：在每个方向上计算一维重心，再把结果“反投影”回去。Radon 变换版本用所有方向的投影，理论上更精确，但计算量更大。",
+      "math": "切片重心：选方向 $\\theta\\in S^{d-1}$，把 $\\mu_i$ 投影到 $\\theta$ 上，算一维重心 $\\bar\\mu_\\theta$，再通过 Radon 逆变换或优化重建 $\\bar\\mu$。实际实现常用离散方向平均或交替投影。",
+      "formula": "$$\\bar\\mu=\\text{重建}\\left(\\{\\bar\\mu_\\theta\\}_{\\theta\\in S^{d-1}}\\right),\\qquad \\bar\\mu_\\theta=\\text{1D barycenter}(\\Pi_\\theta\\#\\mu_i)$$",
+      "how": "切片重心用于大规模图像和形状平均；它把高维问题降成一维，速度快，但方向采样会引入偏差。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "Radon 变换"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "颜色迁移",
+      "alias": "color transfer",
+      "plain": "把一张图的颜色分布搬到另一张图上，是 OT 的经典应用。最优传输给出一个颜色映射，使源图的颜色分布匹配目标图，同时尽量保持空间结构。位移插值还能生成中间色调。",
+      "math": "在 RGB 空间，把源图像素分布 $\\mu$ 搬到目标分布 $\\nu$；最优映射 $T$ 给出颜色变换。若用二次成本，$T=\\nabla u$；若用一维分位数，逐通道匹配即可。",
+      "formula": "$$T=\\arg\\min_{T_\\#\\mu=\\nu}\\int\\|T(x)-x\\|^2\\,\\mathrm{d}\\mu(x)$$",
+      "how": "颜色迁移用于照片调色、风格迁移和医学图像标准化；OT 比直方图匹配更能保持颜色的相对关系。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图像处理"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "图像插值",
+      "alias": "image interpolation",
+      "plain": "两张图像之间的位移插值不是像素淡入淡出，而是让每个像素沿最优路径移动。中间帧会保持边缘和纹理的几何结构，不会出现“重影”。这就是 OT 图像变形的核心。",
+      "math": "把图像看作密度（或颜色分布），用 $W_2$ 测地线 $\\mu_t=((1-t)\\mathrm{id}+tT)_\\#\\mu$ 生成中间图像。若 $T$ 是 Brenier 映射，中间图像由 $\\nabla u_t=(1-t)\\mathrm{id}+t\\nabla u$ 推前得到。",
+      "formula": "$$\\mu_t=\\bigl((1-t)\\,\\mathrm{id}+tT\\bigr)_\\#\\mu,\\qquad t\\in[0,1]$$",
+      "how": "图像插值用于视频帧插值、医学图像配准和动画；OT 插值比线性插值更能保持形状，但计算成本高。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "图像处理"
+        },
+        {
+          "id": "evans",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "interp",
+      "label": "核心表述"
+    },
+    {
+      "name": "形状插值",
+      "alias": "shape interpolation",
+      "plain": "两个 3D 形状之间的对应可以看成边界上的质量传输：把源表面分布搬到目标表面，沿测地线插值就得到中间形状。OT 给出无交叉、保持测度的对应，适合做变形动画和形状平均。",
+      "math": "把形状边界离散成点云或网格，定义表面测度和成本（如测地距离或欧氏距离），求 OT 映射；插值 $S_t=(1-t)S_0+tT(S_0)$（或沿测地线）得到中间形状。",
+      "formula": "$$S_t=\\bigl((1-t)\\,\\mathrm{id}+tT\\bigr)(S_0)$$",
+      "how": "形状插值用于动画、几何处理和医学建模；OT 对应比最近邻对应更平滑，但需要处理拓扑变化和自交。",
+      "books": [
+        {
+          "id": "kress",
+          "p": "几何处理"
+        },
+        {
+          "id": "petersen",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    },
+    {
+      "name": "重心在 AI 中的应用",
+      "alias": "barycenter in AI",
+      "plain": "Wasserstein 重心在 AI 里常用来做“分布的平均”：多域学习、联邦学习的模型聚合、生成模型的插值、风格迁移。它比参数平均更能保持分布几何，但也更贵。",
+      "math": "多域学习：把多个域的分布重心作为共享表示；联邦学习：对客户端模型输出的分布做重心聚合；生成模型：在潜空间或像素空间做 OT 插值。",
+      "formula": "$$\\bar\\mu=\\arg\\min_\\mu\\sum_{i=1}^k\\lambda_i W_2^2(\\mu,\\mu_i)$$",
+      "how": "重心用于域泛化、模型融合和数据增强；在非凸深度模型中，重心通常只在特征分布或输出分布上计算，而不是直接平均权重。",
+      "books": [
+        {
+          "id": "boyd",
+          "p": "凸优化"
+        },
+        {
+          "id": "prob",
+          "p": "相关章节"
+        }
+      ],
+      "deep": "",
+      "sim": "",
+      "label": "核心表述"
+    }
+  ]
+}

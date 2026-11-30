@@ -1,0 +1,598 @@
+{
+  "papers": [
+    {
+      "id": "p01",
+      "title": "Mémoire sur la théorie des déblais et des remblais",
+      "authors": "Gaspard Monge",
+      "year": 1781,
+      "venue": "Histoire de l'Académie Royale des Sciences de Paris",
+      "link": "",
+      "why": "最优传输的起点：把搬土写成映射优化。",
+      "tags": [
+        "历史"
+      ]
+    },
+    {
+      "id": "p02",
+      "title": "On the Translocation of Masses",
+      "authors": "Leonid V. Kantorovich",
+      "year": 1942,
+      "venue": "Doklady Akademii Nauk SSSR 37；英译 Management Science 5(1), 1958",
+      "link": "https://doi.org/10.1287/mnsc.5.1.1",
+      "why": "用耦合与线性规划松弛蒙日问题，奠定 Kantorovich 理论。",
+      "tags": [
+        "历史"
+      ]
+    },
+    {
+      "id": "p03",
+      "title": "Polar factorization and monotone rearrangement of vector-valued functions",
+      "authors": "Yann Brenier",
+      "year": 1991,
+      "venue": "Communications on Pure and Applied Mathematics 44(4), 375–417",
+      "link": "https://doi.org/10.1002/cpa.3160440402",
+      "why": "二次成本下最优映射是凸势梯度；极分解。",
+      "tags": [
+        "数学"
+      ]
+    },
+    {
+      "id": "p04",
+      "title": "Existence and uniqueness of monotone measure-preserving maps",
+      "authors": "Robert J. McCann",
+      "year": 1995,
+      "venue": "Duke Mathematical Journal 80(2), 309–323",
+      "link": "https://doi.org/10.1215/S0012-7094-95-08013-2",
+      "why": "单调映射的存在唯一性与位移凸性。",
+      "tags": [
+        "数学"
+      ]
+    },
+    {
+      "id": "p05",
+      "title": "A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem",
+      "authors": "Jean-David Benamou, Yann Brenier",
+      "year": 2000,
+      "venue": "Numerische Mathematik 84(3), 375–393",
+      "link": "https://doi.org/10.1007/s002110050002",
+      "why": "把 W2 写成最小动能流体问题（BB 公式）。",
+      "tags": [
+        "数学",
+        "物理"
+      ]
+    },
+    {
+      "id": "p06",
+      "title": "The geometry of dissipative evolution equations: the porous medium equation",
+      "authors": "Felix Otto",
+      "year": 2001,
+      "venue": "Communications in Partial Differential Equations 26(1–2), 101–174",
+      "link": "https://doi.org/10.1081/PDE-100002243",
+      "why": "Otto 微积分：Wasserstein 梯度流与多孔介质。",
+      "tags": [
+        "数学",
+        "物理"
+      ]
+    },
+    {
+      "id": "p07",
+      "title": "The Variational Formulation of the Fokker–Planck Equation",
+      "authors": "Richard Jordan, David Kinderlehrer, Felix Otto",
+      "year": 1998,
+      "venue": "SIAM Journal on Mathematical Analysis 29(1), 1–17",
+      "link": "https://doi.org/10.1137/S0036141096303359",
+      "why": "JKO 格式：扩散方程作为 Wasserstein 梯度流。",
+      "tags": [
+        "数学",
+        "物理"
+      ]
+    },
+    {
+      "id": "p08",
+      "title": "Topics in Optimal Transportation",
+      "authors": "Cédric Villani",
+      "year": 2003,
+      "venue": "AMS Graduate Studies in Mathematics 58",
+      "link": "https://doi.org/10.1090/gsm/058",
+      "why": "OT 的经典研究生教材；对偶、Brenier、Wasserstein 几何。",
+      "tags": [
+        "教材"
+      ]
+    },
+    {
+      "id": "p09",
+      "title": "Optimal Transport: Old and New",
+      "authors": "Cédric Villani",
+      "year": 2009,
+      "venue": "Springer Grundlehren 338",
+      "link": "https://doi.org/10.1007/978-3-540-71050-9",
+      "why": "OT 的百科式参考；几何、曲率、应用。",
+      "tags": [
+        "教材"
+      ]
+    },
+    {
+      "id": "p10",
+      "title": "Gradient Flows in Metric Spaces and in the Space of Probability Measures",
+      "authors": "Luigi Ambrosio, Nicola Gigli, Giuseppe Savaré",
+      "year": 2005,
+      "venue": "Birkhäuser",
+      "link": "https://doi.org/10.1007/b137080",
+      "why": "度量空间梯度流的严格理论；JKO 与 Wasserstein 分析。",
+      "tags": [
+        "教材"
+      ]
+    },
+    {
+      "id": "p11",
+      "title": "Optimal Transport for Applied Mathematicians",
+      "authors": "Filippo Santambrogio",
+      "year": 2015,
+      "venue": "Birkhäuser Progress in Nonlinear Differential Equations",
+      "link": "https://doi.org/10.1007/978-3-319-20828-2",
+      "why": "面向应用数学的 OT；计算、PDE 与几何。",
+      "tags": [
+        "教材"
+      ]
+    },
+    {
+      "id": "p12",
+      "title": "Computational Optimal Transport",
+      "authors": "Gabriel Peyré, Marco Cuturi",
+      "year": 2019,
+      "venue": "Foundations and Trends in Machine Learning 11(5–6), 355–607",
+      "link": "https://doi.org/10.1561/2200000073",
+      "why": "计算 OT 的标准综述；LP、Sinkhorn、多尺度、应用。",
+      "tags": [
+        "综述"
+      ]
+    },
+    {
+      "id": "p13",
+      "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances",
+      "authors": "Marco Cuturi",
+      "year": 2013,
+      "venue": "NeurIPS 26, 2292–2300",
+      "link": "https://arxiv.org/abs/1306.0895",
+      "why": "熵正则 + Sinkhorn，把 OT 带入大规模机器学习。",
+      "tags": [
+        "算法"
+      ]
+    },
+    {
+      "id": "p14",
+      "title": "Learning Generative Models with Sinkhorn Divergences",
+      "authors": "Aude Genevay, Gabriel Peyré, Marco Cuturi",
+      "year": 2018,
+      "venue": "AISTATS 2018",
+      "link": "https://arxiv.org/abs/1706.00292",
+      "why": "Sinkhorn 散度作为生成模型损失。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p15",
+      "title": "Interpolating between Optimal Transport and MMD using Sinkhorn Divergences",
+      "authors": "Jean Feydy, Thibault Séjourné, François-Xavier Vialard, Shun-ichi Amari, Alain Trouvé, Gabriel Peyré",
+      "year": 2019,
+      "venue": "AISTATS 2019",
+      "link": "https://arxiv.org/abs/1810.08278",
+      "why": "Sinkhorn 散度的去偏、插值与几何性质。",
+      "tags": [
+        "AI",
+        "数学"
+      ]
+    },
+    {
+      "id": "p16",
+      "title": "Near-linear time approximation algorithms for optimal transport via Sinkhorn iteration",
+      "authors": "Jason Altschuler, Jonathan Weed, Philippe Rigollet",
+      "year": 2017,
+      "venue": "NeurIPS 30",
+      "link": "https://arxiv.org/abs/1705.09634",
+      "why": "Sinkhorn 的复杂度与近线性时间算法。",
+      "tags": [
+        "算法"
+      ]
+    },
+    {
+      "id": "p17",
+      "title": "Computational Optimal Transport: Complexity by Accelerated Gradient Descent Is Better Than by Sinkhorn's Algorithm",
+      "authors": "Pavel Dvurechensky, Alexander Gasnikov, Alexey Kroshnin",
+      "year": 2018,
+      "venue": "ICML 2018",
+      "link": "https://arxiv.org/abs/1802.04367",
+      "why": "加速梯度法在复杂度上优于 Sinkhorn。",
+      "tags": [
+        "算法"
+      ]
+    },
+    {
+      "id": "p18",
+      "title": "Barycenters in the Wasserstein Space",
+      "authors": "Martial Agueh, Guillaume Carlier",
+      "year": 2011,
+      "venue": "SIAM Journal on Mathematical Analysis 43(2), 904–924",
+      "link": "https://doi.org/10.1137/100805741",
+      "why": "Wasserstein 重心的存在唯一性与重心方程。",
+      "tags": [
+        "数学"
+      ]
+    },
+    {
+      "id": "p19",
+      "title": "Fast Computation of Wasserstein Barycenters",
+      "authors": "Marco Cuturi, Arnaud Doucet",
+      "year": 2014,
+      "venue": "ICML 2014",
+      "link": "https://arxiv.org/abs/1310.4375",
+      "why": "固定支撑重心的快速算法。",
+      "tags": [
+        "算法"
+      ]
+    },
+    {
+      "id": "p20",
+      "title": "Gromov–Wasserstein Distances and the Metric Approach to Object Matching",
+      "authors": "Facundo Mémoli",
+      "year": 2011,
+      "venue": "Foundations of Computational Mathematics 11(4), 417–487",
+      "link": "https://doi.org/10.1007/s10208-011-9093-5",
+      "why": "GW 距离：比较度量空间的结构。",
+      "tags": [
+        "数学",
+        "AI"
+      ]
+    },
+    {
+      "id": "p21",
+      "title": "Gromov-Wasserstein Averaging of Kernel and Distance Matrices",
+      "authors": "Gabriel Peyré, Marco Cuturi, Justin Solomon",
+      "year": 2016,
+      "venue": "ICML 2016",
+      "link": "",
+      "why": "GW 平均与结构化数据的重心。",
+      "tags": [
+        "算法",
+        "AI"
+      ]
+    },
+    {
+      "id": "p22",
+      "title": "Free boundaries in optimal transport and Monge-Ampère obstacle problems",
+      "authors": "Luis Caffarelli, Robert McCann",
+      "year": 2010,
+      "venue": "Annals of Mathematics 171(2), 673–730",
+      "link": "https://doi.org/10.4007/annals.2010.171.673",
+      "why": "部分 OT 与自由边界。",
+      "tags": [
+        "数学"
+      ]
+    },
+    {
+      "id": "p23",
+      "title": "Multi-marginal optimal transport: Theory and applications",
+      "authors": "Brendan Pass",
+      "year": 2015,
+      "venue": "ESAIM: Mathematical Modelling and Numerical Analysis 49(6), 1771–1790",
+      "link": "https://doi.org/10.1051/m2an/2015020",
+      "why": "多边际 OT 的理论与应用综述。",
+      "tags": [
+        "数学"
+      ]
+    },
+    {
+      "id": "p24",
+      "title": "Unbalanced optimal transport: Dynamic and Kantorovich formulations",
+      "authors": "Lénaïc Chizat, Gabriel Peyré, Bernhard Schmitzer, François-Xavier Vialard",
+      "year": 2018,
+      "venue": "Journal of Functional Analysis 274(11), 3090–3123",
+      "link": "https://doi.org/10.1016/j.jfa.2018.03.008",
+      "why": "非平衡 OT 的动态与 Kantorovich 形式。",
+      "tags": [
+        "数学",
+        "AI"
+      ]
+    },
+    {
+      "id": "p25",
+      "title": "Sliced and Radon Wasserstein Barycenters of Measures",
+      "authors": "Nicolas Bonneel, Julien Rabin, Gabriel Peyré, Hanspeter Pfister",
+      "year": 2015,
+      "venue": "Journal of Mathematical Imaging and Vision 51(1), 22–45",
+      "link": "https://doi.org/10.1007/s10851-014-0506-3",
+      "why": "切片/Radon 重心与图像应用。",
+      "tags": [
+        "算法",
+        "图形学"
+      ]
+    },
+    {
+      "id": "p26",
+      "title": "A survey of the Schrödinger problem and some of its connections with optimal transport",
+      "authors": "Christian Léonard",
+      "year": 2014,
+      "venue": "Discrete and Continuous Dynamical Systems 34(4), 1533–1574",
+      "link": "https://doi.org/10.3934/dcds.2014.34.1533",
+      "why": "Schrödinger 问题与 OT 的系统综述。",
+      "tags": [
+        "数学",
+        "物理"
+      ]
+    },
+    {
+      "id": "p27",
+      "title": "On the Relation Between Optimal Transport and Schrödinger Bridges: A Stochastic Control Viewpoint",
+      "authors": "Yongxin Chen, Tryphon T. Georgiou, Michele Pavon",
+      "year": 2016,
+      "venue": "Journal of Optimization Theory and Applications 169(2), 671–691",
+      "link": "https://doi.org/10.1007/s10957-015-0803-z",
+      "why": "Schrödinger 桥与 OT 的随机控制视角。",
+      "tags": [
+        "数学",
+        "控制"
+      ]
+    },
+    {
+      "id": "p28",
+      "title": "An Analog of the 2-Wasserstein Metric in Non-Commutative Probability Under Which the Fermionic Fokker–Planck Equation is Gradient Flow for the Entropy",
+      "authors": "Eric A. Carlen, Jan Maas",
+      "year": 2014,
+      "venue": "Communications in Mathematical Physics 331(3), 887–926",
+      "link": "https://doi.org/10.1007/s00220-014-2124-8",
+      "why": "非交换 Wasserstein 与费米子 Fokker–Planck。",
+      "tags": [
+        "量子",
+        "数学"
+      ]
+    },
+    {
+      "id": "p29",
+      "title": "The Quantum Wasserstein Distance of Order 1",
+      "authors": "Giacomo De Palma, Milad Marvian, Dario Trevisan, Seth Lloyd",
+      "year": 2021,
+      "venue": "IEEE Transactions on Information Theory 67(10), 6627–6643",
+      "link": "https://doi.org/10.1109/TIT.2021.3076442",
+      "why": "一阶量子 Wasserstein 距离与多量子比特应用。",
+      "tags": [
+        "量子"
+      ]
+    },
+    {
+      "id": "p30",
+      "title": "Quantum Optimal Transport: Quantum Channels and Qubits",
+      "authors": "Giacomo De Palma, Dario Trevisan",
+      "year": 2023,
+      "venue": "arXiv:2307.16268",
+      "link": "https://arxiv.org/abs/2307.16268",
+      "why": "量子通道作为传输计划的综述。",
+      "tags": [
+        "量子"
+      ]
+    },
+    {
+      "id": "p31",
+      "title": "Quantum Optimal Transport",
+      "authors": "Sam Cole, Michał Eckstein, Shmuel Friedland, Karol Życzkowski",
+      "year": 2021,
+      "venue": "arXiv:2105.06922",
+      "link": "https://arxiv.org/abs/2105.06922",
+      "why": "量子 Monge–Kantorovich 与 SDP 形式。",
+      "tags": [
+        "量子"
+      ]
+    },
+    {
+      "id": "p32",
+      "title": "Wasserstein GAN",
+      "authors": "Martin Arjovsky, Soumith Chintala, Léon Bottou",
+      "year": 2017,
+      "venue": "ICML 2017",
+      "link": "https://arxiv.org/abs/1701.07875",
+      "why": "用 Wasserstein 距离训练 GAN，解决梯度消失。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p33",
+      "title": "Improved Training of Wasserstein GANs",
+      "authors": "Ishaan Gulrajani, Faruk Ahmed, Martin Arjovsky, Vincent Dumoulin, Aaron Courville",
+      "year": 2017,
+      "venue": "NeurIPS 30",
+      "link": "https://arxiv.org/abs/1704.00028",
+      "why": "WGAN-GP：梯度惩罚替代权重裁剪。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p34",
+      "title": "Wasserstein Auto-Encoders",
+      "authors": "Ilya Tolstikhin, Olivier Bousquet, Sylvain Gelly, Bernhard Schölkopf",
+      "year": 2018,
+      "venue": "ICLR 2018",
+      "link": "https://arxiv.org/abs/1711.01558",
+      "why": "WAE：用 Wasserstein 距离匹配聚合后验与先验。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p35",
+      "title": "Optimal Transport for Domain Adaptation",
+      "authors": "Nicolas Courty, Rémi Flamary, Devis Tuia, Alain Rakotomamonjy",
+      "year": 2017,
+      "venue": "IEEE TPAMI 39(9), 1853–1865",
+      "link": "https://doi.org/10.1109/TPAMI.2016.2615921",
+      "why": "OT 用于无监督域适应。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p36",
+      "title": "Learning with a Wasserstein Loss",
+      "authors": "Charlie Frogner, Chiyuan Zhang, Hossein Mobahi, Mauricio Araya-Polo, Tomaso Poggio",
+      "year": 2015,
+      "venue": "NeurIPS 28",
+      "link": "https://arxiv.org/abs/1506.05439",
+      "why": "Wasserstein 损失用于多标签学习。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p37",
+      "title": "Sinkhorn AutoEncoders",
+      "authors": "Giorgio Patrini, Rianne van den Berg, Patrick Forré, Marcello Carioni, Samarth Bhargav, Max Welling",
+      "year": 2019,
+      "venue": "UAI 2019",
+      "link": "https://arxiv.org/abs/1810.01118",
+      "why": "用 Sinkhorn 散度匹配潜变量分布。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p38",
+      "title": "Neural Optimal Transport",
+      "authors": "Alexander Korotin, Daniil Selikhanovych, Evgeny Burnaev",
+      "year": 2023,
+      "venue": "ICLR 2023",
+      "link": "https://arxiv.org/abs/2201.12220",
+      "why": "ICNN 参数化 Brenier 势的神经 OT。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p39",
+      "title": "TrajectoryNet: A Dynamic Optimal Transport Network for Modeling Cellular Dynamics",
+      "authors": "Alexander Tong, Jessie Huang, Guy Wolf, David van Dijk, Smita Krishnaswamy",
+      "year": 2020,
+      "venue": "ICML 2020",
+      "link": "https://arxiv.org/abs/2002.04461",
+      "why": "连续时间网络 + OT 正则推断细胞轨迹。",
+      "tags": [
+        "AI",
+        "生物"
+      ]
+    },
+    {
+      "id": "p40",
+      "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+      "authors": "Geoffrey R. Schiebinger, Jian Shu, Marcin Tabaka, Brian Cleary, Vidya Subramanian, Aryeh Solomon, et al.",
+      "year": 2019,
+      "venue": "Cell 176(4), 928–943.e22",
+      "link": "https://doi.org/10.1016/j.cell.2019.01.006",
+      "why": "Waddington-OT：单细胞重编程轨迹。",
+      "tags": [
+        "AI",
+        "生物"
+      ]
+    },
+    {
+      "id": "p41",
+      "title": "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling",
+      "authors": "Valentin De Bortoli, James Thornton, Jeremy Heng, Arnaud Doucet",
+      "year": 2021,
+      "venue": "NeurIPS 34",
+      "link": "https://arxiv.org/abs/2106.01357",
+      "why": "扩散 Schrödinger 桥与 score 生成模型。",
+      "tags": [
+        "AI",
+        "物理"
+      ]
+    },
+    {
+      "id": "p42",
+      "title": "Deep Generative Learning via Schrödinger Bridge",
+      "authors": "Gefei Wang, Yuling Jiao, Qian Xu, Yang Wang, Can Yang",
+      "year": 2021,
+      "venue": "ICML 2021",
+      "link": "https://arxiv.org/abs/2106.10410",
+      "why": "用 Schrödinger 桥做深度生成学习。",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "p43",
+      "title": "An optimal transport formulation of the Einstein equations of general relativity",
+      "authors": "Andrea Mondino, Stefan Suhr",
+      "year": 2018,
+      "venue": "arXiv:1810.13309",
+      "link": "https://arxiv.org/abs/1810.13309",
+      "why": "用熵沿 OT 曲线的凸性刻画爱因斯坦方程。",
+      "tags": [
+        "物理",
+        "数学"
+      ]
+    },
+    {
+      "id": "p44",
+      "title": "The Metric Space of Collider Events",
+      "authors": "Patrick T. Komiske, Eric M. Metodiev, Jesse Thaler",
+      "year": 2019,
+      "venue": "Physical Review Letters 123, 041801",
+      "link": "https://arxiv.org/abs/1902.02346",
+      "why": "Energy Mover's Distance：对撞机事件的 OT 度量。",
+      "tags": [
+        "物理"
+      ]
+    },
+    {
+      "id": "p45",
+      "title": "Linearized Optimal Transport for Collider Events",
+      "authors": "Tianji Cai, Junyi Cheng, Katy Craig, Nathaniel Craig",
+      "year": 2020,
+      "venue": "Physical Review D 102, 116019 (2020)",
+      "link": "https://doi.org/10.1103/PhysRevD.102.116019",
+      "why": "线性化 OT 用于喷注标记与事件嵌入。",
+      "tags": [
+        "物理",
+        "AI"
+      ]
+    },
+    {
+      "id": "p46",
+      "title": "Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses applications à l'hydrodynamique des fluides parfaits",
+      "authors": "Vladimir Arnold",
+      "year": 1966,
+      "venue": "Annales de l'Institut Fourier 16(1), 319–361",
+      "link": "https://doi.org/10.5802/aif.233",
+      "why": "Euler 方程作为体积保持微分同胚群的测地线。",
+      "tags": [
+        "物理",
+        "数学"
+      ]
+    },
+    {
+      "id": "p47",
+      "title": "Derivation of the Schrödinger Equation from Newtonian Mechanics",
+      "authors": "Edward Nelson",
+      "year": 1966,
+      "venue": "Physical Review 150(4), 1079–1085",
+      "link": "https://doi.org/10.1103/PhysRev.150.1079",
+      "why": "随机力学与 Schrödinger 方程的联系。",
+      "tags": [
+        "物理"
+      ]
+    },
+    {
+      "id": "p48",
+      "title": "Über die Umkehrung der Naturgesetze",
+      "authors": "Erwin Schrödinger",
+      "year": 1931,
+      "venue": "Sitzungsberichte der Preussischen Akademie der Wissenschaften, Physikalisch-mathematische Klasse, 144–153",
+      "link": "",
+      "why": "Schrödinger 桥问题的源头。",
+      "tags": [
+        "物理",
+        "历史"
+      ]
+    }
+  ]
+}
