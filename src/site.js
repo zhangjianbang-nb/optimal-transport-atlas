@@ -90,11 +90,20 @@
   window.addEventListener("hashchange", parseHash);
 
   // progress
+  var tocPill = $("#mobileToc"), lastY = 0;
   function onScroll() {
     var h = document.documentElement;
+    var y = h.scrollTop || document.body.scrollTop;
     var max = h.scrollHeight - h.clientHeight;
-    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    var p = max > 0 ? y / max : 0;
     if (progress) progress.style.width = (p * 100).toFixed(2) + "%";
+    if (tocPill) {
+      if (window.innerWidth <= 720) {
+        if (y > lastY + 6 && y > 240) tocPill.classList.add("toc-hide");
+        else if (y < lastY - 6 || y < 120) tocPill.classList.remove("toc-hide");
+      } else tocPill.classList.remove("toc-hide");
+    }
+    lastY = y;
     // branch jump highlight
     if (current === "branches") {
       var branches = $$(".branch");

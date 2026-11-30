@@ -74,7 +74,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(500);
   }
   const meta = await send("Runtime.evaluate", {
-    expression: "JSON.stringify({title:document.title,boot:(document.getElementById('boot')||{}).className,opacity:document.getElementById('boot')?getComputedStyle(document.getElementById('boot')).opacity:'',scrollH:document.documentElement.scrollHeight,view:(document.body.getAttribute('data-view')||''),katex:document.querySelectorAll('.katex').length})",
+    expression: "JSON.stringify({title:document.title,boot:(document.getElementById('boot')||{}).className,opacity:document.getElementById('boot')?getComputedStyle(document.getElementById('boot')).opacity:'',scrollH:document.documentElement.scrollHeight,view:(document.body.getAttribute('data-view')||''),katex:document.querySelectorAll('.katex').length,inner:innerWidth,y:Math.round(scrollY),toc:(document.getElementById('mobileToc')||{}).className||'',css:(document.querySelector('link[href*='site.css']')||{}).href||''})",
     returnByValue: true
   });
   const shot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
